@@ -63,7 +63,7 @@
       "label": "Footer: titel",
       "name": "footer_title",
       "type": "textarea",
-      "instructions": "Enter = nieuwe regel.",
+      "instructions": "",
       "required": 0,
       "rows": 2,
       "new_lines": ""
@@ -122,5 +122,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1796052200
+  "modified": 1796053522
 }

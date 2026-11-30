@@ -14,7 +14,7 @@ $projects = get_sub_field('projects') ?: get_posts(['post_type' => 'project', 'n
 		<div class="lt-projects__grid">
 			<?php foreach ($projects as $i => $project) : ?>
 				<a class="lt-project" href="<?php echo esc_url(get_permalink($project)); ?>" data-reveal style="--d:<?php echo $i * 120; ?>ms">
-					<div class="lt-project__img"><?php echo get_the_post_thumbnail($project, 'large', ['alt' => '']); ?></div>
+					<div class="lt-project__img"><?php echo get_the_post_thumbnail($project, 'large', ['alt' => '', 'loading' => 'lazy']); ?></div>
 					<div class="lt-project__body">
 						<?php if ($market = get_field('market', $project)) : ?>
 							<span class="lt-project__chip"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0H10V6L6 10H0V0Z"/></svg><span><?php echo esc_html($market); ?></span></span>

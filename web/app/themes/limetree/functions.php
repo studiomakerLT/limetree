@@ -108,7 +108,7 @@ function lt_url($url) {
 function lt_image($image, $size = 'large', $attr = []) {
 	if (empty($image)) return '';
 	$id = is_array($image) ? $image['ID'] : (int) $image;
-	return wp_get_attachment_image($id, $size, false, $attr);
+	return wp_get_attachment_image($id, $size, false, $attr + ['loading' => 'lazy']); // alles onder de vouw lazy, de hero geeft zelf eager mee
 }
 
 function lt_bullet() {

@@ -8,7 +8,7 @@
       "name": "sections",
       "type": "flexible_content",
       "button_label": "Sectie toevoegen",
-      "instructions": "Kies bovenaan een tab om de velden van die sectie te bewerken. Toevoegen, verwijderen en volgorde wijzigen doe je onder \"Alle secties\".",
+      "instructions": "",
       "required": 0,
       "layouts": {
         "layout_lt_hero": {
@@ -30,7 +30,7 @@
               "label": "Titel",
               "name": "title",
               "type": "textarea",
-              "instructions": "Enter = nieuwe regel.",
+              "instructions": "",
               "required": 0,
               "rows": 2,
               "new_lines": ""
@@ -40,7 +40,7 @@
               "label": "Intro",
               "name": "intro",
               "type": "textarea",
-              "instructions": "Enter = nieuwe regel.",
+              "instructions": "",
               "required": 0,
               "rows": 2,
               "new_lines": ""
@@ -68,7 +68,7 @@
               "label": "Header foto",
               "name": "image",
               "type": "image",
-              "instructions": "Grote donkergroene foto, krimpt bij scroll naar het midden.",
+              "instructions": "",
               "required": 0,
               "return_format": "id",
               "preview_size": "medium"
@@ -78,7 +78,7 @@
               "label": "Foto in het midden van de collage",
               "name": "collage_photo",
               "type": "image",
-              "instructions": "Vervangt de header foto als die geland is.",
+              "instructions": "",
               "required": 0,
               "return_format": "id",
               "preview_size": "medium"
@@ -184,7 +184,7 @@
               "label": "Woorden",
               "name": "words",
               "type": "textarea",
-              "instructions": "Eén per regel.",
+              "instructions": "",
               "required": 0,
               "rows": 3,
               "new_lines": ""
@@ -241,7 +241,7 @@
               "label": "Titel",
               "name": "title",
               "type": "textarea",
-              "instructions": "Enter = nieuwe regel.",
+              "instructions": "",
               "required": 0,
               "rows": 2,
               "new_lines": ""
@@ -324,7 +324,7 @@
               "label": "Tekst onder de blokken",
               "name": "more_text",
               "type": "textarea",
-              "instructions": "<strong>vet</strong> mag.",
+              "instructions": "",
               "required": 0,
               "rows": 3,
               "new_lines": ""
@@ -359,7 +359,7 @@
               "label": "Titel",
               "name": "title",
               "type": "textarea",
-              "instructions": "Enter = nieuwe regel.",
+              "instructions": "",
               "required": 0,
               "rows": 2,
               "new_lines": ""
@@ -369,7 +369,7 @@
               "label": "Stappen",
               "name": "steps",
               "type": "repeater",
-              "instructions": "De skid animatie heeft vijf fases, daarom altijd vijf stappen.",
+              "instructions": "",
               "required": 0,
               "sub_fields": [
                 {
@@ -395,7 +395,7 @@
                   "label": "Bullets",
                   "name": "bullets",
                   "type": "textarea",
-                  "instructions": "Eén per regel.",
+                  "instructions": "",
                   "required": 0,
                   "rows": 2,
                   "new_lines": ""
@@ -441,7 +441,7 @@
               "label": "Titel",
               "name": "title",
               "type": "textarea",
-              "instructions": "Enter = nieuwe regel.",
+              "instructions": "",
               "required": 0,
               "rows": 2,
               "new_lines": ""
@@ -461,7 +461,7 @@
               "label": "Projecten",
               "name": "projects",
               "type": "relationship",
-              "instructions": "Leeg = de twee nieuwste projecten.",
+              "instructions": "",
               "required": 0,
               "post_type": [
                 "project"
@@ -493,7 +493,7 @@
               "label": "Titel",
               "name": "title",
               "type": "textarea",
-              "instructions": "Enter = nieuwe regel.",
+              "instructions": "",
               "required": 0,
               "rows": 2,
               "new_lines": ""
@@ -513,7 +513,7 @@
               "label": "Intro (vet)",
               "name": "lead",
               "type": "textarea",
-              "instructions": "Enter = nieuwe regel.",
+              "instructions": "",
               "required": 0,
               "rows": 3,
               "new_lines": ""
@@ -558,7 +558,7 @@
               "label": "Titel",
               "name": "title",
               "type": "textarea",
-              "instructions": "Enter = nieuwe regel.",
+              "instructions": "",
               "required": 0,
               "rows": 2,
               "new_lines": ""
@@ -636,7 +636,7 @@
               "label": "Titel",
               "name": "title",
               "type": "textarea",
-              "instructions": "Enter = nieuwe regel.",
+              "instructions": "",
               "required": 0,
               "rows": 2,
               "new_lines": ""
@@ -693,5 +693,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1796052963
+  "modified": 1796053522
 }

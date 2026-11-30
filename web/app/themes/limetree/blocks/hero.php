@@ -66,6 +66,7 @@ $arrow = fn($fill) => '<svg class="lt-card__arrow" width="53" height="20" viewBo
 								<?php echo lt_image($logo['image'], 'full', [
 									'class' => 'lt-clients__logo' . (!empty($logo['wide']) ? ' lt-clients__logo--wide' : ''),
 									'alt'   => $round ? '' : ($logo['name'] ?? ''),
+									'loading' => 'eager',
 								] + ($round ? ['aria-hidden' => 'true'] : [])); ?>
 							<?php endforeach; ?>
 						<?php endfor; ?>
@@ -79,7 +80,7 @@ $arrow = fn($fill) => '<svg class="lt-card__arrow" width="53" height="20" viewBo
 				<?php $c = 0; while (have_rows('cards')) : the_row(); $link = get_sub_field('link'); ?>
 					<a class="lt-card<?php echo $c ? ' lt-card--sage' : ''; ?>" href="<?php echo esc_url(lt_url($link['url'] ?? '#expertise')); ?>">
 						<div class="lt-card__inner lt-cut-card">
-							<div class="lt-card__img"><?php echo lt_image(get_sub_field('image'), 'medium_large', ['alt' => '']); ?></div>
+							<div class="lt-card__img"><?php echo lt_image(get_sub_field('image'), 'medium_large', ['alt' => '', 'loading' => 'eager']); ?></div>
 							<div class="lt-card__bar"><?php echo esc_html(get_sub_field('label')); ?>
 								<?php echo $arrow($c ? '#F4F6FC' : '#83816A'); ?>
 							</div>
