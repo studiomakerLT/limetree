@@ -4,7 +4,7 @@
  * Velden staan in acf-json/ (ACF Pro of Secure Custom Fields), de homepage is opgebouwd uit flexible content "sections".
  */
 
-define('LT_VERSION', '1.0.0');
+define('LT_VERSION', '1.0.1');
 
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');
@@ -66,6 +66,13 @@ add_action('admin_init', function () {
 	if ($id && (int) $id === (int) get_option('page_on_front')) {
 		remove_post_type_support('page', 'editor');
 	}
+});
+
+/* Tabs per sectie boven de flexible content in de editor. */
+add_action('acf/input/admin_enqueue_scripts', function () {
+	$uri = get_template_directory_uri() . '/assets/admin';
+	wp_enqueue_style('lt-section-tabs', "$uri/section-tabs.css", [], LT_VERSION);
+	wp_enqueue_script('lt-section-tabs', "$uri/section-tabs.js", ['acf-input'], LT_VERSION, true);
 });
 
 /* ---------- Helpers voor de templates ---------- */

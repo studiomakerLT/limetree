@@ -8,7 +8,7 @@
       "name": "sections",
       "type": "flexible_content",
       "button_label": "Sectie toevoegen",
-      "instructions": "",
+      "instructions": "Kies bovenaan een tab om de velden van die sectie te bewerken. Toevoegen, verwijderen en volgorde wijzigen doe je onder \"Alle secties\".",
       "required": 0,
       "layouts": {
         "layout_lt_hero": {
@@ -693,5 +693,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1796052200
+  "modified": 1796052963
 }

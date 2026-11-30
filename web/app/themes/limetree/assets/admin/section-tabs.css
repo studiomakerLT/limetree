@@ -1,0 +1,7 @@
+/* Tabs boven de secties van de homepage */
+.lt-section-tabs { margin: 0 0 16px; padding-top: 0; }
+.lt-section-tabs .nav-tab { margin-bottom: -1px; cursor: pointer; }
+.lt-section-tabs__all { float: right; font-weight: 400; }
+.acf-field-flexible-content .layout.lt-tab-hidden { display: none; }
+/* In één tab is slepen zinloos, sorteren doe je onder "Alle secties" */
+.acf-field-flexible-content:not(.lt-show-all) > .acf-input > .acf-flexible-content > .values > .layout > .acf-fc-layout-handle { cursor: default; }
