@@ -1,0 +1,1575 @@
+
+/* ==========================================================================
+   Limetree Systems · design tokens
+   Overzetten naar WordPress: plak dit in theme.json (settings.color.palette)
+   of bovenaan style.css van het (child) theme.
+   ========================================================================== */
+
+:root {
+  /* Kleuren (Figma: lt-palette) */
+  --lt-forest: #222819;
+  --lt-forest-2: #2d4237;      /* hero duotone */
+  --lt-sage: #637b6f;
+  --lt-sage-dark: #40594c;
+  --lt-mist: #f4f6fc;
+  --lt-paper: #f3f2f1;
+  --lt-white: #ffffff;
+  --lt-signal: #d42f2f;         /* klantenbalk */
+
+  /* Typografie: Manrope (Google Fonts), alles in één font */
+  --lt-font: "Manrope", "Helvetica Neue", Arial, sans-serif;
+
+  /* Ritme */
+  --lt-gutter: clamp(20px, 4.2vw, 64px);
+  --lt-max: 1512px;
+
+  /* Beweging */
+  --lt-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --lt-ease-soft: cubic-bezier(.33, 1, .68, 1);
+  --lt-dur-btn: 450ms;
+  --lt-dur-corner: 320ms;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--lt-font);
+  font-weight: 400;
+  color: var(--lt-forest);
+  background: var(--lt-forest);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+
+.lt-visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible { outline: 2px solid var(--lt-sage); outline-offset: 3px; }
+
+
+
+/* ==========================================================================
+   Componenten: Leaf button, schuine hoekjes, header
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LT / Button / Leaf  (Figma node 273:1710)
+   Hover: blad groeit vanuit het icoon schuin over de knop, label rolt omhoog.
+   450ms zachte easing, 8px gap tussen tekst en icoon.
+   Types: --primary, --secondary, --white, --outline-white
+   Icoon:  standaard trailing, --leading of --no-icon
+   -------------------------------------------------------------------------- */
+
+.lt-btn {
+  --btn-bg: var(--lt-forest);
+  --btn-fg: var(--lt-mist);
+  --btn-fg-hover: var(--lt-mist);
+  --btn-border: transparent;
+  --btn-leaf: var(--lt-sage);
+  --btn-icon-bg: var(--lt-sage);
+  --btn-icon-bg-hover: var(--lt-forest);
+  --btn-icon-border: transparent;
+  --btn-hook: var(--lt-mist);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid var(--btn-border);
+  border-radius: 2px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 500 16px/20px var(--lt-font);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lt-btn--leading { flex-direction: row-reverse; padding: 4px 16px 4px 4px; }
+.lt-btn--no-icon { padding: 9px 16px; }
+
+/* Het blaadje: in rust piepklein op de plek van het icoon */
+.lt-btn__leaf {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: calc(100% - 19.5px);           /* midden van het icoon */
+  width: 460px;
+  height: 420px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-37deg) scale(.03);
+  transition:
+    left var(--lt-dur-btn) var(--lt-ease-out),
+    top var(--lt-dur-btn) var(--lt-ease-out),
+    transform var(--lt-dur-btn) var(--lt-ease-out);
+}
+.lt-btn__leaf svg { width: 100%; height: 100%; display: block; fill: var(--btn-leaf); }
+.lt-btn--leading .lt-btn__leaf { left: 19.5px; }
+.lt-btn--no-icon .lt-btn__leaf { left: calc(100% - 12px); top: calc(100% + 24px); }
+
+/* Label dat omhoog rolt */
+.lt-btn__label {
+  display: flex;
+  flex-direction: column;
+  height: 20px;
+  overflow: hidden;
+}
+.lt-btn__label > span {
+  display: block;
+  transition: transform var(--lt-dur-btn) var(--lt-ease-out);
+}
+.lt-btn__label > span + span { color: var(--btn-fg-hover); }
+
+/* Icoon: de Limetree haak */
+.lt-btn__icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid var(--btn-icon-border);
+  background: var(--btn-icon-bg);
+  transition: background-color var(--lt-dur-btn) var(--lt-ease-out),
+              border-color var(--lt-dur-btn) var(--lt-ease-out);
+}
+.lt-btn__icon svg {
+  width: 16px; height: 16px;
+  fill: none;
+  stroke: var(--btn-hook);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--lt-dur-btn) var(--lt-ease-out), stroke var(--lt-dur-btn);
+}
+
+/* Hover en toetsenbord focus */
+.lt-btn:hover .lt-btn__leaf,
+.lt-btn:focus-visible .lt-btn__leaf {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-37deg) scale(1);
+}
+.lt-btn:hover .lt-btn__label > span,
+.lt-btn:focus-visible .lt-btn__label > span { transform: translateY(-100%); }
+.lt-btn:hover .lt-btn__icon,
+.lt-btn:focus-visible .lt-btn__icon {
+  background: var(--btn-icon-bg-hover);
+  border-color: transparent;
+}
+.lt-btn:hover .lt-btn__icon svg,
+.lt-btn:focus-visible .lt-btn__icon svg { stroke: var(--lt-mist); transform: translateX(2px); }
+
+/* Types */
+.lt-btn--secondary {
+  --btn-bg: var(--lt-mist);
+  --btn-fg: var(--lt-forest);
+  --btn-border: var(--lt-sage-dark);
+  --btn-leaf: var(--lt-sage-dark);
+  --btn-icon-bg: var(--lt-sage-dark);
+}
+.lt-btn--white {
+  --btn-bg: var(--lt-white);
+  --btn-fg: var(--lt-forest);
+  --btn-icon-bg: var(--lt-forest);
+}
+.lt-btn--outline-white {
+  --btn-bg: transparent;
+  --btn-fg: var(--lt-white);
+  --btn-fg-hover: var(--lt-forest);
+  --btn-border: var(--lt-white);
+  --btn-leaf: var(--lt-white);
+  --btn-icon-bg: transparent;
+  --btn-icon-border: var(--lt-white);
+  --btn-hook: var(--lt-white);
+}
+
+/* --------------------------------------------------------------------------
+   Schuine hoekjes: 37 graden, zachte radius, via clip-path polygon
+   Kaarten: rechtsonder, in rust dicht (alle punten op de hoek),
+   op hover schuift hij open. 320ms ease out. Zelfde aantal punten = soepel.
+   -------------------------------------------------------------------------- */
+
+.lt-cut-card {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 0 100%);
+  transition: clip-path var(--lt-dur-corner) cubic-bezier(0, 0, .2, 1);
+}
+.lt-card:hover .lt-cut-card,
+.lt-card:focus-within .lt-cut-card {
+  /* snede 64 x 48px (37 graden), radius 10px */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0px) calc(100% - 53px), calc(100% - 0.3px) calc(100% - 50.6px), calc(100% - 1px) calc(100% - 48.5px), calc(100% - 2.3px) calc(100% - 46.6px), calc(100% - 4px) calc(100% - 45px), calc(100% - 61.3px) calc(100% - 2px), calc(100% - 62.7px) calc(100% - 1.1px), calc(100% - 64.2px) calc(100% - 0.5px), calc(100% - 65.7px) calc(100% - 0.1px), calc(100% - 67.3px) calc(100% - 0px), 0 100%);
+}
+
+/* Secties: vaste hoek rechtsboven, 142 x 107px (37 graden), radius 18px */
+.lt-cut-section {
+  clip-path: polygon(0 0, calc(100% - 148px) 0px, calc(100% - 145.1px) 0.2px, calc(100% - 142.3px) 0.9px, calc(100% - 139.7px) 2px, calc(100% - 137.2px) 3.6px, calc(100% - 7.2px) 101.6px, calc(100% - 4px) 104.5px, calc(100% - 1.8px) 107.9px, calc(100% - 0.4px) 111.7px, calc(100% - 0px) 116px, 100% 100%, 0 100%);
+}
+@media (max-width: 767px) {
+  .lt-cut-section {
+    clip-path: polygon(0 0, calc(100% - 68px) 0px, calc(100% - 66px) 0.1px, calc(100% - 64.2px) 0.6px, calc(100% - 62.4px) 1.3px, calc(100% - 60.8px) 2.4px, calc(100% - 4.8px) 44.4px, calc(100% - 2.7px) 46.3px, calc(100% - 1.2px) 48.6px, calc(100% - 0.3px) 51.1px, calc(100% - 0px) 54px, 100% 100%, 0 100%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Header: logo links, zwevende navigatie rechts
+   Na 80px scroll krimpt hij, bij omlaag scrollen schuift hij weg,
+   omhoog scrollen haalt hem terug. 400ms, cubic-bezier(.22,1,.36,1).
+   -------------------------------------------------------------------------- */
+
+.lt-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 32px var(--lt-gutter) 0 32px;
+  pointer-events: none;
+  transition: transform 400ms var(--lt-ease-out), padding 400ms var(--lt-ease-out);
+}
+.lt-header > * { pointer-events: auto; }
+.lt-header.is-scrolled { padding-top: 18px; }
+.lt-header.is-hidden { transform: translateY(-130%); }
+
+.lt-header__logo { display: block; color: var(--lt-white); transition: color 400ms var(--lt-ease-out); }
+.lt-logo { display: block; width: 156px; height: auto; overflow: hidden; }
+/* Bij scroll: boom en blaadjes weg, woordmerk schuift naar linksboven */
+.lt-logo__all, .lt-logo__mark { transition: transform 400ms var(--lt-ease-out), opacity 300ms var(--lt-ease-out); }
+.lt-header.is-scrolled .lt-logo__mark { opacity: 0; }
+.lt-header.is-scrolled .lt-logo__all { transform: translate(-43.874px, -45.074px); }
+/* Op lichte achtergrond kleurt het logo forest groen (SVG gebruikt currentColor) */
+.lt-header.on-light .lt-header__logo { color: var(--lt-forest); }
+
+.lt-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 2px;
+  background: var(--lt-white);
+  box-shadow: 0 1px 2px rgba(34, 40, 25, .06);
+  transition: height 400ms var(--lt-ease-out), box-shadow 400ms var(--lt-ease-out);
+}
+.lt-header.is-scrolled .lt-nav { height: 52px; box-shadow: 0 10px 30px rgba(34, 40, 25, .16); }
+
+/* Navigation / floating hover (Figma 279:7975)
+   Klik op menu: de pil groeit naar links uit, menu + streepjes maken plaats
+   voor de links. Breedte wordt door js/nav.js gemeten en geanimeerd. */
+.lt-nav__swap {
+  position: relative;
+  height: 40px;
+  width: var(--swap-w, auto);
+  overflow: hidden;
+  transition: width 500ms var(--lt-ease-out);
+}
+.lt-nav__menu,
+.lt-nav__links {
+  position: absolute;
+  top: 0; right: 0;
+  height: 40px;
+}
+.lt-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0; padding: 0 6px 0 0;
+  list-style: none;
+  white-space: nowrap;
+  visibility: hidden;
+}
+.lt-nav__links li {
+  opacity: 0;
+  transform: translateX(16px);
+  transition: opacity 300ms var(--lt-ease-out), transform 450ms var(--lt-ease-out);
+}
+.lt-nav__links a {
+  position: relative;
+  color: var(--lt-forest);
+  font: 400 17px/20px var(--lt-font);
+  text-decoration: none;
+}
+.lt-nav__links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px;
+  background: var(--lt-sage); transform: scaleX(0); transform-origin: right;
+  transition: transform 350ms var(--lt-ease-out);
+}
+.lt-nav__links a:hover::after, .lt-nav__links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.lt-nav__menu { transition: opacity 250ms var(--lt-ease-out), transform 400ms var(--lt-ease-out); }
+
+.lt-nav.is-open .lt-nav__menu { opacity: 0; transform: translateX(-12px); pointer-events: none; }
+.lt-nav.is-open .lt-nav__links { visibility: visible; }
+.lt-nav.is-open .lt-nav__links li {
+  opacity: 1; transform: none;
+  transition-delay: calc(120ms + (3 - var(--i)) * 45ms);
+}
+
+.lt-nav__menu {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lt-forest);
+  font: 500 16px/23px var(--lt-font);
+  cursor: pointer;
+}
+.lt-nav__burger { display: grid; gap: 4px; width: 34px; }
+.lt-nav__burger i { display: block; height: 2.5px; background: var(--lt-forest); border-radius: 2px; transition: width 300ms var(--lt-ease-out); }
+.lt-nav__burger i:last-child { width: 20px; }
+.lt-nav__menu:hover .lt-nav__burger i:last-child { width: 34px; }
+
+@media (max-width: 600px) {
+  .lt-header { padding: 16px 16px 0; }
+  .lt-logo { width: 112px; }
+  .lt-nav__links { gap: 12px; }
+  .lt-nav__links a { font-size: 15px; }
+  .lt-nav .lt-btn { display: none; }
+  .lt-nav { height: 44px; padding: 8px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-btn__leaf, .lt-btn__label > span, .lt-cut-card, .lt-header { transition: none !important; }
+}
+
+
+
+/* ==========================================================================
+   Secties van de homepage. Elk blok staat los, zodat je het één op één
+   naar een Gutenberg blok (block.json + style.css + view.js) kunt tillen.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01 + 02 · Hero intro  (Figma 260:4 + 279:7258)
+   De header foto krimpt bij scroll naar het midden, daarna schuiven
+   de collage foto's er van links en rechts bij. Scroll gestuurd via
+   position: sticky + een beetje JS (js/hero-intro.js).
+   -------------------------------------------------------------------------- */
+
+.lt-intro {
+  position: relative;
+  height: 340vh;                 /* hoe langer, hoe rustiger de animatie */
+  background: var(--lt-paper);
+}
+.lt-intro__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Collage laag (ligt onder de hero foto) */
+.lt-collage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vh, 32px);
+  padding-top: 64px;
+}
+.lt-collage__stage {
+  position: relative;
+  width: min(100vw - 2 * var(--lt-gutter), (100vh - 230px) * 1404 / 806, 1404px);
+  aspect-ratio: 1404 / 806;
+  container-type: inline-size;
+}
+/* Tekst in de collage: 40px op een stage van 1404px, schaalt mee */
+.lt-collage__item--text { overflow: visible; border-radius: 0; }
+.lt-collage__item--text p {
+  margin: 0;
+  font: 600 2.849cqw/1.12 var(--lt-font);
+  letter-spacing: -.015em;
+  color: var(--lt-forest);
+}
+.lt-collage__item,
+.lt-collage__slot {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--w); height: var(--h);
+  margin: 0;
+}
+.lt-collage__item {
+  overflow: hidden;
+  border-radius: 4px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.lt-collage__item img { width: 100%; height: 100%; object-fit: cover; }
+.lt-collage__item--line { overflow: visible; border-radius: 0; }
+.lt-collage__item--line img {
+  object-fit: contain;
+  clip-path: inset(0 var(--draw, 100%) 0 0);
+}
+.lt-collage__slot { pointer-events: none; }
+.lt-collage__item--leaf { overflow: visible; border-radius: 0; }
+.lt-collage__item--leaf svg {
+  position: absolute; left: 50%; top: 50%;
+  width: 48.54%; height: 111.22%;
+  transform: translate(-50%, -50%) rotate(66.94deg);
+}
+
+.lt-collage__title {
+  align-self: stretch;
+  padding: 0 var(--lt-gutter);
+  font: 500 clamp(36px, 4.2vw, 64px)/1.2 var(--lt-font);
+  letter-spacing: -.01em;
+  color: var(--lt-forest);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Hero foto laag: volle viewport, wordt via clip-path naar het midden geknipt */
+.lt-intro__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--lt-forest-2);
+  clip-path: inset(var(--t, 0px) var(--r, 0px) var(--b, 0px) var(--l, 0px) round var(--rad, 0px));
+  will-change: clip-path;
+}
+.lt-intro__zoom {
+  position: absolute;
+  inset: -4% 0 -4% 0;
+  animation: lt-hero-zoom 1.6s var(--lt-ease-out) both;
+}
+.lt-intro__img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  transform: scale(var(--img-scale, 1)) translateY(var(--img-y, 0px));
+  will-change: transform;
+}
+/* Header blijft de donkergroene foto; in de collage fadet de kantoorfoto erover.
+   Hij staat precies op de collage plek (js zet --cx/--cy/--cw/--ch), zodat je de hele foto ziet. */
+.lt-intro__collage-photo {
+  position: absolute;
+  left: var(--cx, 0px); top: var(--cy, 0px);
+  width: var(--cw, 100%); height: var(--ch, 100%);
+  object-fit: cover; object-position: 30% 50%;
+  opacity: var(--collage-photo, 0);
+  will-change: opacity;
+}
+@keyframes lt-hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+
+/* Hero tekst */
+.lt-hero__content {
+  position: absolute;
+  left: var(--lt-gutter);
+  bottom: clamp(160px, 34vh, 340px);
+  width: min(847px, 100% - 2 * var(--lt-gutter));
+  color: var(--lt-white);
+  will-change: transform, opacity;
+}
+.lt-hero__title {
+  font: 600 clamp(44px, 5.3vw, 80px)/1.05 var(--lt-font);
+  letter-spacing: -.031em;
+}
+.lt-hero__title .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .08em;
+  margin-bottom: -.08em;
+}
+.lt-hero__title .w > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 900ms var(--lt-ease-out);
+  transition-delay: calc(120ms + var(--i) * 60ms);
+}
+.is-loaded .lt-hero__title .w > span { transform: none; }
+
+.lt-hero__intro {
+  margin-top: 16px;
+  max-width: 420px;
+  font: 400 20px/1.55 var(--lt-font);
+  color: rgba(255, 255, 255, .85);
+}
+.lt-hero__ctas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+.lt-hero__intro,
+.lt-hero__ctas {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms var(--lt-ease-out), transform 600ms var(--lt-ease-out);
+  transition-delay: 620ms;
+}
+.lt-hero__ctas { transition-delay: 720ms; }
+.is-loaded .lt-hero__intro,
+.is-loaded .lt-hero__ctas { opacity: 1; transform: none; }
+
+/* Featured kaarten rechtsonder (Oil & Gas / New technologies) */
+.lt-hero__cards {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  filter: drop-shadow(0 36px 36px rgba(33, 41, 26, .25));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(658px, 52vw);
+  will-change: transform, opacity;
+}
+.lt-hero__cards-in {
+  display: contents;
+}
+.lt-card {
+  display: block;
+  color: var(--lt-white);
+  text-decoration: none;
+  opacity: 0;
+  transform: translate(40px, 40px);
+  transition: opacity 700ms var(--lt-ease-out), transform 900ms var(--lt-ease-out);
+  transition-delay: 520ms;
+}
+.lt-card + .lt-card { transition-delay: 600ms; }
+.is-loaded .lt-card { opacity: 1; transform: none; }
+
+.lt-card__inner { background: var(--lt-forest); }
+.lt-card:first-child .lt-card__img { border-top-left-radius: 8px; }
+.lt-card:last-child .lt-card__img { border-top-right-radius: 8px; }
+.lt-card--sage .lt-card__inner { background: var(--lt-sage); }
+.lt-card__img { aspect-ratio: 330 / 200; overflow: hidden; }
+.lt-card__img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 600ms var(--lt-ease-out);
+}
+.lt-card:hover .lt-card__img img { transform: scale(1.05); }
+.lt-card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+  padding: 0 24px;
+  font: 800 clamp(17px, 1.3vw, 19.5px)/1.2 var(--lt-font);
+}
+.lt-card__arrow {
+  flex: none;
+  width: 52.65px; height: 19.5px;
+  transition: transform 320ms var(--lt-ease-out), opacity 320ms;
+}
+.lt-card:hover .lt-card__arrow { transform: translateX(4px); }
+
+@media (max-width: 900px) {
+  .lt-hero__cards { display: none; }
+  .lt-hero__content { bottom: 18vh; }
+}
+@media (max-width: 767px) {
+  .lt-intro { height: 300vh; }
+  /* Op mobiel mag de collage breder dan het scherm, zo blijft de middelste foto groot */
+  .lt-collage__stage { width: 150vw; max-width: none; }
+  .lt-collage { padding-top: 40px; }
+  .lt-hero__intro { font-size: 16px; line-height: 26px; }
+}
+
+/* --------------------------------------------------------------------------
+   03 · Ready for + klanten (sage, hoek rechtsboven)
+   De groene achtergrond fadet in bij scroll (--ready: 0 tot 1, gezet door
+   js/ready.js). Daardoor kleurt de kop van grijs naar wit en daarna
+   gaan de drie puntjes leven. De klantenbalk zit onderin de sectie.
+   -------------------------------------------------------------------------- */
+
+
+.lt-ready {
+  --ready: 0;
+  position: relative;
+  isolation: isolate;
+  background: var(--lt-paper);
+  color: var(--lt-forest);
+}
+/* Wit blueprint grid, fadet in en schuift omhoog bij scroll */
+.lt-ready__bg {
+  position: absolute; inset: 0; z-index: -1;
+  background-color: var(--lt-white);
+  opacity: var(--ready);
+  transform: translateY(calc((1 - var(--ready)) * 24px));
+}
+/* Grid loopt lineair af: onzichtbaar bovenin, vol onderin */
+.lt-ready__bg::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(34,40,25,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,40,25,.07) 1px, transparent 1px);
+  background-size: 130px 130px;
+  background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 25%, #000 75%);
+          mask-image: linear-gradient(180deg, transparent 25%, #000 75%);
+}
+.lt-ready__inner {
+  min-height: 540px;
+  padding: clamp(80px, 9vw, 130px) var(--lt-gutter) 120px;
+}
+.lt-ready__title {
+  font: 500 clamp(44px, 4.2vw, 64px)/1.2 var(--lt-font);
+  letter-spacing: -.01em;
+  color: var(--ready-color, rgb(94, 107, 99));
+}
+.lt-ready__list { margin-top: 24px; font: 500 clamp(26px, 2.4vw, 36px)/1.32 var(--lt-font); }
+.lt-ready__list span { display: block; }
+/* Twee tekstkolommen onderin, een gridvak ingesprongen */
+.lt-ready__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 600px));
+  gap: 40px;
+  margin-top: 96px;
+  padding-left: clamp(0px, 8vw, 122px);
+}
+.lt-ready__cols h3 { margin: 0 0 20px; font: 500 30px/1.2 var(--lt-font); letter-spacing: -.01em; color: var(--lt-forest); }
+.lt-ready__cols p { font: 400 16px/1.75 var(--lt-font); color: var(--lt-forest); }
+
+/* Volgt de kop zodra het groen er staat */
+[data-ready-follow] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 800ms var(--lt-ease-out), transform 800ms var(--lt-ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.lt-ready.is-ready [data-ready-follow] { opacity: 1; transform: none; }
+
+/* De drie puntjes: eerst één voor één erin, daarna een rustige golf */
+.lt-dots { display: inline-flex; }
+.lt-dots i {
+  display: inline-block;
+  font-style: normal;
+  opacity: .25;
+  transform: translateY(0);
+}
+.lt-ready.is-ready .lt-dots i {
+  animation:
+    lt-dot-in 420ms var(--lt-ease-out) both,
+    lt-dot-wave 2.4s ease-in-out infinite;
+  animation-delay:
+    calc(150ms + var(--n) * 160ms),
+    calc(1100ms + var(--n) * 160ms);
+}
+.lt-dots i:nth-child(1) { --n: 0; }
+.lt-dots i:nth-child(2) { --n: 1; }
+.lt-dots i:nth-child(3) { --n: 2; }
+@keyframes lt-dot-in {
+  from { opacity: .25; transform: translateY(.18em); }
+  to   { opacity: 1;   transform: translateY(0); }
+}
+@keyframes lt-dot-wave {
+  0%, 60%, 100% { transform: translateY(0); opacity: 1; }
+  20%           { transform: translateY(-.14em); opacity: 1; }
+  40%           { transform: translateY(0); opacity: .45; }
+}
+
+@media (max-width: 767px) {
+  .lt-ready__inner { min-height: 0; }
+  .lt-ready__cols { grid-template-columns: 1fr; gap: 20px; margin-top: 56px; padding-left: 0; }
+}
+
+/* Klantenbalk onderin de hero (Figma 260:79): oneindig naar links, 40s per
+   loop, pauzeert op hover. Groene band erachter, kaarten liggen erover. */
+.lt-clients {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 100px;
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid rgba(244, 246, 252, .28);   /* het streepje bovenin */
+  background: linear-gradient(90deg, rgba(47,68,57,.85) 0%, rgba(47,68,57,.45) 26.7%, rgba(47,68,57,.85) 53.3%);
+  will-change: transform, opacity;
+}
+/* Logo's lopen tot net voor de kaarten en faden daar uit */
+.lt-clients__viewport {
+  flex: none;
+  width: calc(100% - min(658px, 52vw));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 200px), transparent calc(100% - 24px));
+          mask-image: linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 200px), transparent calc(100% - 24px));
+}
+.lt-clients__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  opacity: .4;
+  animation: lt-marquee 40s linear infinite;
+}
+.lt-clients:hover .lt-clients__track { animation-play-state: paused; }
+/* Vast ritme: elk logo 80px ruimte erna, iconen 34px hoog, woordmerk 21px */
+.lt-clients__logo { flex: none; height: 34px; width: auto; margin-right: 80px; }
+.lt-clients__logo--wide { height: 21px; }
+@keyframes lt-marquee { to { transform: translateX(-50%); } }
+@media (max-width: 900px) {
+  .lt-clients { height: 80px; }
+  .lt-clients__viewport { width: 100%; }
+  .lt-clients__logo { height: 28px; margin-right: 56px; }
+  .lt-clients__logo--wide { height: 17px; }
+}
+
+/* --------------------------------------------------------------------------
+   05 · Ready for every stage + Expertise sticky scroll  (Figma 299:247)
+   Foto links sticky, tekst rechts scrollt. Bij "New technologies"
+   crossfadet de foto (position: sticky + IntersectionObserver).
+   -------------------------------------------------------------------------- */
+
+.lt-expertise {
+  position: relative;
+  padding: 140px 32px 120px;
+  background: var(--lt-sage-dark);
+  color: var(--lt-white);
+}
+.lt-expertise__head { max-width: 640px; padding-left: 2px; }
+.lt-expertise__head h2 { font: 500 clamp(36px, 3.7vw, 56px)/1.15 var(--lt-font); letter-spacing: -.01em; }
+.lt-expertise__head p { margin-top: 28px; font: 400 18px/30px var(--lt-font); color: rgba(255,255,255,.75); }
+
+.lt-exp {
+  display: grid;
+  grid-template-columns: minmax(0, 860fr) minmax(0, 460fr);
+  gap: clamp(32px, 6.3vw, 96px);
+}
+/* Kop + foto samen sticky (Figma 299:247, foto 860 x 550) */
+.lt-exp__stage-wrap {
+  position: sticky;
+  top: max(32px, calc(50svh - 400px));
+  align-self: start;
+  display: flex; flex-direction: column; gap: 32px;
+}
+.lt-exp__stage {
+  position: relative;
+  height: clamp(260px, calc(100svh - 380px), 550px);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1b2014;
+}
+.lt-exp__stage img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 700ms var(--lt-ease-soft), transform 1200ms var(--lt-ease-out);
+}
+.lt-exp__stage img.is-active { opacity: 1; transform: none; }
+
+.lt-exp__block {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+}
+.lt-exp__block h3 { font: 500 clamp(36px, 3.4vw, 52px)/1.2 var(--lt-font); letter-spacing: -.01em; }
+.lt-exp__block p { margin-top: 16px; font: 400 18px/30px var(--lt-font); color: rgba(255,255,255,.85); }
+.lt-exp__block > div,
+.lt-exp__block > .lt-btn {
+  opacity: .25;
+  transform: translateY(24px);
+  transition: opacity 700ms var(--lt-ease-out), transform 700ms var(--lt-ease-out);
+}
+.lt-exp__block.is-active > div,
+.lt-exp__block.is-active > .lt-btn { opacity: 1; transform: none; }
+.lt-exp__block > .lt-btn { align-self: flex-start; transition-delay: 80ms; }
+
+@media (max-width: 860px) {
+  .lt-exp { grid-template-columns: 1fr; }
+  .lt-exp__stage-wrap { display: contents; }
+  .lt-expertise__head { margin-bottom: 48px; }
+  .lt-exp__card { position: sticky; top: 72px; z-index: 1; }
+  .lt-exp__stage { height: auto; aspect-ratio: 860 / 550; }
+  .lt-exp__block { min-height: 80vh; justify-content: flex-end; padding-bottom: 10vh; }
+  .lt-exp__block > div { background: rgba(64,89,76,.9); padding: 16px 0; }
+}
+
+/* --------------------------------------------------------------------------
+   07 · CTA  (Figma 270:5054)
+   Limetree fade + blueprint grid, loopt naadloos uit in footerkleur #222819.
+   -------------------------------------------------------------------------- */
+
+.lt-cta {
+  position: relative;
+  min-height: 788px;
+  display: grid;
+  place-items: end center;
+  padding: 0 var(--lt-gutter) 176px;
+  overflow: hidden;
+  color: var(--lt-white);
+  text-align: center;
+  background: var(--lt-forest);
+}
+.lt-cta__bg {
+  position: absolute; inset: 0;
+  will-change: transform;
+}
+.lt-cta__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* Extra laag: het groen loopt onderin over in de exacte footerkleur */
+.lt-cta__bg::after {
+  content: "";
+  position: absolute; inset: auto 0 0 0; height: 45%;
+  background: linear-gradient(180deg, rgba(34,40,25,0) 0%, rgba(34,40,25,.55) 55%, var(--lt-forest) 100%);
+}
+/* Het blueprint grid zit al in de foto (cta-team.jpg), dus geen tweede grid in CSS */
+.lt-cta__content { position: relative; max-width: 795px; }
+.lt-cta__content h2 { font: 500 clamp(34px, 3.3vw, 50px)/1.05 var(--lt-font); letter-spacing: -.01em; }
+.lt-cta__content p { margin: 20px auto 24px; max-width: 600px; font: 400 18px/30px var(--lt-font); color: rgba(255,255,255,.85); }
+
+/* --------------------------------------------------------------------------
+   08 · Footer
+   -------------------------------------------------------------------------- */
+
+.lt-footer {
+  position: relative;
+  z-index: 30;          /* boven alle stapelende secties, zodat er geen naad doorschemert */
+  margin-top: -1px;     /* sluit naadloos aan op de CTA */
+  padding: 64px var(--lt-gutter) 40px;
+  background: var(--lt-forest);
+  color: var(--lt-white);
+  overflow: hidden;
+}
+.lt-footer__top { display: flex; justify-content: space-between; gap: 48px; }
+.lt-footer__top h2 { font: 500 30px/30px var(--lt-font); }
+.lt-footer__top p { margin: 22px 0 24px; max-width: 540px; font: 400 16px/23px var(--lt-font); color: rgba(255,255,255,.85); }
+.lt-footer__nav { display: grid; gap: 12px; align-content: start; margin-right: 140px; }
+.lt-footer__nav a { text-decoration: none; font: 400 16px/23px var(--lt-font); opacity: .9; }
+.lt-footer__nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.lt-footer__meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+.lt-footer__meta span { display: block; font: 400 16px/1 var(--lt-font); color: rgba(255,255,255,.45); }
+.lt-footer__meta a, .lt-footer__meta strong { display: block; margin-top: 18px; font: 500 22px/1.2 var(--lt-font); text-decoration: none; }
+.lt-footer__brand { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 48px; }
+.lt-footer__brand .wordmark { width: min(870px, 62vw); height: auto; color: rgba(255,255,255,.2); }
+.lt-footer > * { position: relative; z-index: 1; }
+.lt-footer__brand .lrqa { width: 118px; height: auto; }
+.lt-footer__bottom { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 56px; font: 400 14px/1 var(--lt-font); }
+.lt-footer__bottom a { text-decoration: none; }
+@media (max-width: 767px) {
+  .lt-footer__top { flex-direction: column; }
+  .lt-footer__nav { margin-right: 0; }
+  .lt-footer__meta { grid-template-columns: 1fr; }
+  .lt-footer__brand .lrqa { width: 80px; }
+}
+
+/* Algemene reveal bij in beeld komen */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 800ms var(--lt-ease-out), transform 800ms var(--lt-ease-out);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal].is-inview { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-intro__zoom, .lt-clients__track, .lt-ready.is-ready .lt-dots i { animation: none; opacity: 1; }
+  [data-reveal], .lt-hero__title .w > span, .lt-hero__intro, .lt-hero__ctas, .lt-card { transition: none; opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Stapelende secties: elke sectie schuift over de vorige heen.
+   De vorige blijft staan zodra zijn onderkant de onderkant van het scherm
+   raakt (--stick wordt gezet door js/stack.js: 100vh min de hoogte).
+   Daardoor zie je in het schuine hoekje rechtsboven de sectie eronder.
+   -------------------------------------------------------------------------- */
+
+.lt-stack {
+  position: sticky;
+  top: var(--stick, 0px);
+}
+
+/* Projects blijft even staan voordat het volgende blok eroverheen schuift, zodat je de cases kunt lezen */
+.lt-stack:has(> .lt-projects) { margin-bottom: 60vh; }
+
+/* Elk blok minstens één schermhoogte */
+.lt-stack > section, section.lt-stack { min-height: 100vh; min-height: 100svh; }
+.lt-projects, .lt-about { display: flex; flex-direction: column; justify-content: center; }
+
+/* --------------------------------------------------------------------------
+   09 · FAQ  (Figma 304:171)
+   Links sticky intro, rechts accordion. Hoogte animeert via grid rows.
+   -------------------------------------------------------------------------- */
+
+.lt-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 496px) minmax(0, 1fr);
+  gap: clamp(40px, 6.3vw, 96px);
+  align-items: start;
+  padding: 160px var(--lt-gutter);
+  background: var(--lt-white);
+  color: var(--lt-forest);
+}
+.lt-faq__sticky {
+  position: sticky;
+  top: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.lt-faq__intro { align-self: stretch; }
+.lt-faq__sticky h2 { font: 600 clamp(38px, 3.7vw, 56px)/1.08 var(--lt-font); letter-spacing: -.036em; }
+.lt-faq__sticky p { font: 500 16px/1.6 var(--lt-font); color: #596359; }
+/* Contactblok Mike & Vince: mist kaart met schuin hoekje rechtsonder */
+.lt-faq__contact {
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 28px;
+  border-radius: 8px;
+  background: var(--lt-mist);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), calc(100% - 46px) 100%, 0 100%);
+}
+.lt-faq__avatars { display: flex; }
+.lt-faq__avatars img {
+  width: 92px; height: 92px;
+  border-radius: 50%;
+  transition: transform 400ms var(--lt-ease-out);
+}
+.lt-faq__avatars img + img { margin-left: -22px; }
+.lt-faq__contact:hover .lt-faq__avatars img:first-child { transform: translateX(-6px) rotate(-3deg); }
+.lt-faq__contact:hover .lt-faq__avatars img + img { transform: translateX(6px) rotate(3deg); }
+.lt-faq__contact p { font: 500 16px/1.6 var(--lt-font); color: #596359; }
+.lt-faq__mailrow { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lt-faq__mailrow a {
+  min-width: 0; overflow-wrap: anywhere;
+  font: 600 clamp(20px, 1.85vw, 28px)/1.22 var(--lt-font);
+  letter-spacing: -.01em;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 400ms var(--lt-ease-out);
+}
+.lt-faq__mailrow a:hover { background-size: 100% 1px; }
+.lt-faq__copy {
+  position: relative; flex: none;
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 4px; cursor: pointer;
+  background: var(--lt-sage); color: var(--lt-white);
+  clip-path: polygon(0 0, 100% 0, 100% 65%, 76% 100%, 0 100%);
+  transition: background-color 250ms var(--lt-ease-out);
+}
+.lt-faq__copy:hover, .lt-faq__copy.is-copied { background: var(--lt-forest); }
+.lt-faq__copy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.lt-faq__copied {
+  position: absolute; left: 50%; bottom: calc(100% + 8px);
+  font: 600 12px/1 var(--lt-font); color: var(--lt-forest); white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.lt-faq__list { border-top: 1px solid #d9dedb; }
+.lt-faq__item { border-bottom: 1px solid #c8d0c9; }
+.lt-faq__item h3 { margin: 0; font: inherit; }
+.lt-faq__q {
+  display: flex; align-items: center; gap: 32px;
+  width: 100%;
+  padding: 28px 0;
+  border: 0; background: none; color: inherit; cursor: pointer;
+  text-align: left;
+  font: 600 clamp(19px, 1.45vw, 22px)/1.3 var(--lt-font);
+  letter-spacing: -.005em;
+  transition: padding 450ms var(--lt-ease-out);
+}
+.lt-faq__item.is-open .lt-faq__q { padding-bottom: 16px; }
+.lt-faq__q > span:first-child { flex: 1; transition: transform 320ms var(--lt-ease-out); }
+.lt-faq__q:hover > span:first-child { transform: translateX(6px); }
+.lt-faq__q:focus-visible { outline: 2px solid var(--lt-sage); outline-offset: 4px; }
+
+/* Plusblokje met schuin hoekje rechtsonder. Open = forest met min. */
+.lt-faq__icon {
+  position: relative; flex: none;
+  width: 40px; height: 40px;
+  border-radius: 4px;
+  background: var(--lt-sage);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 76% 100%, 0 100%);
+  transition: background-color 320ms var(--lt-ease-out), transform 320ms var(--lt-ease-out);
+}
+.lt-faq__icon i {
+  position: absolute; left: 50%; top: 50%;
+  width: 14px; height: 1.5px; margin: -.75px 0 0 -7px;
+  background: var(--lt-white);
+  transition: transform 320ms var(--lt-ease-out);
+}
+.lt-faq__icon i + i { transform: rotate(90deg); }
+.lt-faq__q:hover .lt-faq__icon { transform: rotate(-6deg); }
+.lt-faq__item.is-open .lt-faq__icon { background: var(--lt-forest); }
+.lt-faq__item.is-open .lt-faq__icon i + i { transform: rotate(0deg) scaleX(0); }
+
+.lt-faq__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 450ms var(--lt-ease-out);
+}
+.lt-faq__a > div { overflow: hidden; }
+.lt-faq__a p {
+  padding: 0 72px 28px 0;
+  font: 500 16px/1.6 var(--lt-font);
+  color: #596359;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 300ms var(--lt-ease-out), transform 450ms var(--lt-ease-out);
+}
+.lt-faq__item.is-open .lt-faq__a { grid-template-rows: 1fr; }
+.lt-faq__item.is-open .lt-faq__a p { opacity: 1; transform: none; transition-delay: 80ms; }
+
+@media (max-width: 860px) {
+  .lt-faq { grid-template-columns: 1fr; padding: 112px var(--lt-gutter); }
+  .lt-faq__sticky { position: static; }
+  .lt-faq__a p { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lt-faq__a, .lt-faq__a p, .lt-faq__icon, .lt-faq__icon i { transition: none; }
+}
+
+/* --------------------------------------------------------------------------
+   06 · How it works, Interactive Skid Build  (Figma 316:192)
+   Desktop: sectie 500vh, binnenin een sticky scherm. Het bord is op
+   1512 x 900 opgebouwd (zoals Figma) en schaalt mee met het scherm.
+   js/skid.js stuurt alles via één GSAP timeline (scrub, snap per stap).
+   -------------------------------------------------------------------------- */
+
+.lt-skid {
+  position: relative;
+  height: 500vh;
+  background: var(--lt-forest);
+  color: var(--lt-mist);
+}
+.lt-skid__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.lt-skid__board {
+  position: absolute; left: 50%; top: 50%;
+  width: 1512px; height: 900px;
+  transform: translate(-50%, -50%) scale(var(--skid-scale, 1));
+}
+
+/* Achtergrond blad: valt buiten het board, de pin knipt het af */
+.lt-skid__leaf {
+  position: absolute; left: 0; top: 0;
+  width: 1512px; height: 900px;
+  overflow: visible; pointer-events: none;
+}
+
+/* Links: menu */
+.lt-skid__left {
+  position: absolute; left: 64px; top: 72px; width: 440px;
+  display: flex; flex-direction: column; gap: 28px; align-items: flex-start;
+}
+.lt-skid__eyebrow { font: 800 13px/1.2 var(--lt-font); color: var(--lt-sage); }
+.lt-skid__left h2 { font: 600 40px/1.12 var(--lt-font); letter-spacing: -.0375em; max-width: 300px; }
+.lt-skid__toggle {
+  position: relative; display: flex; gap: 4px; padding: 4px;
+  border: 1px solid var(--lt-sage); border-radius: 8px;
+}
+.lt-skid__toggle button {
+  position: relative; z-index: 1;
+  padding: 10px 16px; border: 0; border-radius: 5px; cursor: pointer;
+  background: transparent; color: rgba(244,246,252,.7);
+  font: 600 15px/1.2 var(--lt-font);
+  transition: background-color 300ms var(--lt-ease-out), color 300ms var(--lt-ease-out);
+}
+.lt-skid__toggle button:hover { color: var(--lt-mist); }
+.lt-skid__toggle button[aria-pressed="true"] { background: var(--lt-mist); color: var(--lt-forest); }
+.lt-skid__toggle button:focus-visible, .lt-skid__stepbtn:focus-visible { outline: 2px solid var(--lt-mist); outline-offset: 2px; }
+
+.lt-skid__steps { width: 100%; margin: 0; padding: 0; list-style: none; }
+.lt-skid__step { position: relative; border-top: 1px solid rgba(99,123,111,.4); }
+.lt-skid__step::before {
+  content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 100%;
+  background: var(--lt-mist);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 500ms var(--lt-ease-out);
+}
+.lt-skid__step.is-active::before { transform: none; }
+.lt-skid__stepbtn {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  padding: 16px 0; border: 0; background: none; cursor: pointer; text-align: left;
+  color: rgba(244,246,252,.7);
+}
+.lt-skid__num { font: 800 13px/1.2 var(--lt-font); color: var(--lt-sage); transition: color 300ms; }
+.lt-skid__name { font: 500 16px/1.6 var(--lt-font); transition: font-size 400ms var(--lt-ease-out), color 300ms; }
+.lt-skid__stepbtn:hover .lt-skid__name { color: var(--lt-mist); }
+.lt-skid__step.is-active .lt-skid__num,
+.lt-skid__step.is-active .lt-skid__name { color: var(--lt-mist); }
+.lt-skid__step.is-active .lt-skid__name { font-weight: 600; font-size: 22px; line-height: 1.3; letter-spacing: -.005em; }
+.lt-skid__step.is-past .lt-skid__name { color: rgba(244,246,252,.7); }
+.lt-skid__step:not(.is-active):not(.is-past) .lt-skid__name { color: var(--lt-sage); }
+.lt-skid__chip {
+  display: none;
+  padding: 4px 8px; border: 1px solid var(--lt-sage); border-radius: 3px;
+  font: 500 12px/1.4 var(--lt-font); color: rgba(244,246,252,.85); white-space: nowrap;
+}
+.lt-skid[data-market="og"] .lt-skid__chip[data-chip="og"],
+.lt-skid[data-market="nt"] .lt-skid__chip[data-chip="nt"] { display: inline-block; animation: lt-chip-in 450ms var(--lt-ease-out); }
+@keyframes lt-chip-in { from { opacity: 0; transform: translateX(-8px); } }
+
+.lt-skid__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms var(--lt-ease-out); }
+.lt-skid__more > div { overflow: hidden; }
+.lt-skid__step.is-active .lt-skid__more { grid-template-rows: 1fr; }
+.lt-skid__more p { margin-top: -6px; font: 400 14px/1.55 var(--lt-font); color: rgba(244,246,252,.72); }
+.lt-skid__get { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 16px; padding: 0; list-style: none; font: 400 14px/1.55 var(--lt-font); }
+.lt-skid__get li { display: flex; align-items: center; gap: 8px; }
+.lt-skid__get svg, .lt-skid__tag svg { width: 10px; height: 10px; fill: currentColor; flex: none; }
+.lt-skid__more p, .lt-skid__get {
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 300ms var(--lt-ease-out), transform 500ms var(--lt-ease-out);
+}
+.lt-skid__step.is-active .lt-skid__more p,
+.lt-skid__step.is-active .lt-skid__get { opacity: 1; transform: none; transition-delay: 120ms, 120ms; }
+.lt-skid__step.is-active .lt-skid__get { transition-delay: 200ms, 200ms; }
+
+/* Update Figma 316:714: toggle bovenin, active stap als witte kaart */
+.lt-skid__left { top: 184px; gap: 40px; }
+.lt-skid__toggle {
+  position: absolute; left: 621px; top: 51px; z-index: 2;
+  background: rgba(34,40,25,.45); border-color: #637b6f;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.lt-skid__toggle button { color: #fff; }
+.lt-skid__step {
+  border-top: 1px solid rgba(99,123,111,.4); border-radius: 0;
+  transition: background-color 450ms var(--lt-ease-out), border-color 300ms, border-radius 300ms;
+}
+.lt-skid__step::before { display: none; }
+.lt-skid__step.is-active { background: #fff; border-top: 2px solid #40594c; border-radius: 0 0 4px 4px; }
+.lt-skid__step + .lt-skid__step.is-active, .lt-skid__step.is-active + .lt-skid__step { border-top-color: transparent; }
+.lt-skid__step.is-active + .lt-skid__step { border-top-color: rgba(99,123,111,.4); }
+.lt-skid__stepbtn { padding: 16px 24px; }
+.lt-skid__name { font: 400 20px/1.6 var(--lt-font); letter-spacing: -.005em; }
+.lt-skid__step .lt-skid__name,
+.lt-skid__step.is-past .lt-skid__name,
+.lt-skid__step:not(.is-active):not(.is-past) .lt-skid__name { color: rgba(244,246,252,.7); }
+.lt-skid__stepbtn:hover .lt-skid__name { color: var(--lt-mist); }
+.lt-skid__step.is-active .lt-skid__name { color: #40594c; font-weight: 700; font-size: 20px; line-height: 1.6; }
+.lt-skid__step.is-active .lt-skid__chip { border-color: #40594c; color: #40594c; }
+.lt-skid__more > div { padding: 0 24px; }
+.lt-skid__more p { margin-top: -4px; font: 500 16px/1.55 var(--lt-font); color: #596359; }
+.lt-skid__get { margin: 12px 0 18px; font: 700 16px/1.4 var(--lt-font); color: #40594c; }
+.lt-skid__step.is-active .lt-skid__stepbtn:focus-visible { outline-color: #40594c; }
+
+/* Tags staan op het blad: donker, zoals in Figma */
+.lt-skid__tag[data-skid-tag="2"], .lt-skid__tag[data-skid-tag="3"] {
+  background: #222819; color: var(--lt-mist); border: 1px solid #637b6f;
+}
+.lt-skid__tag[data-skid-tag="2"] svg, .lt-skid__tag[data-skid-tag="3"] svg { fill: #637b6f; }
+
+/* Rechts: de skid */
+.lt-skid__right { position: absolute; left: 600px; top: 110px; width: 840px; height: 700px; }
+.lt-skid__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lt-skid__plot { color: var(--lt-mist); }
+.lt-skid__fp { fill: rgba(99,123,111,.18); stroke: var(--lt-mist); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.lt-skid__bb { fill: none; stroke: rgba(244,246,252,.35); stroke-width: 1; }
+.lt-skid__dim { fill: none; stroke: rgba(244,246,252,.7); stroke-width: 1; }
+.lt-skid__dimtxt { fill: rgba(244,246,252,.85); font: 500 12px var(--lt-font); }
+.lt-skid__foot ellipse { fill: none; stroke: rgba(244,246,252,.5); stroke-width: 1; stroke-dasharray: 4 4; }
+.lt-skid__wire path, .lt-skid__wire ellipse { fill: none; stroke: var(--lt-mist); stroke-width: 1.3; stroke-linejoin: round; }
+.lt-skid__pipe-shadow { fill: none; stroke: #2a352c; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.lt-skid__pipe { fill: none; stroke: #d3dbd5; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; }
+.lt-skid__glow path { fill: none; stroke: #e8fff0; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.lt-skid__flow path {
+  fill: none; stroke: #637b6f; stroke-width: 2.4; stroke-linecap: round;
+  stroke-dasharray: 2 18; animation: lt-skid-flow 900ms linear infinite;
+}
+@keyframes lt-skid-flow { to { stroke-dashoffset: -20; } }
+.lt-skid__site { fill: none; stroke: rgba(244,246,252,.8); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.lt-skid__flange-glow { opacity: 0; }
+
+.lt-skid__params {
+  position: absolute; left: 70px; top: 470px;
+  display: flex; flex-direction: column; gap: 2px;
+  font: 400 13px/1.55 var(--lt-font); color: rgba(244,246,252,.8);
+}
+.lt-skid__params span:first-child { color: var(--lt-sage); font-weight: 800; }
+.lt-skid__tags { position: absolute; left: 40px; top: 40px; display: grid; gap: 10px; justify-items: start; }
+.lt-skid__tags > *, .lt-skid__tags > * { grid-area: auto; }
+.lt-skid__tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 12px 7px 10px; border-radius: 4px;
+  background: var(--lt-mist); color: var(--lt-forest);
+  font: 800 13px/1.2 var(--lt-font); white-space: nowrap;
+  opacity: 0;
+}
+.lt-skid__tag--ready { position: absolute; left: 600px; top: 570px; }
+.lt-skid__caption { position: absolute; left: 40px; bottom: 10px; font: 500 12px/1.4 var(--lt-font); color: rgba(244,246,252,.6); opacity: 0; }
+.lt-skid__count { position: absolute; right: 0; bottom: 0; font: 800 13px/1.2 var(--lt-font); color: var(--lt-sage); }
+
+/* Compliance blok rechtsboven */
+.lt-skid__comp {
+  position: absolute; right: 0; top: 0;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px 16px; border: 1px solid var(--lt-sage); border-radius: 6px;
+  background: rgba(34,40,25,.92);
+  opacity: 0; transform: translateY(-8px);
+  transition: opacity 400ms var(--lt-ease-out), transform 500ms var(--lt-ease-out);
+}
+.lt-skid__comp.is-shown { opacity: 1; transform: none; }
+.lt-skid__comp p { display: grid; font: 800 13px/1.2 var(--lt-font); }
+.lt-skid__comp p span { grid-area: 1 / 1; transition: opacity 300ms; }
+.lt-skid__comp .is-verified, .lt-skid__comp.is-verified .is-input { opacity: 0; }
+.lt-skid__comp.is-verified .is-verified { opacity: 1; }
+.lt-skid__comp ul { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lt-skid__comp li {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 10px 5px 8px; border-radius: 3px;
+  border: 1px solid rgba(244,246,252,.5);
+  font: 500 12px/1.4 var(--lt-font); color: var(--lt-mist);
+  transition: background-color 300ms var(--d), color 300ms var(--d);
+}
+.lt-skid__comp li i {
+  display: grid; place-items: center; width: 10px; height: 10px;
+  border: 1px solid currentColor; border-radius: 2px;
+  transition: border-color 300ms var(--d);
+}
+.lt-skid__comp li svg { width: 9px; height: 7px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-dasharray: 12; stroke-dashoffset: 12; transition: stroke-dashoffset 400ms var(--lt-ease-out) var(--d); }
+.lt-skid__comp.is-verified li { background: var(--lt-mist); color: var(--lt-forest); }
+.lt-skid__comp.is-verified li i { border-color: transparent; }
+.lt-skid__comp.is-verified li svg { stroke-dashoffset: 0; }
+
+/* Mobiel: geen pin. Menu boven, eindstand van de skid eronder. */
+@media (max-width: 860px) {
+  .lt-skid { height: auto; padding: 112px var(--lt-gutter) 72px; }
+  .lt-skid__pin { position: relative; height: auto; overflow: hidden; }
+  .lt-skid__leaf { left: auto; right: -60%; top: -6%; width: 180%; height: auto; aspect-ratio: 1512 / 900; }
+  .lt-skid__board { position: static; width: auto; height: auto; transform: none; display: flex; flex-direction: column; gap: 40px; }
+  .lt-skid__left { position: static; width: auto; }
+  .lt-skid__toggle { position: static; align-self: flex-start; order: -1; }
+  .lt-skid__step.is-active { background: none; border-top: 1px solid rgba(99,123,111,.4); }
+  .lt-skid__stepbtn { padding: 16px 0; }
+  .lt-skid__more > div { padding: 0; }
+  .lt-skid__more p { color: rgba(244,246,252,.72); }
+  .lt-skid__get { color: var(--lt-mist); }
+  .lt-skid__step.is-active .lt-skid__chip { border-color: var(--lt-sage); color: rgba(244,246,252,.85); }
+  .lt-skid__left h2 { font-size: 32px; }
+  .lt-skid__step .lt-skid__more { grid-template-rows: 1fr; }
+  .lt-skid__step .lt-skid__more p, .lt-skid__step .lt-skid__get { opacity: 1; transform: none; }
+  .lt-skid__step .lt-skid__name { color: var(--lt-mist) !important; }
+  .lt-skid__right { position: relative; left: auto; top: auto; width: 100%; height: auto; }
+  .lt-skid__svg { position: relative; height: auto; aspect-ratio: 840 / 700; }
+  .lt-skid__params, .lt-skid__tags, .lt-skid__caption, .lt-skid__tag--ready, .lt-skid__count { display: none; }
+  .lt-skid__comp { position: static; margin-top: 16px; opacity: 1; transform: none; }
+  .lt-skid__comp ul { flex-wrap: wrap; }
+}
+
+/* Skid 3D render (js/skid3d.js): canvas onder de SVG lagen, SVG onderdelen uit */
+.lt-skid__canvas { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 840 / 700; pointer-events: none; }
+.has-3d .lt-skid__solid,
+.has-3d .lt-skid__flange { display: none; }
+
+/* Skid groter in beeld (desktop): render en SVG lagen schalen samen,
+   zodat plot, wireframe, glow en 3D precies op elkaar blijven liggen */
+@media (min-width: 861px) {
+  .lt-skid__svg, .lt-skid__canvas { transform: translate(30px, 0) scale(1.35); transform-origin: 350px 415px; }
+  .lt-skid__tag--ready { left: 717px; top: 620px; }
+}
+
+/* ==========================================================================
+   07 · Projects  (Figma 336:192)
+   ========================================================================== */
+.lt-projects { position: relative; background: var(--lt-mist); color: var(--lt-forest); padding: 64px var(--lt-gutter); }
+.lt-projects__head {
+  display: flex; justify-content: space-between; gap: 32px 48px;
+  width: 100%; max-width: 1384px; margin: 0 auto;
+}
+.lt-projects__head > div { max-width: 620px; }
+.lt-projects__eyebrow { margin: 0 0 1px; font: 700 20px/1.55 var(--lt-font); color: var(--lt-sage-dark); }
+.lt-projects h2 { margin: 0; font: 600 40px/1.12 var(--lt-font); letter-spacing: -.015em; color: var(--lt-forest); }
+.lt-projects__intro { margin: 0; padding-top: 64px; max-width: 520px; font: 400 20px/1.55 var(--lt-font); color: var(--lt-sage-dark); }
+.lt-projects__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 1176px; margin: 64px auto 0; }
+
+/* Kaart: foto boven, tekst onder, 37° hoek rechtsonder in de sectiekleur; groeit op hover */
+.lt-project {
+  position: relative; display: flex; flex-direction: column; min-height: 475px; border-radius: 8px; overflow: hidden;
+  background: var(--lt-white); color: var(--lt-forest); text-decoration: none;
+  transition: opacity 800ms var(--lt-ease-out) var(--d, 0ms), transform 800ms var(--lt-ease-out) var(--d, 0ms);
+}
+.lt-project:focus-visible { outline: 2px solid var(--lt-sage); outline-offset: 2px; }
+.lt-project__img { position: relative; flex: none; height: 297px; overflow: hidden; }
+.lt-project__img img { width: 100%; height: 380px; margin-top: -83px; object-fit: cover; display: block; transition: transform .8s var(--lt-ease-out); }
+.lt-project:hover .lt-project__img img { transform: scale(1.05); }
+.lt-project__body { position: relative; padding: 28px 24px 56px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.lt-project h3 { margin: 0; max-width: 440px; font: 600 22px/1.3 var(--lt-font); letter-spacing: -.005em; }
+.lt-project p { margin: 0; max-width: 408px; font: 500 16px/1.6 var(--lt-font); color: var(--lt-sage-dark); }
+.lt-project__chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 4px;
+  background: var(--lt-mist); color: var(--lt-forest); font: 800 13px/1.2 var(--lt-font);
+}
+.lt-project__chip svg { width: 10px; height: 10px; fill: var(--lt-sage-dark); flex: none; }
+.lt-project__corner {
+  position: absolute; right: -1px; bottom: -1px; width: 191px; height: 150px; fill: var(--lt-mist);
+  transform-origin: 100% 100%;
+  transition: transform var(--lt-dur-corner, 450ms) cubic-bezier(0, 0, .2, 1);
+}
+.lt-project:hover .lt-project__corner, .lt-project:focus-visible .lt-project__corner { transform: scale(1.22); }
+
+@media (max-width: 1100px) {
+  .lt-projects__head { flex-direction: column; }
+  .lt-projects__intro { padding-top: 0; }
+}
+@media (max-width: 760px) {
+  .lt-projects { padding: 88px var(--lt-gutter); }
+  .lt-projects h2 { font-size: 32px; }
+  .lt-projects__intro { font-size: 17px; }
+  .lt-projects__grid { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+  .lt-project { min-height: 0; }
+  .lt-project__img { position: relative; height: 220px; }
+  .lt-project__img img { height: 100%; margin-top: 0; }
+  .lt-project__body { padding: 20px 20px 72px; }
+  .lt-project__corner { width: 120px; height: 94px; }
+}
+
+/* ==========================================================================
+   07 · About  (Figma 344:8246)
+   ========================================================================== */
+.lt-about {
+  position: relative; overflow: hidden; background: var(--lt-forest); color: var(--lt-white);
+  padding: 128px var(--lt-gutter); display: flex; flex-direction: column; align-items: center; gap: 64px;
+}
+.lt-about > * { position: relative; width: 100%; max-width: 1312px; }
+.lt-about h2 { margin: 0; font: 600 40px/1.12 var(--lt-font); letter-spacing: -.015em; }
+.lt-about__row { display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 488px); gap: 64px; }
+.lt-about__img { border-radius: 8px; overflow: hidden; aspect-ratio: 760 / 506; }
+.lt-about__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lt-about__story { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.lt-about__story p { margin: 0; max-width: 400px; font: 500 16px/1.6 var(--lt-font); }
+.lt-about__story .lt-about__lead { font: 700 20px/1.55 var(--lt-font); }
+/* Decoratief blad rechtsonder, 146° gedraaid zoals in Figma */
+.lt-about__leaf {
+  position: absolute; width: 375px; height: 1035px; max-width: none;
+  left: calc(50% + 404px); top: 113px; fill: #83816a; opacity: .7;
+  transform: rotate(-146.46deg); transform-origin: 50% 50%; pointer-events: none;
+}
+@media (max-width: 900px) {
+  .lt-about { padding: 88px var(--lt-gutter); gap: 40px; }
+  .lt-about h2 { font-size: 32px; }
+  .lt-about__row { grid-template-columns: 1fr; gap: 32px; }
+  .lt-about__leaf { left: 45%; top: 300px; }
+}
+
+
+
+/* ==========================================================================
+   Typografie volgens de Figma text styles (LT/…). Staat als laatste, zodat
+   deze waarden winnen van de losse sectiestijlen.
+   ========================================================================== */
+:root {
+  --lt-t-display: 600 clamp(44px, 5.3vw, 80px)/1.05 var(--lt-font);   /* LT/Display 80/84, -2.5% */
+  --lt-t-h1: 600 clamp(40px, 3.7vw, 56px)/1.08 var(--lt-font);        /* LT/H1 56/108%, -2% */
+  --lt-t-h2: 600 clamp(32px, 2.65vw, 40px)/1.12 var(--lt-font);       /* LT/H2 40/112%, -1.5% */
+  --lt-t-h3: 600 28px/1.22 var(--lt-font);                            /* LT/H3, -1% */
+  --lt-t-h4: 600 22px/1.3 var(--lt-font);                             /* LT/H4, -0.5% */
+  --lt-t-body-lg: 400 20px/1.55 var(--lt-font);                       /* LT/Body large */
+  --lt-t-body: 500 16px/1.6 var(--lt-font);                           /* LT/Body */
+}
+.lt-hero__title, .lt-ready__title { font: var(--lt-t-display); letter-spacing: -.025em; }
+.lt-expertise__head h2, .lt-exp__block h3, .lt-cta__content h2 { font: var(--lt-t-h1); letter-spacing: -.02em; }
+.lt-ready__list, .lt-projects h2, .lt-about h2, .lt-skid__left h2, .lt-faq__sticky h2 { font: var(--lt-t-h2); letter-spacing: -.015em; }
+.lt-ready__cols h3, .lt-footer__top h2 { font: var(--lt-t-h3); letter-spacing: -.01em; }
+.lt-project h3, .lt-footer__meta a, .lt-footer__meta strong { font: var(--lt-t-h4); letter-spacing: -.005em; }
+.lt-hero__intro, .lt-expertise__head p, .lt-exp__block p, .lt-cta__content p, .lt-projects__intro { font: var(--lt-t-body-lg); }
+.lt-ready__cols p, .lt-footer__top p { font: var(--lt-t-body); }
+@media (max-width: 767px) {
+  .lt-hero__intro, .lt-projects__intro { font-size: 17px; }
+}
+/* --------------------------------------------------------------------------
+   Mobiel menu (Figma LT / Navigation / Mobile): tot 860px klapt de pil naar
+   beneden uit tot een wit paneel met de links en de Request a quote knop.
+   -------------------------------------------------------------------------- */
+.lt-nav__menu-open { display: none; }
+@media (max-width: 860px) {
+  .lt-nav.is-open {
+    position: absolute; top: 16px; left: 16px; right: 16px;
+    flex-direction: column; align-items: stretch; gap: 0;
+    height: auto; padding: 12px 12px 24px 16px;
+    box-shadow: 0 16px 40px rgba(34, 40, 25, .18);
+    animation: lt-nav-drop 450ms var(--lt-ease-out) both;
+  }
+  .lt-nav.is-open .lt-nav__swap { width: auto !important; height: auto; overflow: visible; display: flex; flex-direction: column; }
+  .lt-nav.is-open .lt-nav__menu { position: static; align-self: flex-end; opacity: 1; transform: none; pointer-events: auto; height: 40px; }
+  .lt-nav.is-open .lt-nav__menu-closed { display: none; }
+  .lt-nav.is-open .lt-nav__menu-open { display: inline; }
+  .lt-nav.is-open .lt-nav__burger i { width: 34px; transition: transform 300ms var(--lt-ease-out); }
+  .lt-nav.is-open .lt-nav__burger i:first-child { transform: translateY(3.25px) rotate(45deg) scaleX(.6); }
+  .lt-nav.is-open .lt-nav__burger i:last-child { transform: translateY(-3.25px) rotate(-45deg) scaleX(.6); }
+  .lt-nav.is-open .lt-nav__links { position: static; height: auto; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 0; white-space: normal; }
+  .lt-nav.is-open .lt-nav__links li { border-bottom: 1px solid #d9dedb; opacity: 1; transform: none; }
+  .lt-nav.is-open .lt-nav__links a { display: block; padding: 16px 0; font: 600 22px/1.3 var(--lt-font); letter-spacing: -.005em; }
+  .lt-nav.is-open .lt-nav__links a::after { display: none; }
+  /* ook als de header gekrompen is na scrollen (.is-scrolled zet de pil op 52px) */
+  .lt-nav.is-open, .lt-header.is-scrolled .lt-nav.is-open { height: calc(100vh - 48px); height: calc(100svh - 48px); }
+  .lt-nav.is-open .lt-nav__mail { display: flex; }
+  /* Knop onderin het paneel: forest met sage haakje (Figma: Primary, trailing icon) */
+  .lt-nav.is-open .lt-nav__cta {
+    --btn-bg: var(--lt-forest) !important; --btn-leaf: var(--lt-sage) !important;
+    display: inline-flex; justify-content: space-between; margin-top: auto; padding: 4px 4px 4px 16px;
+  }
+  .lt-nav.is-open .lt-nav__cta-icon { display: grid; }
+}
+.lt-nav__mail { display: none; flex-direction: column; gap: 8px; margin-top: 48px; color: #596359; }
+.lt-nav__mail span { font: 500 16px/1.6 var(--lt-font); }
+.lt-nav__mail a { font: 600 22px/1.3 var(--lt-font); letter-spacing: -.005em; text-decoration: none; overflow-wrap: anywhere; }
+.lt-nav__cta-icon { display: none; }
+
+/* --------------------------------------------------------------------------
+   Mobiel volgens Figma (Homepage / Mobile): hero kaarten als twee balken
+   onderin in plaats van de klantenbalk, footer met contactgegevens boven
+   de links en een groter woordmerk.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .lt-clients { display: none; }
+  .lt-hero__cards { display: grid; grid-template-columns: 1fr; left: 0; right: 0; width: auto; filter: none; }
+  .lt-card__img { display: none; }
+  .lt-card__bar { height: 84px; padding: 0 16px; font-size: 19.5px; }
+  .lt-hero__content { bottom: 208px; }
+}
+@media (max-width: 900px) {
+  .lt-footer { display: flex; flex-direction: column; }
+  .lt-footer__top { display: contents; }
+  .lt-footer__top > div { order: 1; }
+  .lt-footer__meta { order: 2; margin-top: 48px; grid-template-columns: 1fr; }
+  .lt-footer__nav { order: 3; margin-top: 48px; }
+  .lt-footer__brand { order: 4; }
+  .lt-footer__bottom { order: 5; }
+  .lt-footer__brand { gap: 16px; }
+  .lt-footer__brand .wordmark { width: auto; flex: 1; min-width: 0; }
+}
+/* Paneel groeit vanuit de menu pil rechtsboven naar beneden */
+@keyframes lt-nav-drop {
+  from { clip-path: inset(0 0 calc(100% - 64px) calc(100% - 130px) round 2px); }
+  to   { clip-path: inset(0 0 0 0 round 2px); }
+}
+@media (prefers-reduced-motion: reduce) { .lt-nav.is-open { animation: none; } }
+/* Collage op mobiel volgens Figma (Homepage / Mobile): grote foto boven,
+   daaronder klep + lijntekening naast elkaar, tekst eronder. Inline --x/--y
+   zijn de desktop posities, daarom !important. */
+@media (max-width: 767px) {
+  .lt-collage__stage { width: calc(100vw - 32px); max-width: none; aspect-ratio: 358 / 700; }
+  .lt-collage__stage [data-m="slot"]  { --x: 0% !important; --y: 0% !important; --w: 100% !important; --h: 42.86% !important; }
+  .lt-collage__stage [data-m="valve"] { --x: 0% !important; --y: 46.29% !important; --w: 48.32% !important; --h: 21.43% !important; }
+  .lt-collage__stage [data-m="line"]  { --x: 51.68% !important; --y: 46.29% !important; --w: 48.32% !important; --h: 21.43% !important; }
+  .lt-collage__stage [data-m="text"]  { --x: 0% !important; --y: 71.14% !important; --w: 100% !important; --h: 28.86% !important; }
+  .lt-collage__stage [data-m="team"], .lt-collage__stage [data-m="leaf"] { display: none; }
+  .lt-collage__item--text p { font: 600 22px/1.3 var(--lt-font); letter-spacing: -.005em; }
+}
+/* Ready for every stage op mobiel (Figma): geen sticky foto en crossfade,
+   gewoon onder elkaar: foto, titel, tekst, knop per blok. De foto's worden
+   door een klein script uit de desktop stage in elk blok gekloond. */
+.lt-exp__mimg { display: none; }
+@media (max-width: 860px) {
+  .lt-expertise { padding: 96px var(--lt-gutter); }
+  .lt-exp__card { display: none; }
+  .lt-expertise__head { margin-bottom: 48px; }
+  .lt-exp__text { display: flex; flex-direction: column; gap: 64px; }
+  .lt-exp__block { min-height: 0; justify-content: flex-start; padding-bottom: 0; gap: 16px; }
+  .lt-exp__block > div { background: none; padding: 8px 0 0; }
+  .lt-exp__block > div, .lt-exp__block > .lt-btn { opacity: 1; transform: none; }
+  .lt-exp__mimg { display: block; order: -1; width: 100%; height: 230px; object-fit: cover; border-radius: 4px; }
+  .lt-exp__block h3 { font-size: 40px; }
+  .lt-exp__block p { margin-top: 12px; font: 500 16px/1.6 var(--lt-font); }
+}
+/* How it works op mobiel volgens Figma: kop, toggle, skid bovenin,
+   daaronder de stappen als accordeon met de actieve stap als witte kaart. */
+@media (max-width: 860px) {
+  .lt-skid__board { gap: 24px; }
+  .lt-skid__left { display: contents; }
+  .lt-skid__left h2 { order: 1; }
+  .lt-skid__toggle { order: 2; }
+  .lt-skid__right { order: 3; }
+  .lt-skid__steps { order: 4; }
+  .lt-skid__left h2 { font: var(--lt-t-h2); letter-spacing: -.015em; }
+  /* actieve stap: witte kaart, de rest dicht */
+  .lt-skid__step.is-active { background: #fff; border-top: 2px solid #40594c; border-radius: 0 0 4px 4px; }
+  .lt-skid__stepbtn { padding: 16px; }
+  .lt-skid__more > div { padding: 0 16px; }
+  .lt-skid__step .lt-skid__more { grid-template-rows: 0fr; }
+  .lt-skid__step.is-active .lt-skid__more { grid-template-rows: 1fr; }
+  .lt-skid__step .lt-skid__more p, .lt-skid__step .lt-skid__get { opacity: 0; }
+  .lt-skid__step.is-active .lt-skid__more p, .lt-skid__step.is-active .lt-skid__get { opacity: 1; }
+  .lt-skid__step .lt-skid__name { color: rgba(244,246,252,.7) !important; }
+  .lt-skid__step.is-active .lt-skid__name { color: #40594c !important; }
+  .lt-skid__step.is-active .lt-skid__more p { color: #596359; }
+  .lt-skid__step.is-active .lt-skid__get { color: #40594c; }
+  .lt-skid__step.is-active .lt-skid__chip { border-color: #40594c; color: #40594c; }
+  /* chip "System check" linksboven op de skid, zoals in Figma */
+  .lt-skid__tags { display: grid; left: 0; top: 0; z-index: 1; }
+  .lt-skid__tags > :not([data-skid-tag="4"]) { display: none; }
+  .lt-skid__tags [data-skid-tag="4"] { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+  .lt-skid__leaf { display: none; }
+  /* skid vult de breedte: inzoomen op de tekening (die staat in het canvas op x 21-74%, y 34-85%) */
+  .lt-skid__right { overflow: hidden; }
+  .lt-skid__svg, .lt-skid__canvas { transform-origin: 47.5% 59.5%; transform: translate(2.5%, -4%) scale(1.75); }
+}
+/* Footer contact: e-mailadres past op één regel bij 900-1300px breed */
+@media (min-width: 901px) and (max-width: 1300px) {
+  .lt-footer__meta a, .lt-footer__meta strong { font-size: clamp(18px, 1.6vw, 22px); }
+}
+/* Tablet (601-860px): menu als smaller paneel rechtsboven in plaats van schermvullend */
+@media (min-width: 601px) and (max-width: 860px) {
+  .lt-nav.is-open, .lt-header.is-scrolled .lt-nav.is-open { left: auto; width: 420px; height: auto; }
+  .lt-nav.is-open .lt-nav__cta { margin-top: 32px; }
+}
+/* CTA op mobiel zoals Figma: foto minder ingezoomd zodat beide engineers in beeld
+   staan, gezichten boven de tekst; onderste deel loopt via het verloop over in forest. */
+@media (max-width: 767px) {
+  .lt-cta { padding-bottom: 96px; }
+  .lt-cta__bg img { height: 70%; object-position: 45% 0; }
+}
+/* --------------------------------------------------------------------------
+   Subtitels (Figma: Body large Bold 20/155) en titelgroottes per Figma.
+   Semantiek: één h1 (hero), elke sectie een h2, blokken daarbinnen h3.
+   De visuele grootte volgt de Figma style, los van het heading niveau.
+   -------------------------------------------------------------------------- */
+.lt-eyebrow { margin: 0 0 8px; font: 700 20px/1.55 var(--lt-font); color: inherit; }
+.lt-eyebrow--muted { color: #4f6255; }
+.lt-eyebrow--sage { color: var(--lt-sage-dark); }
+.lt-hero__eyebrow {
+  color: var(--lt-white); margin-bottom: 12px;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 600ms var(--lt-ease-out), transform 600ms var(--lt-ease-out); transition-delay: 80ms;
+}
+.is-loaded .lt-hero__eyebrow { opacity: 1; transform: none; }
+.lt-expertise__head .lt-eyebrow { color: var(--lt-white); }
+/* H1 stijl (56) voor sectietitels die in Figma H1 zijn */
+.lt-projects h2, .lt-about h2, .lt-skid__left h2 { font: var(--lt-t-h1); letter-spacing: -.02em; }
+.lt-skid__left h2 { max-width: 440px; }
+.lt-skid__left { gap: 28px; }
+.lt-skid__left .lt-eyebrow { margin-bottom: -20px; }
+/* FAQ intro: Body large Bold */
+.lt-faq__sticky p:not(.lt-eyebrow) { font: 700 20px/1.55 var(--lt-font); }
+.lt-faq__sticky .lt-eyebrow { margin-bottom: -16px; }
+/* Stapnummers (Figma Label 13) */
+.lt-skid__num { flex: none; }
+.lt-skid__step.is-active .lt-skid__num { color: #40594c; }
+/* Blad bij About: sage, 70% (Figma color/bg/accent) */
+.lt-about__leaf { fill: var(--lt-sage); }
+/* Subtitel en titel als één kop-blok (Figma: 8px ertussen), niet de 64px sectie gap */
+.lt-about__head .lt-eyebrow { margin-bottom: 8px; }
+/* Werkvoorbereiding blok onder Expertise */
+.lt-expertise__more { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; max-width: 620px; margin-top: 96px; padding-left: 2px; }
+.lt-expertise__more p { margin: 0; font: var(--lt-t-body-lg); color: rgba(255,255,255,.85); }
+.lt-expertise__more strong { font-weight: 700; color: var(--lt-white); }
+@media (max-width: 860px) {
+  .lt-skid__left .lt-eyebrow { order: 0; margin-bottom: -16px; }
+  .lt-skid__left h2 { font: var(--lt-t-h1); max-width: none; }
+  .lt-expertise__more { margin-top: 64px; }
+  .lt-expertise__more p { font: 500 16px/1.6 var(--lt-font); }
+  .lt-eyebrow { font-size: 18px; }
+}
+/* In de mobiele Figma staat "Certified system integrator" niet in de hero */
+@media (max-width: 767px) { .lt-hero__eyebrow { display: none; } }
+/* Projectkaarten: opsomming zoals bij de skid stappen (haakje + vet) */
+.lt-project__get { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; font: 700 16px/1.4 var(--lt-font); color: var(--lt-sage-dark); }
+.lt-project__get li { display: flex; align-items: center; gap: 8px; }
+.lt-project__get svg { width: 10px; height: 10px; fill: currentColor; flex: none; }
+
+/* Losse pagina's (index.php) */
+.lt-page { padding: 200px max(24px, calc((100% - 880px) / 2)) 120px; background: var(--lt-mist); color: var(--lt-forest); }
+.lt-page h1 { font: var(--lt-t-h1); margin: 0 0 40px; }
+.lt-page__img img { display: block; width: 100%; height: auto; margin-bottom: 40px; }
+.lt-page__content { font: var(--lt-t-body-lg); }
+.lt-page__content > * + * { margin-top: 1em; }

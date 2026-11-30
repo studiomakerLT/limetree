@@ -1,0 +1,126 @@
+{
+  "key": "group_lt_options",
+  "title": "Site instellingen",
+  "fields": [
+    {
+      "key": "field_lt_o_email",
+      "label": "E-mailadres",
+      "name": "email",
+      "type": "email",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_lt_o_header_button",
+      "label": "Knop in de header",
+      "name": "header_button",
+      "type": "link",
+      "instructions": "",
+      "required": 0,
+      "return_format": "array"
+    },
+    {
+      "key": "field_lt_o_client_logos",
+      "label": "Klantlogo's (hero)",
+      "name": "client_logos",
+      "type": "repeater",
+      "instructions": "",
+      "required": 0,
+      "sub_fields": [
+        {
+          "key": "field_lt_o_client_logos_image",
+          "label": "Logo",
+          "name": "image",
+          "type": "image",
+          "instructions": "",
+          "required": 0,
+          "return_format": "id",
+          "preview_size": "medium"
+        },
+        {
+          "key": "field_lt_o_client_logos_name",
+          "label": "Naam",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_lt_o_client_logos_wide",
+          "label": "Breed logo",
+          "name": "wide",
+          "type": "true_false",
+          "instructions": "",
+          "required": 0,
+          "ui": 1
+        }
+      ],
+      "layout": "block",
+      "button_label": "Rij toevoegen"
+    },
+    {
+      "key": "field_lt_o_footer_title",
+      "label": "Footer: titel",
+      "name": "footer_title",
+      "type": "textarea",
+      "instructions": "Enter = nieuwe regel.",
+      "required": 0,
+      "rows": 2,
+      "new_lines": ""
+    },
+    {
+      "key": "field_lt_o_footer_text",
+      "label": "Footer: tekst",
+      "name": "footer_text",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_lt_o_footer_button",
+      "label": "Footer: knop",
+      "name": "footer_button",
+      "type": "link",
+      "instructions": "",
+      "required": 0,
+      "return_format": "array"
+    },
+    {
+      "key": "field_lt_o_based_in",
+      "label": "Footer: based in",
+      "name": "based_in",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_lt_o_working_across",
+      "label": "Footer: working across",
+      "name": "working_across",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "options_page",
+        "operator": "==",
+        "value": "site-instellingen"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0,
+  "modified": 1796052200
+}

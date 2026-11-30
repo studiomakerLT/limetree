@@ -1,0 +1,697 @@
+{
+  "key": "group_lt_home",
+  "title": "Homepage",
+  "fields": [
+    {
+      "key": "field_lt_sections",
+      "label": "Secties",
+      "name": "sections",
+      "type": "flexible_content",
+      "button_label": "Sectie toevoegen",
+      "instructions": "",
+      "required": 0,
+      "layouts": {
+        "layout_lt_hero": {
+          "key": "layout_lt_hero",
+          "name": "hero",
+          "label": "Hero",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_lt_s_hero_eyebrow",
+              "label": "Subtitel",
+              "name": "eyebrow",
+              "type": "text",
+              "instructions": "",
+              "required": 0
+            },
+            {
+              "key": "field_lt_s_hero_title",
+              "label": "Titel",
+              "name": "title",
+              "type": "textarea",
+              "instructions": "Enter = nieuwe regel.",
+              "required": 0,
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_hero_intro",
+              "label": "Intro",
+              "name": "intro",
+              "type": "textarea",
+              "instructions": "Enter = nieuwe regel.",
+              "required": 0,
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_hero_button_primary",
+              "label": "Knop 1",
+              "name": "button_primary",
+              "type": "link",
+              "instructions": "",
+              "required": 0,
+              "return_format": "array"
+            },
+            {
+              "key": "field_lt_s_hero_button_secondary",
+              "label": "Knop 2 (outline)",
+              "name": "button_secondary",
+              "type": "link",
+              "instructions": "",
+              "required": 0,
+              "return_format": "array"
+            },
+            {
+              "key": "field_lt_s_hero_image",
+              "label": "Header foto",
+              "name": "image",
+              "type": "image",
+              "instructions": "Grote donkergroene foto, krimpt bij scroll naar het midden.",
+              "required": 0,
+              "return_format": "id",
+              "preview_size": "medium"
+            },
+            {
+              "key": "field_lt_s_hero_collage_photo",
+              "label": "Foto in het midden van de collage",
+              "name": "collage_photo",
+              "type": "image",
+              "instructions": "Vervangt de header foto als die geland is.",
+              "required": 0,
+              "return_format": "id",
+              "preview_size": "medium"
+            },
+            {
+              "key": "field_lt_s_hero_collage_team",
+              "label": "Collage: foto links boven",
+              "name": "collage_team",
+              "type": "image",
+              "instructions": "",
+              "required": 0,
+              "return_format": "id",
+              "preview_size": "medium"
+            },
+            {
+              "key": "field_lt_s_hero_collage_text",
+              "label": "Collage: tekst links",
+              "name": "collage_text",
+              "type": "textarea",
+              "instructions": "",
+              "required": 0,
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_hero_collage_valve",
+              "label": "Collage: foto rechts",
+              "name": "collage_valve",
+              "type": "image",
+              "instructions": "",
+              "required": 0,
+              "return_format": "id",
+              "preview_size": "medium"
+            },
+            {
+              "key": "field_lt_s_hero_collage_line",
+              "label": "Collage: lijntekening rechts onder",
+              "name": "collage_line",
+              "type": "image",
+              "instructions": "",
+              "required": 0,
+              "return_format": "id",
+              "preview_size": "medium"
+            },
+            {
+              "key": "field_lt_s_hero_cards",
+              "label": "Kaarten rechts onder",
+              "name": "cards",
+              "type": "repeater",
+              "instructions": "",
+              "required": 0,
+              "sub_fields": [
+                {
+                  "key": "field_lt_s_hero_cards_label",
+                  "label": "Label",
+                  "name": "label",
+                  "type": "text",
+                  "instructions": "",
+                  "required": 0
+                },
+                {
+                  "key": "field_lt_s_hero_cards_image",
+                  "label": "Foto",
+                  "name": "image",
+                  "type": "image",
+                  "instructions": "",
+                  "required": 0,
+                  "return_format": "id",
+                  "preview_size": "medium"
+                },
+                {
+                  "key": "field_lt_s_hero_cards_link",
+                  "label": "Link",
+                  "name": "link",
+                  "type": "link",
+                  "instructions": "",
+                  "required": 0,
+                  "return_format": "array"
+                }
+              ],
+              "layout": "block",
+              "button_label": "Rij toevoegen",
+              "max": 2
+            }
+          ]
+        },
+        "layout_lt_ready": {
+          "key": "layout_lt_ready",
+          "name": "ready",
+          "label": "Ready for",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_lt_s_ready_title",
+              "label": "Titel",
+              "name": "title",
+              "type": "text",
+              "instructions": "",
+              "required": 0
+            },
+            {
+              "key": "field_lt_s_ready_words",
+              "label": "Woorden",
+              "name": "words",
+              "type": "textarea",
+              "instructions": "Eén per regel.",
+              "required": 0,
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_ready_columns",
+              "label": "Kolommen",
+              "name": "columns",
+              "type": "repeater",
+              "instructions": "",
+              "required": 0,
+              "sub_fields": [
+                {
+                  "key": "field_lt_s_ready_columns_title",
+                  "label": "Titel",
+                  "name": "title",
+                  "type": "text",
+                  "instructions": "",
+                  "required": 0
+                },
+                {
+                  "key": "field_lt_s_ready_columns_text",
+                  "label": "Tekst",
+                  "name": "text",
+                  "type": "textarea",
+                  "instructions": "",
+                  "required": 0,
+                  "rows": 4,
+                  "new_lines": ""
+                }
+              ],
+              "layout": "block",
+              "button_label": "Rij toevoegen",
+              "max": 2
+            }
+          ]
+        },
+        "layout_lt_expertise": {
+          "key": "layout_lt_expertise",
+          "name": "expertise",
+          "label": "Markten (sticky)",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_lt_s_expertise_eyebrow",
+              "label": "Subtitel",
+              "name": "eyebrow",
+              "type": "text",
+              "instructions": "",
+              "required": 0
+            },
+            {
+              "key": "field_lt_s_expertise_title",
+              "label": "Titel",
+              "name": "title",
+              "type": "textarea",
+              "instructions": "Enter = nieuwe regel.",
+              "required": 0,
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_expertise_text",
+              "label": "Tekst",
+              "name": "text",
+              "type": "textarea",
+              "instructions": "",
+              "required": 0,
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_expertise_blocks",
+              "label": "Blokken",
+              "name": "blocks",
+              "type": "repeater",
+              "instructions": "",
+              "required": 0,
+              "sub_fields": [
+                {
+                  "key": "field_lt_s_expertise_blocks_title",
+                  "label": "Titel",
+                  "name": "title",
+                  "type": "text",
+                  "instructions": "",
+                  "required": 0
+                },
+                {
+                  "key": "field_lt_s_expertise_blocks_text",
+                  "label": "Tekst",
+                  "name": "text",
+                  "type": "textarea",
+                  "instructions": "",
+                  "required": 0,
+                  "rows": 3,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_lt_s_expertise_blocks_image",
+                  "label": "Foto",
+                  "name": "image",
+                  "type": "image",
+                  "instructions": "",
+                  "required": 0,
+                  "return_format": "id",
+                  "preview_size": "medium"
+                },
+                {
+                  "key": "field_lt_s_expertise_blocks_button",
+                  "label": "Knop",
+                  "name": "button",
+                  "type": "link",
+                  "instructions": "",
+                  "required": 0,
+                  "return_format": "array"
+                },
+                {
+                  "key": "field_lt_s_expertise_blocks_button_style",
+                  "label": "Knopstijl",
+                  "name": "button_style",
+                  "type": "select",
+                  "instructions": "",
+                  "required": 0,
+                  "choices": {
+                    "white": "Wit",
+                    "secondary": "Groen"
+                  },
+                  "default_value": "white"
+                }
+              ],
+              "layout": "block",
+              "button_label": "Rij toevoegen",
+              "min": 1
+            },
+            {
+              "key": "field_lt_s_expertise_more_text",
+              "label": "Tekst onder de blokken",
+              "name": "more_text",
+              "type": "textarea",
+              "instructions": "<strong>vet</strong> mag.",
+              "required": 0,
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_expertise_more_button",
+              "label": "Knop onder de blokken",
+              "name": "more_button",
+              "type": "link",
+              "instructions": "",
+              "required": 0,
+              "return_format": "array"
+            }
+          ]
+        },
+        "layout_lt_process": {
+          "key": "layout_lt_process",
+          "name": "process",
+          "label": "Werkwijze (skid)",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_lt_s_process_eyebrow",
+              "label": "Subtitel",
+              "name": "eyebrow",
+              "type": "text",
+              "instructions": "",
+              "required": 0
+            },
+            {
+              "key": "field_lt_s_process_title",
+              "label": "Titel",
+              "name": "title",
+              "type": "textarea",
+              "instructions": "Enter = nieuwe regel.",
+              "required": 0,
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_process_steps",
+              "label": "Stappen",
+              "name": "steps",
+              "type": "repeater",
+              "instructions": "De skid animatie heeft vijf fases, daarom altijd vijf stappen.",
+              "required": 0,
+              "sub_fields": [
+                {
+                  "key": "field_lt_s_process_steps_name",
+                  "label": "Naam",
+                  "name": "name",
+                  "type": "text",
+                  "instructions": "",
+                  "required": 0
+                },
+                {
+                  "key": "field_lt_s_process_steps_text",
+                  "label": "Tekst",
+                  "name": "text",
+                  "type": "textarea",
+                  "instructions": "",
+                  "required": 0,
+                  "rows": 3,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_lt_s_process_steps_bullets",
+                  "label": "Bullets",
+                  "name": "bullets",
+                  "type": "textarea",
+                  "instructions": "Eén per regel.",
+                  "required": 0,
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_lt_s_process_steps_chip",
+                  "label": "Compliance label",
+                  "name": "chip",
+                  "type": "select",
+                  "instructions": "",
+                  "required": 0,
+                  "choices": {
+                    "none": "Geen",
+                    "og": "Bij Oil & Gas",
+                    "nt": "Bij New technologies"
+                  },
+                  "default_value": "none"
+                }
+              ],
+              "layout": "block",
+              "button_label": "Rij toevoegen",
+              "min": 5,
+              "max": 5
+            }
+          ]
+        },
+        "layout_lt_projects": {
+          "key": "layout_lt_projects",
+          "name": "projects",
+          "label": "Projecten",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_lt_s_projects_eyebrow",
+              "label": "Subtitel",
+              "name": "eyebrow",
+              "type": "text",
+              "instructions": "",
+              "required": 0
+            },
+            {
+              "key": "field_lt_s_projects_title",
+              "label": "Titel",
+              "name": "title",
+              "type": "textarea",
+              "instructions": "Enter = nieuwe regel.",
+              "required": 0,
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_projects_intro",
+              "label": "Intro",
+              "name": "intro",
+              "type": "textarea",
+              "instructions": "",
+              "required": 0,
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_projects_projects",
+              "label": "Projecten",
+              "name": "projects",
+              "type": "relationship",
+              "instructions": "Leeg = de twee nieuwste projecten.",
+              "required": 0,
+              "post_type": [
+                "project"
+              ],
+              "filters": [
+                "search"
+              ],
+              "return_format": "object",
+              "max": 2
+            }
+          ]
+        },
+        "layout_lt_about": {
+          "key": "layout_lt_about",
+          "name": "about",
+          "label": "Over ons",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_lt_s_about_eyebrow",
+              "label": "Subtitel",
+              "name": "eyebrow",
+              "type": "text",
+              "instructions": "",
+              "required": 0
+            },
+            {
+              "key": "field_lt_s_about_title",
+              "label": "Titel",
+              "name": "title",
+              "type": "textarea",
+              "instructions": "Enter = nieuwe regel.",
+              "required": 0,
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_about_image",
+              "label": "Foto",
+              "name": "image",
+              "type": "image",
+              "instructions": "",
+              "required": 0,
+              "return_format": "id",
+              "preview_size": "medium"
+            },
+            {
+              "key": "field_lt_s_about_lead",
+              "label": "Intro (vet)",
+              "name": "lead",
+              "type": "textarea",
+              "instructions": "Enter = nieuwe regel.",
+              "required": 0,
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_about_text",
+              "label": "Tekst",
+              "name": "text",
+              "type": "textarea",
+              "instructions": "",
+              "required": 0,
+              "rows": 4,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_about_button",
+              "label": "Knop",
+              "name": "button",
+              "type": "link",
+              "instructions": "",
+              "required": 0,
+              "return_format": "array"
+            }
+          ]
+        },
+        "layout_lt_faq": {
+          "key": "layout_lt_faq",
+          "name": "faq",
+          "label": "FAQ",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_lt_s_faq_eyebrow",
+              "label": "Subtitel",
+              "name": "eyebrow",
+              "type": "text",
+              "instructions": "",
+              "required": 0
+            },
+            {
+              "key": "field_lt_s_faq_title",
+              "label": "Titel",
+              "name": "title",
+              "type": "textarea",
+              "instructions": "Enter = nieuwe regel.",
+              "required": 0,
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_faq_text",
+              "label": "Tekst",
+              "name": "text",
+              "type": "textarea",
+              "instructions": "",
+              "required": 0,
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_faq_avatars",
+              "label": "Contactpersonen (foto's)",
+              "name": "avatars",
+              "type": "gallery",
+              "instructions": "",
+              "required": 0,
+              "return_format": "id",
+              "max": 3
+            },
+            {
+              "key": "field_lt_s_faq_contact_text",
+              "label": "Tekst bij contactpersonen",
+              "name": "contact_text",
+              "type": "textarea",
+              "instructions": "",
+              "required": 0,
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_faq_items",
+              "label": "Vragen",
+              "name": "items",
+              "type": "repeater",
+              "instructions": "",
+              "required": 0,
+              "sub_fields": [
+                {
+                  "key": "field_lt_s_faq_items_question",
+                  "label": "Vraag",
+                  "name": "question",
+                  "type": "text",
+                  "instructions": "",
+                  "required": 0
+                },
+                {
+                  "key": "field_lt_s_faq_items_answer",
+                  "label": "Antwoord",
+                  "name": "answer",
+                  "type": "textarea",
+                  "instructions": "",
+                  "required": 0,
+                  "rows": 4,
+                  "new_lines": ""
+                }
+              ],
+              "layout": "block",
+              "button_label": "Rij toevoegen"
+            }
+          ]
+        },
+        "layout_lt_cta": {
+          "key": "layout_lt_cta",
+          "name": "cta",
+          "label": "Call to action",
+          "display": "block",
+          "sub_fields": [
+            {
+              "key": "field_lt_s_cta_title",
+              "label": "Titel",
+              "name": "title",
+              "type": "textarea",
+              "instructions": "Enter = nieuwe regel.",
+              "required": 0,
+              "rows": 2,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_cta_text",
+              "label": "Tekst",
+              "name": "text",
+              "type": "textarea",
+              "instructions": "",
+              "required": 0,
+              "rows": 3,
+              "new_lines": ""
+            },
+            {
+              "key": "field_lt_s_cta_button",
+              "label": "Knop",
+              "name": "button",
+              "type": "link",
+              "instructions": "",
+              "required": 0,
+              "return_format": "array"
+            },
+            {
+              "key": "field_lt_s_cta_image",
+              "label": "Achtergrond foto",
+              "name": "image",
+              "type": "image",
+              "instructions": "",
+              "required": 0,
+              "return_format": "id",
+              "preview_size": "medium"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "front_page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "seamless",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0,
+  "modified": 1796052200
+}

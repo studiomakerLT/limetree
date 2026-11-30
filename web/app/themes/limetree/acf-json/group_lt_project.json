@@ -1,0 +1,53 @@
+{
+  "key": "group_lt_project",
+  "title": "Project",
+  "fields": [
+    {
+      "key": "field_lt_p_market",
+      "label": "Markt",
+      "name": "market",
+      "type": "text",
+      "instructions": "Bijv. New technologies",
+      "required": 0
+    },
+    {
+      "key": "field_lt_p_summary",
+      "label": "Korte tekst",
+      "name": "summary",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_lt_p_bullets",
+      "label": "Bullets",
+      "name": "bullets",
+      "type": "textarea",
+      "instructions": "Eén per regel.",
+      "required": 0,
+      "rows": 3,
+      "new_lines": ""
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "project"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "hide_on_screen": "",
+  "active": true,
+  "description": "",
+  "show_in_rest": 0,
+  "modified": 1796052200
+}
