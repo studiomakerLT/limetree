@@ -401,18 +401,47 @@
                   "new_lines": ""
                 },
                 {
+                  "key": "field_lt_s_process_steps_text_nt",
+                  "label": "Tekst New technologies (optioneel)",
+                  "name": "text_nt",
+                  "type": "textarea",
+                  "instructions": "",
+                  "required": 0,
+                  "rows": 3,
+                  "new_lines": ""
+                },
+                {
+                  "key": "field_lt_s_process_steps_bullets_nt",
+                  "label": "Bullets New technologies (optioneel)",
+                  "name": "bullets_nt",
+                  "type": "textarea",
+                  "instructions": "",
+                  "required": 0,
+                  "rows": 2,
+                  "new_lines": ""
+                },
+                {
                   "key": "field_lt_s_process_steps_chip",
-                  "label": "Compliance label",
+                  "label": "Label",
                   "name": "chip",
                   "type": "select",
                   "instructions": "",
                   "required": 0,
                   "choices": {
                     "none": "Geen",
-                    "og": "Bij Oil & Gas",
-                    "nt": "Bij New technologies"
+                    "og": "Bij Oil and gas",
+                    "nt": "Bij New technologies",
+                    "both": "Bij beide markten"
                   },
                   "default_value": "none"
+                },
+                {
+                  "key": "field_lt_s_process_steps_chip_text",
+                  "label": "Labeltekst",
+                  "name": "chip_text",
+                  "type": "text",
+                  "instructions": "",
+                  "required": 0
                 }
               ],
               "layout": "block",
@@ -661,6 +690,15 @@
               "return_format": "array"
             },
             {
+              "key": "field_lt_s_cta_link",
+              "label": "Tekstlink naast de knop",
+              "name": "link",
+              "type": "link",
+              "instructions": "",
+              "required": 0,
+              "return_format": "array"
+            },
+            {
               "key": "field_lt_s_cta_image",
               "label": "Achtergrond foto",
               "name": "image",
@@ -693,5 +731,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1796053522
+  "modified": 1796220355
 }

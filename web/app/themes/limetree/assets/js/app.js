@@ -374,8 +374,7 @@
   });
 
   // E-mailadres kopiëren
-  var copy = document.querySelector('[data-copy]');
-  if (copy) copy.addEventListener('click', function () {
+  document.querySelectorAll('[data-copy]').forEach(function (copy) { copy.addEventListener('click', function () {
     var txt = copy.getAttribute('data-copy');
     var label = copy.querySelector('.lt-faq__copied');
     function done() {
@@ -384,7 +383,7 @@
       setTimeout(function () { copy.classList.remove('is-copied'); if (label) label.textContent = ''; }, 1600);
     }
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
-  });
+  }); });
 })();
 
 
@@ -792,11 +791,11 @@
   var comp = $('[data-skid-comp]');
   var svgTitle = $('[data-skid-svgtitle]');
   var titles = [
-    'Skid in opbouw: plot plan met afmetingen',
-    'Skid in opbouw: wireframe met vaten, pomp en leidingen',
-    'Skid in opbouw: onderdelen gebouwd in één frame',
-    'Skid tijdens de FAT: leidingen getest op flow en druk',
-    'Skid klaar voor gebruik, aangesloten op de site'
+    'Skid being built: plot plan with dimensions',
+    'Skid being built: wireframe with vessels, pump and piping',
+    'Skid being built: components integrated in one frame',
+    'Skid during the factory test: piping tested for flow and pressure',
+    'Skid ready for operation, connected on site'
   ];
   var market = 'og', progress = 0, active = -1, st = null;
 

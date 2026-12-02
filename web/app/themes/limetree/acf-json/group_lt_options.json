@@ -20,6 +20,42 @@
       "return_format": "array"
     },
     {
+      "key": "field_lt_o_contacts",
+      "label": "Contactpersonen",
+      "name": "contacts",
+      "type": "repeater",
+      "instructions": "",
+      "required": 0,
+      "sub_fields": [
+        {
+          "key": "field_lt_o_contacts_name",
+          "label": "Naam",
+          "name": "name",
+          "type": "text",
+          "instructions": "",
+          "required": 0
+        },
+        {
+          "key": "field_lt_o_contacts_email",
+          "label": "E-mailadres",
+          "name": "email",
+          "type": "email",
+          "instructions": "",
+          "required": 0
+        }
+      ],
+      "layout": "block",
+      "button_label": "Rij toevoegen"
+    },
+    {
+      "key": "field_lt_o_clients_caption",
+      "label": "Bijschrift klantenbalk (hero)",
+      "name": "clients_caption",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_lt_o_client_logos",
       "label": "Klantlogo's (hero)",
       "name": "client_logos",
@@ -97,8 +133,16 @@
     },
     {
       "key": "field_lt_o_working_across",
-      "label": "Footer: working across",
+      "label": "Footer: project execution experience in",
       "name": "working_across",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_lt_o_cert_caption",
+      "label": "Footer: tekst bij certificering",
+      "name": "cert_caption",
       "type": "text",
       "instructions": "",
       "required": 0
@@ -122,5 +166,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1796053522
+  "modified": 1796220355
 }

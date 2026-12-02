@@ -14,13 +14,16 @@
 		</nav>
 	</div>
 	<div class="lt-footer__meta">
-		<div><span>Contact</span><a href="mailto:<?php echo esc_attr(lt_email()); ?>"><?php echo esc_html(lt_email()); ?></a></div>
+		<div><span>Contact</span><?php foreach (lt_contacts() as $person) : ?><a href="mailto:<?php echo esc_attr($person['email']); ?>"><?php echo esc_html($person['name'] ?: $person['email']); ?></a><?php endforeach; ?></div>
 		<?php if ($v = lt_option('based_in')) : ?><div><span>Based in</span><strong><?php echo esc_html($v); ?></strong></div><?php endif; ?>
-		<?php if ($v = lt_option('working_across')) : ?><div><span>Working across</span><strong><?php echo esc_html($v); ?></strong></div><?php endif; ?>
+		<?php if ($v = lt_option('working_across')) : ?><div><span>Project execution experience in</span><strong><?php echo esc_html($v); ?></strong></div><?php endif; ?>
 	</div>
 	<div class="lt-footer__brand">
 		<?php echo lt_svg('wordmark'); ?>
-		<?php echo lt_svg('lrqa'); ?>
+		<div class="lt-footer__cert">
+			<?php echo lt_svg('lrqa'); ?>
+			<?php if ($cert = lt_option('cert_caption')) : ?><span><?php echo esc_html($cert); ?></span><?php endif; ?>
+		</div>
 	</div>
 	<div class="lt-footer__bottom">
 		<span>© <?php echo date('Y'); ?> <?php bloginfo('name'); ?></span>

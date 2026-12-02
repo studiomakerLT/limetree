@@ -1573,3 +1573,27 @@ h1, h2, h3, p { margin: 0; }
 .lt-page__img img { display: block; width: 100%; height: auto; margin-bottom: 40px; }
 .lt-page__content { font: var(--lt-t-body-lg); }
 .lt-page__content > * + * { margin-top: 1em; }
+
+
+/* Klantenbalk: bijschrift en namen zonder logo */
+.lt-clients__caption { flex: none; align-self: center; margin: 0 0 0 clamp(24px, 5.8vw, 88px); padding-right: 40px; font: 500 14px/1.3 var(--lt-font); color: rgba(244,246,252,.7); white-space: nowrap; }
+.lt-clients__name { flex: none; margin-right: 80px; font: 700 24px/1 var(--lt-font); letter-spacing: -.01em; color: var(--lt-white); white-space: nowrap; }
+@media (max-width: 900px) { .lt-clients__name { font-size: 20px; margin-right: 56px; } }
+
+/* Skid: andere tekst per markt bij sommige stappen */
+.lt-skid[data-market="og"] [data-variant="nt"], .lt-skid[data-market="nt"] [data-variant="og"] { display: none; }
+.lt-skid[data-market] .lt-skid__chip[data-chip="both"] { display: inline-block; }
+
+/* FAQ: meerdere contactpersonen */
+.lt-faq__people { display: grid; gap: 16px; }
+.lt-faq__person > span { display: block; margin-bottom: 4px; font: 700 14px/1.3 var(--lt-font); color: #596359; }
+.lt-faq__person .lt-faq__mailrow a { font-size: clamp(16px, 1.3vw, 20px); }
+
+/* CTA: tweede link als tekstlink */
+.lt-cta__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; }
+.lt-cta__link { font: 600 16px/1.4 var(--lt-font); color: var(--lt-white); text-underline-offset: 4px; }
+.lt-cta__link:hover { text-decoration-thickness: 2px; }
+
+/* Footer: contactpersonen en certificering */
+.lt-footer__meta a + a { margin-top: 8px; }
+.lt-footer__cert { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 13px/1.3 var(--lt-font); color: rgba(255,255,255,.6); text-align: center; }

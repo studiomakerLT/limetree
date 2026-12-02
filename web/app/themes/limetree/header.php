@@ -12,7 +12,7 @@
 	<a class="lt-header__logo" href="<?php echo esc_url(is_front_page() ? '#top' : home_url('/')); ?>" aria-label="<?php echo esc_attr(get_bloginfo('name')); ?>, home">
 		<?php echo lt_svg('logo'); ?>
 	</a>
-	<nav class="lt-nav" data-lt-nav aria-label="Hoofdmenu">
+	<nav class="lt-nav" data-lt-nav aria-label="Main menu">
 		<div class="lt-nav__swap" data-nav-swap>
 			<button class="lt-nav__menu" type="button" aria-expanded="false" aria-controls="lt-nav-links" data-nav-toggle>
 				<span class="lt-nav__menu-closed">menu</span><span class="lt-nav__menu-open">close</span> <span class="lt-nav__burger" aria-hidden="true"><i></i><i></i></span>

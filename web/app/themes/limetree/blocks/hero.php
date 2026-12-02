@@ -4,7 +4,7 @@
 $logos = lt_option('client_logos') ?: [];
 $arrow = fn($fill) => '<svg class="lt-card__arrow" width="53" height="20" viewBox="0 0 52.65 19.5" aria-hidden="true"><path d="M33.0383 0.134722L38.2372 3.78941C38.5358 4.01573 38.611 4.45264 38.3658 4.73604C34.7904 8.87487 26.0221 19.0812 26.0221 19.0812L0.487499 19.0812C0.101883 19.0812 0 18.897 0 18.525V11.9765C0 11.6046 0.101883 11.3015 0.487499 11.3015L22.6266 11.3015C22.6266 11.3015 29.6073 3.37808 32.0852 0.264617C32.3185 -0.0266566 32.7377 -0.0896353 33.0363 0.136691L33.0383 0.134722Z" fill="' . $fill . '"/></svg>';
 ?>
-<section class="lt-intro lt-stack" data-stack data-lt-intro data-header="dark" aria-label="Introductie">
+<section class="lt-intro lt-stack" data-stack data-lt-intro data-header="dark" aria-label="Introduction">
 	<div class="lt-intro__sticky">
 
 		<div class="lt-collage">
@@ -58,11 +58,16 @@ $arrow = fn($fill) => '<svg class="lt-card__arrow" width="53" height="20" viewBo
 		</div>
 
 		<?php if ($logos) : ?>
-			<div class="lt-clients" data-hero-clients aria-label="Trusted on projects for">
+			<?php $caption = lt_option('clients_caption'); ?>
+			<div class="lt-clients" data-hero-clients aria-label="<?php echo esc_attr($caption ?: 'References'); ?>">
+				<?php if ($caption) : ?><p class="lt-clients__caption" aria-hidden="true"><?php echo esc_html($caption); ?></p><?php endif; ?>
 				<div class="lt-clients__viewport">
 					<div class="lt-clients__track">
 						<?php for ($round = 0; $round < 6; $round++) : // herhaald voor de doorlopende band ?>
 							<?php foreach ($logos as $logo) : ?>
+								<?php if (empty($logo['image'])) : // geen logo: naam als tekst ?>
+									<span class="lt-clients__name"<?php echo $round ? ' aria-hidden="true"' : ''; ?>><?php echo esc_html($logo['name']); ?></span>
+								<?php continue; endif; ?>
 								<?php echo lt_image($logo['image'], 'full', [
 									'class' => 'lt-clients__logo' . (!empty($logo['wide']) ? ' lt-clients__logo--wide' : ''),
 									'alt'   => $round ? '' : ($logo['name'] ?? ''),

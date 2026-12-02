@@ -1,6 +1,5 @@
 <?php
 /* FAQ: tekst links sticky, accordion rechts. Eerste vraag staat open. */
-$email = lt_email();
 ?>
 <div class="lt-stack" data-stack>
 	<section class="lt-faq" id="faq" data-header="light" aria-labelledby="faq-title">
@@ -14,12 +13,19 @@ $email = lt_email();
 						<?php foreach (get_sub_field('avatars') ?: [] as $avatar) echo lt_image($avatar, 'thumbnail'); ?>
 					</div>
 					<p><?php echo esc_html(get_sub_field('contact_text')); ?></p>
-					<div class="lt-faq__mailrow">
-						<button class="lt-faq__copy" type="button" data-copy="<?php echo esc_attr($email); ?>" aria-label="Copy e-mail address">
-							<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg>
-							<span class="lt-faq__copied" role="status"></span>
-						</button>
-						<a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a>
+					<div class="lt-faq__people">
+						<?php foreach (lt_contacts() as $person) : ?>
+							<div class="lt-faq__person">
+								<?php if ($person['name']) : ?><span><?php echo esc_html($person['name']); ?></span><?php endif; ?>
+								<div class="lt-faq__mailrow">
+									<button class="lt-faq__copy" type="button" data-copy="<?php echo esc_attr($person['email']); ?>" aria-label="Copy e-mail address of <?php echo esc_attr($person['name'] ?: $person['email']); ?>">
+										<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg>
+										<span class="lt-faq__copied" role="status"></span>
+									</button>
+									<a href="mailto:<?php echo esc_attr($person['email']); ?>"><?php echo esc_html($person['email']); ?></a>
+								</div>
+							</div>
+						<?php endforeach; ?>
 					</div>
 				</div>
 			</div>

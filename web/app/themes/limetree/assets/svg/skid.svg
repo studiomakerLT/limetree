@@ -1,5 +1,5 @@
 <svg class="lt-skid__svg" viewBox="0 0 840 700" role="img" aria-labelledby="skid-svg-title">
-  <title id="skid-svg-title" data-skid-svgtitle>Skid in opbouw: plot plan met afmetingen</title>
+  <title id="skid-svg-title" data-skid-svgtitle>Skid being built: plot plan with dimensions</title>
   <defs>
     <linearGradient id="lt-skid-cyl" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="#e4e9e5"/><stop offset=".55" stop-color="#d3dad5"/><stop offset="1" stop-color="#b4bfb8"/>

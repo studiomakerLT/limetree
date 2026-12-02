@@ -16,23 +16,30 @@ $b = lt_bullet();
 				</svg>
 
 				<div class="lt-skid__toggle" role="group" aria-label="Market">
-					<button type="button" data-market-btn="og" aria-pressed="true">Oil &amp; Gas</button>
+					<button type="button" data-market-btn="og" aria-pressed="true">Oil and gas</button>
 					<button type="button" data-market-btn="nt" aria-pressed="false">New technologies</button>
 				</div>
 				<div class="lt-skid__left">
 					<?php if ($eyebrow = get_sub_field('eyebrow')) : ?><p class="lt-eyebrow lt-eyebrow--muted"><?php echo esc_html($eyebrow); ?></p><?php endif; ?>
 					<h2 id="skid-title"><?php echo lt_lines(get_sub_field('title')); ?></h2>
 					<ol class="lt-skid__steps">
-						<?php $i = 0; while (have_rows('steps')) : the_row(); $chip = get_sub_field('chip'); ?>
+						<?php $i = 0; while (have_rows('steps')) : the_row(); $chip = get_sub_field('chip'); $chip_text = get_sub_field('chip_text') ?: 'Safety and compliance'; ?>
 							<li class="lt-skid__step" data-skid-step>
 								<button type="button" class="lt-skid__stepbtn" data-skid-goto="<?php echo $i; ?>">
-									<span class="lt-skid__num"><?php printf('%02d', $i + 1); ?></span><span class="lt-skid__name"><?php echo esc_html(get_sub_field('name')); ?></span><?php if ($chip && $chip !== 'none') : ?><span class="lt-skid__chip" data-chip="<?php echo esc_attr($chip); ?>">Compliance &amp; safety</span><?php endif; ?>
+									<span class="lt-skid__num"><?php printf('%02d', $i + 1); ?></span><span class="lt-skid__name"><?php echo esc_html(get_sub_field('name')); ?></span><?php if ($chip && $chip !== 'none') : ?><span class="lt-skid__chip" data-chip="<?php echo esc_attr($chip); ?>"><?php echo esc_html($chip_text); ?></span><?php endif; ?>
 								</button>
 								<div class="lt-skid__more"><div>
-									<p><?php echo esc_html(get_sub_field('text')); ?></p>
-									<ul class="lt-skid__get">
-										<?php foreach (lt_list(get_sub_field('bullets')) as $item) : ?><li><?php echo $b . esc_html($item); ?></li><?php endforeach; ?>
-									</ul>
+									<?php
+									// Stappen met een eigen New technologies tekst krijgen twee varianten, de markt toggle wisselt ze.
+									$variants = get_sub_field('text_nt') ? ['og' => '', 'nt' => '_nt'] : ['' => ''];
+									foreach ($variants as $market => $suffix) : ?>
+										<div<?php echo $market ? ' data-variant="' . $market . '"' : ''; ?>>
+											<p><?php echo esc_html(get_sub_field('text' . $suffix)); ?></p>
+											<ul class="lt-skid__get">
+												<?php foreach (lt_list(get_sub_field('bullets' . $suffix)) as $item) : ?><li><?php echo $b . esc_html($item); ?></li><?php endforeach; ?>
+											</ul>
+										</div>
+									<?php endforeach; ?>
 								</div></div>
 							</li>
 						<?php $i++; endwhile; ?>
@@ -43,7 +50,7 @@ $b = lt_bullet();
 					<?php echo lt_svg('skid'); ?>
 
 					<div class="lt-skid__params" data-skid-params>
-						<span>Input</span>
+						<span>Your specifications</span>
 						<span>Footprint&nbsp; 6.0 × 2.4 m</span>
 						<span>Max height&nbsp; 2.8 m</span>
 						<span>Design pressure&nbsp; 10 bar(g)</span>
@@ -51,17 +58,14 @@ $b = lt_bullet();
 					</div>
 
 					<div class="lt-skid__tags">
-						<span class="lt-skid__tag" data-skid-tag="2"><?php echo $b; ?>NL core team</span>
-						<span class="lt-skid__tag" data-skid-tag="2"><?php echo $b; ?>Engineering 5 → 15 FTE</span>
-						<span class="lt-skid__tag" data-skid-tag="3"><?php echo $b; ?>Sourced worldwide</span>
-						<span class="lt-skid__tag" data-skid-tag="3"><?php echo $b; ?>Built under Limetree supervision</span>
-						<span class="lt-skid__tag" data-skid-tag="4"><?php echo $b; ?>System check · flow and pressure</span>
+						<span class="lt-skid__tag" data-skid-tag="2"><?php echo $b; ?>Technical design</span>
+						<span class="lt-skid__tag" data-skid-tag="3"><?php echo $b; ?>Build and integration</span>
+						<span class="lt-skid__tag" data-skid-tag="4"><?php echo $b; ?>Tested as a whole</span>
 					</div>
-					<span class="lt-skid__caption" data-skid-tag="2c">Isometric · P&amp;ID · 3D model</span>
 					<span class="lt-skid__tag lt-skid__tag--ready" data-skid-tag="5"><?php echo $b; ?>Ready for operation</span>
 
 					<div class="lt-skid__comp" data-skid-comp>
-						<p><span class="is-input">Compliance &amp; safety · design input</span><span class="is-verified">Compliance &amp; safety · verified</span></p>
+						<p><span class="is-input">Safety and compliance → design input</span><span class="is-verified">Safety and compliance → verification</span></p>
 						<ul>
 							<?php foreach (['CE', 'ISO 9001', 'IEC 61511'] as $n => $cert) : ?>
 								<li style="--d:<?php echo $n * 150; ?>ms"><i><svg viewBox="0 0 10 8" aria-hidden="true"><path d="M1 4.2 3.8 7 9 1"/></svg></i><?php echo $cert; ?></li>

@@ -85,6 +85,16 @@ function lt_email() {
 	return lt_option('email') ?: get_option('admin_email');
 }
 
+/* Contactpersonen uit de site instellingen; zonder personen het algemene e-mailadres. */
+function lt_contacts() {
+	$people = array_filter(lt_option('contacts') ?: [], fn($p) => !empty($p['email']));
+	return $people ?: [['name' => '', 'email' => lt_email()]];
+}
+
+/* Britse spelling: de taalcode van de site op en-GB, ook voor Yoast. */
+add_filter('language_attributes', fn($output) => preg_replace('/lang="[^"]*"/', 'lang="en-GB"', $output));
+add_filter('wpseo_locale', fn() => 'en_GB');
+
 function lt_svg($name) {
 	$file = get_template_directory() . "/assets/svg/$name.svg";
 	return is_readable($file) ? file_get_contents($file) : '';
