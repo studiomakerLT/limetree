@@ -21,3 +21,14 @@ ini_set('display_errors', '0');
 
 // Enable plugin and theme updates and installation from the admin
 Config::define('DISALLOW_FILE_MODS', false);
+
+// Local Live Link (*.localsite.io): de site op het adres van de tunnel tonen,
+// anders verwijzen CSS, scripts en afbeeldingen naar limetree.local en laden ze niet.
+$tunnel = $_SERVER['HTTP_X_ORIGINAL_HOST'] ?? '';
+if (preg_match('/^[a-z0-9-]+\.localsite\.io$/', $tunnel)) {
+    $home = 'https://' . $tunnel;
+    $_SERVER['HTTP_HOST'] = $tunnel; // anders stuurt WordPress steeds door naar het tunneladres
+    Config::define('WP_HOME', $home);
+    Config::define('WP_SITEURL', $home . '/wp');
+    Config::define('WP_CONTENT_URL', $home . Config::get('CONTENT_DIR'));
+}
