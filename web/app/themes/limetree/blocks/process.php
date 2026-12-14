@@ -20,7 +20,6 @@ $b = lt_bullet();
 					<button type="button" data-market-btn="nt" aria-pressed="false">New technologies</button>
 				</div>
 				<div class="lt-skid__left">
-					<?php if ($eyebrow = get_sub_field('eyebrow')) : ?><p class="lt-eyebrow lt-eyebrow--muted"><?php echo esc_html($eyebrow); ?></p><?php endif; ?>
 					<h2 id="skid-title"><?php echo lt_lines(get_sub_field('title')); ?></h2>
 					<ol class="lt-skid__steps">
 						<?php $i = 0; while (have_rows('steps')) : the_row(); $chip = get_sub_field('chip'); $chip_text = get_sub_field('chip_text') ?: 'Safety and compliance'; ?>

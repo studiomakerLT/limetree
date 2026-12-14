@@ -5,12 +5,11 @@
 	<section class="lt-faq" id="faq" data-header="light" aria-labelledby="faq-title">
 		<div class="lt-faq__intro">
 			<div class="lt-faq__sticky" data-reveal>
-				<?php if ($eyebrow = get_sub_field('eyebrow')) : ?><p class="lt-eyebrow lt-eyebrow--muted"><?php echo esc_html($eyebrow); ?></p><?php endif; ?>
 				<h2 id="faq-title"><?php echo lt_lines(get_sub_field('title')); ?></h2>
 				<p><?php echo esc_html(get_sub_field('text')); ?></p>
 				<div class="lt-faq__contact">
 					<div class="lt-faq__avatars">
-						<?php foreach (get_sub_field('avatars') ?: [] as $avatar) echo lt_image($avatar, 'thumbnail'); ?>
+						<?php foreach (lt_team_avatars() ?: (get_sub_field('avatars') ?: []) as $avatar) echo lt_image($avatar, 'thumbnail'); ?>
 					</div>
 					<p><?php echo esc_html(get_sub_field('contact_text')); ?></p>
 					<div class="lt-faq__people">

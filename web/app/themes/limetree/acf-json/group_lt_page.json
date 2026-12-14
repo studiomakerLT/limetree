@@ -1,0 +1,1021 @@
+{
+    "key": "group_lt_page",
+    "title": "Pagina",
+    "fields": [
+        {
+            "key": "field_lt_p_sections",
+            "label": "Secties",
+            "name": "page_sections",
+            "type": "flexible_content",
+            "instructions": "",
+            "required": 0,
+            "layouts": {
+                "layout_lt_p_page_intro": {
+                    "key": "layout_lt_p_page_intro",
+                    "name": "page_intro",
+                    "label": "Pagina intro (groen)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_page_intro_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_page_intro_text",
+                            "label": "Tekst rechts",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
+                "layout_lt_p_contact_direct": {
+                    "key": "layout_lt_p_contact_direct",
+                    "name": "contact_direct",
+                    "label": "Contact: adres en Mike / Vince",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_contact_direct_heading",
+                            "label": "Kop links",
+                            "name": "heading",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_lt_p_contact_direct_address_label",
+                            "label": "Label adres",
+                            "name": "address_label",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_lt_p_contact_direct_address",
+                            "label": "Adres (elke regel op een nieuwe regel)",
+                            "name": "address",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_contact_direct_maps_url",
+                            "label": "Link naar Google Maps",
+                            "name": "maps_url",
+                            "type": "url",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_lt_p_contact_direct_title",
+                            "label": "Kop rechts",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_contact_direct_lead",
+                            "label": "Vette regel in kaart",
+                            "name": "lead",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_lt_p_contact_direct_sub",
+                            "label": "Regel eronder",
+                            "name": "sub",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        }
+                    ]
+                },
+                "layout_lt_p_visit": {
+                    "key": "layout_lt_p_visit",
+                    "name": "visit",
+                    "label": "Foto met kaart",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_visit_bg",
+                            "label": "Achtergrond",
+                            "name": "bg",
+                            "type": "select",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "value",
+                            "allow_null": 0,
+                            "multiple": 0,
+                            "ui": 0,
+                            "choices": {
+                                "white": "Wit",
+                                "dark": "Donker"
+                            },
+                            "default_value": "white"
+                        },
+                        {
+                            "key": "field_lt_p_visit_image",
+                            "label": "Foto",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_lt_p_visit_flip",
+                            "label": "Foto spiegelen",
+                            "name": "flip",
+                            "type": "true_false",
+                            "instructions": "",
+                            "required": 0,
+                            "ui": 1,
+                            "default_value": 0
+                        },
+                        {
+                            "key": "field_lt_p_visit_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_visit_text",
+                            "label": "Tekst (lege regel = nieuwe alinea)",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 6,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_visit_button",
+                            "label": "Knop",
+                            "name": "button",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_lt_p_visit_below_title",
+                            "label": "Onder de foto: kop (alleen donker)",
+                            "name": "below_title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_lt_p_visit_below_text",
+                            "label": "Onder de foto: tekst",
+                            "name": "below_text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_visit_below_button",
+                            "label": "Onder de foto: knop",
+                            "name": "below_button",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "array"
+                        }
+                    ]
+                },
+                "layout_lt_p_team_photo": {
+                    "key": "layout_lt_p_team_photo",
+                    "name": "team_photo",
+                    "label": "Team met foto en twee kolommen",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_team_photo_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_team_photo_text",
+                            "label": "Tekst rechts",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_team_photo_image",
+                            "label": "Foto",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_lt_p_team_photo_columns",
+                            "label": "Kolommen",
+                            "name": "columns",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_lt_p_team_photo_columns_title",
+                                    "label": "Titel",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_team_photo_columns_text",
+                                    "label": "Tekst",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                }
+                            ],
+                            "layout": "block",
+                            "button_label": "Rij toevoegen"
+                        }
+                    ]
+                },
+                "layout_lt_p_figures": {
+                    "key": "layout_lt_p_figures",
+                    "name": "figures",
+                    "label": "Cijfers (donker)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_figures_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_lt_p_figures_items",
+                            "label": "Cijfers",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_lt_p_figures_items_value",
+                                    "label": "Cijfer",
+                                    "name": "value",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_figures_items_text",
+                                    "label": "Toelichting",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                }
+                            ],
+                            "layout": "block",
+                            "button_label": "Rij toevoegen"
+                        }
+                    ]
+                },
+                "layout_lt_p_team_cards": {
+                    "key": "layout_lt_p_team_cards",
+                    "name": "team_cards",
+                    "label": "Mike en Vince: kaarten",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_team_cards_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_team_cards_text",
+                            "label": "Tekst rechts",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_team_cards_apply_title",
+                            "label": "Donkere kaart: titel",
+                            "name": "apply_title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_team_cards_apply_text",
+                            "label": "Donkere kaart: tekst",
+                            "name": "apply_text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_team_cards_apply_button",
+                            "label": "Donkere kaart: knop",
+                            "name": "apply_button",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "array"
+                        }
+                    ]
+                },
+                "layout_lt_p_advisory": {
+                    "key": "layout_lt_p_advisory",
+                    "name": "advisory",
+                    "label": "Adviesraad (lijst)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_advisory_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_lt_p_advisory_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        }
+                    ]
+                },
+                "layout_lt_p_cta": {
+                    "key": "layout_lt_p_cta",
+                    "name": "cta",
+                    "label": "Afsluiter met foto",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_cta_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_cta_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_cta_button",
+                            "label": "Knop",
+                            "name": "button",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_lt_p_cta_link",
+                            "label": "Tekstlink (optioneel)",
+                            "name": "link",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_lt_p_cta_image",
+                            "label": "Foto",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium"
+                        }
+                    ]
+                },
+                "layout_lt_p_og_hero": {
+                    "key": "layout_lt_p_og_hero",
+                    "name": "og_hero",
+                    "label": "Oil & gas: hero (foto rechts)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_og_hero_title",
+                            "label": "Titel regel 1 (wit)",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_og_hero_title_muted",
+                            "label": "Titel regel 2 (lichter)",
+                            "name": "title_muted",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_lt_p_og_hero_lead",
+                            "label": "Intro (groot)",
+                            "name": "lead",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_og_hero_text",
+                            "label": "Tekst eronder",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_og_hero_button",
+                            "label": "Knop 1",
+                            "name": "button",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_lt_p_og_hero_button2",
+                            "label": "Knop 2 (omlijnd)",
+                            "name": "button2",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "array"
+                        },
+                        {
+                            "key": "field_lt_p_og_hero_image",
+                            "label": "Foto",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium"
+                        }
+                    ]
+                },
+                "layout_lt_p_skid": {
+                    "key": "layout_lt_p_skid",
+                    "name": "skid",
+                    "label": "Opengewerkte skid met labels",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_skid_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_skid_text",
+                            "label": "Tekst rechts",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_skid_image",
+                            "label": "Skid-afbeelding (transparant)",
+                            "name": "image",
+                            "type": "image",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium"
+                        },
+                        {
+                            "key": "field_lt_p_skid_labels",
+                            "label": "Labels (volgorde vast: tanks, pumps, piping, instrumentation, cabling, junction boxes)",
+                            "name": "labels",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_lt_p_skid_labels_label",
+                                    "label": "Label",
+                                    "name": "label",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                }
+                            ],
+                            "layout": "block",
+                            "button_label": "Rij toevoegen"
+                        },
+                        {
+                            "key": "field_lt_p_skid_principles",
+                            "label": "Drie principes",
+                            "name": "principles",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_lt_p_skid_principles_title",
+                                    "label": "Titel",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_skid_principles_text",
+                                    "label": "Tekst",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                }
+                            ],
+                            "layout": "block",
+                            "button_label": "Rij toevoegen"
+                        }
+                    ]
+                },
+                "layout_lt_p_proof": {
+                    "key": "layout_lt_p_proof",
+                    "name": "proof",
+                    "label": "Bewijs: projectslider (Osmo showcase)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_proof_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_proof_text",
+                            "label": "Tekst rechts",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_proof_cards",
+                            "label": "Projecten",
+                            "name": "cards",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_lt_p_proof_cards_title",
+                                    "label": "Titel",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_proof_cards_tag",
+                                    "label": "Label (bijv. Own Limetree project)",
+                                    "name": "tag",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_proof_cards_text",
+                                    "label": "Tekst",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                },
+                                {
+                                    "key": "field_lt_p_proof_cards_bullets",
+                                    "label": "Cijfers (elk op een regel)",
+                                    "name": "bullets",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                },
+                                {
+                                    "key": "field_lt_p_proof_cards_note",
+                                    "label": "Kleine tekst onder de cijfers",
+                                    "name": "note",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                },
+                                {
+                                    "key": "field_lt_p_proof_cards_button",
+                                    "label": "Knop",
+                                    "name": "button",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "return_format": "array"
+                                },
+                                {
+                                    "key": "field_lt_p_proof_cards_photos",
+                                    "label": "Foto's (de eerste is de omslag)",
+                                    "name": "photos",
+                                    "type": "gallery",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "return_format": "id",
+                                    "preview_size": "medium",
+                                    "insert": "append",
+                                    "library": "all",
+                                    "min": 0,
+                                    "max": 0
+                                }
+                            ],
+                            "layout": "block",
+                            "button_label": "Rij toevoegen"
+                        }
+                    ]
+                },
+                "layout_lt_p_rfq": {
+                    "key": "layout_lt_p_rfq",
+                    "name": "rfq",
+                    "label": "Stappen (gestapelde kaarten)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_rfq_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_rfq_text",
+                            "label": "Tekst rechts",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_rfq_steps",
+                            "label": "Stappen",
+                            "name": "steps",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_lt_p_rfq_steps_title",
+                                    "label": "Titel",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_rfq_steps_text",
+                                    "label": "Tekst",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                }
+                            ],
+                            "layout": "block",
+                            "button_label": "Rij toevoegen"
+                        },
+                        {
+                            "key": "field_lt_p_rfq_closing",
+                            "label": "Slotzin",
+                            "name": "closing",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        }
+                    ]
+                },
+                "layout_lt_p_scope_tabs": {
+                    "key": "layout_lt_p_scope_tabs",
+                    "name": "scope_tabs",
+                    "label": "Scope: tabs (accordeon op mobiel)",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_scope_tabs_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_scope_tabs_tabs",
+                            "label": "Tabs",
+                            "name": "tabs",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_lt_p_scope_tabs_tabs_title",
+                                    "label": "Titel",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_scope_tabs_tabs_items",
+                                    "label": "Punten (elk op een regel)",
+                                    "name": "items",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 5,
+                                    "new_lines": ""
+                                },
+                                {
+                                    "key": "field_lt_p_scope_tabs_tabs_note",
+                                    "label": "Zin onderaan het paneel",
+                                    "name": "note",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                }
+                            ],
+                            "layout": "block",
+                            "button_label": "Rij toevoegen"
+                        }
+                    ]
+                },
+                "layout_lt_p_faq_page": {
+                    "key": "layout_lt_p_faq_page",
+                    "name": "faq_page",
+                    "label": "Veelgestelde vragen met contactkaart",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_faq_page_title",
+                            "label": "Titel",
+                            "name": "title",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 2,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_faq_page_text",
+                            "label": "Tekst",
+                            "name": "text",
+                            "type": "textarea",
+                            "instructions": "",
+                            "required": 0,
+                            "rows": 3,
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_lt_p_faq_page_contact_text",
+                            "label": "Tekst in de kaart",
+                            "name": "contact_text",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0
+                        },
+                        {
+                            "key": "field_lt_p_faq_page_avatars",
+                            "label": "Foto's (Mike, Vince)",
+                            "name": "avatars",
+                            "type": "gallery",
+                            "instructions": "",
+                            "required": 0,
+                            "return_format": "id",
+                            "preview_size": "medium",
+                            "insert": "append",
+                            "library": "all",
+                            "min": 0,
+                            "max": 0
+                        },
+                        {
+                            "key": "field_lt_p_faq_page_items",
+                            "label": "Vragen",
+                            "name": "items",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_lt_p_faq_page_items_question",
+                                    "label": "Vraag",
+                                    "name": "question",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_faq_page_items_answer",
+                                    "label": "Antwoord",
+                                    "name": "answer",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                }
+                            ],
+                            "layout": "block",
+                            "button_label": "Rij toevoegen"
+                        }
+                    ]
+                },
+                "layout_lt_p_service_cards": {
+                    "key": "layout_lt_p_service_cards",
+                    "name": "service_cards",
+                    "label": "Diensten: kaarten naar subpagina's",
+                    "display": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_lt_p_service_cards_cards",
+                            "label": "Kaarten",
+                            "name": "cards",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_lt_p_service_cards_cards_image",
+                                    "label": "Foto",
+                                    "name": "image",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "return_format": "id",
+                                    "preview_size": "medium"
+                                },
+                                {
+                                    "key": "field_lt_p_service_cards_cards_title",
+                                    "label": "Titel",
+                                    "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_service_cards_cards_text",
+                                    "label": "Tekst",
+                                    "name": "text",
+                                    "type": "textarea",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "rows": 3,
+                                    "new_lines": ""
+                                },
+                                {
+                                    "key": "field_lt_p_service_cards_cards_link",
+                                    "label": "Link naar de pagina",
+                                    "name": "link",
+                                    "type": "link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "return_format": "array"
+                                }
+                            ],
+                            "layout": "block",
+                            "button_label": "Rij toevoegen"
+                        }
+                    ]
+                }
+            },
+            "button_label": "Sectie toevoegen"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "page"
+            },
+            {
+                "param": "page_type",
+                "operator": "!=",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797250000
+}

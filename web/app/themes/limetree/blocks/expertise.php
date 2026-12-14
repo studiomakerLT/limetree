@@ -7,7 +7,6 @@ $blocks = get_sub_field('blocks') ?: [];
 		<div class="lt-exp">
 			<div class="lt-exp__stage-wrap">
 				<div class="lt-expertise__head" data-reveal>
-					<?php if ($eyebrow = get_sub_field('eyebrow')) : ?><p class="lt-eyebrow"><?php echo esc_html($eyebrow); ?></p><?php endif; ?>
 					<h2><?php echo lt_lines(get_sub_field('title')); ?></h2>
 					<p><?php echo esc_html(get_sub_field('text')); ?></p>
 				</div>

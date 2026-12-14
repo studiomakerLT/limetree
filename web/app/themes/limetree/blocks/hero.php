@@ -32,9 +32,9 @@ $arrow = fn($fill) => '<svg class="lt-card__arrow" width="53" height="20" viewBo
 
 		<div class="lt-intro__media" data-media>
 			<div class="lt-intro__zoom">
-				<?php echo lt_image(get_sub_field('image'), 'full', ['class' => 'lt-intro__img', 'alt' => '', 'fetchpriority' => 'high', 'loading' => 'eager']); ?>
+				<?php echo lt_image(get_sub_field('image'), 'full', ['class' => 'lt-intro__img', 'fetchpriority' => 'high', 'loading' => 'eager']); ?>
 			</div>
-			<?php echo lt_image(get_sub_field('collage_photo'), 'full', ['class' => 'lt-intro__collage-photo', 'alt' => '', 'aria-hidden' => 'true']); ?>
+			<?php echo lt_image(get_sub_field('collage_photo'), 'full', ['class' => 'lt-intro__collage-photo', 'aria-hidden' => 'true']); ?>
 		</div>
 
 		<div class="lt-hero__content" data-hero-content>
@@ -85,7 +85,7 @@ $arrow = fn($fill) => '<svg class="lt-card__arrow" width="53" height="20" viewBo
 				<?php $c = 0; while (have_rows('cards')) : the_row(); $link = get_sub_field('link'); ?>
 					<a class="lt-card<?php echo $c ? ' lt-card--sage' : ''; ?>" href="<?php echo esc_url(lt_url($link['url'] ?? '#expertise')); ?>">
 						<div class="lt-card__inner lt-cut-card">
-							<div class="lt-card__img"><?php echo lt_image(get_sub_field('image'), 'medium_large', ['alt' => '', 'loading' => 'eager']); ?></div>
+							<div class="lt-card__img"><?php echo lt_image(get_sub_field('image'), 'medium_large', ['loading' => 'eager']); ?></div>
 							<div class="lt-card__bar"><?php echo esc_html(get_sub_field('label')); ?>
 								<?php echo $arrow($c ? '#F4F6FC' : '#83816A'); ?>
 							</div>

@@ -18,6 +18,7 @@
 				<span class="lt-nav__menu-closed">menu</span><span class="lt-nav__menu-open">close</span> <span class="lt-nav__burger" aria-hidden="true"><i></i><i></i></span>
 			</button>
 			<ul class="lt-nav__links" id="lt-nav-links" data-nav-links>
+				<li class="lt-nav__home" style="--i:-1"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a></li>
 				<?php foreach (array_values(lt_menu_items('primary')) as $i => $item) : ?>
 					<li style="--i:<?php echo $i; ?>"><a href="<?php echo esc_url(lt_url($item->url)); ?>"><?php echo esc_html($item->title); ?></a></li>
 				<?php endforeach; ?>

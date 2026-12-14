@@ -229,14 +229,6 @@
           "display": "block",
           "sub_fields": [
             {
-              "key": "field_lt_s_expertise_eyebrow",
-              "label": "Subtitel",
-              "name": "eyebrow",
-              "type": "text",
-              "instructions": "",
-              "required": 0
-            },
-            {
               "key": "field_lt_s_expertise_title",
               "label": "Titel",
               "name": "title",
@@ -347,14 +339,6 @@
           "display": "block",
           "sub_fields": [
             {
-              "key": "field_lt_s_process_eyebrow",
-              "label": "Subtitel",
-              "name": "eyebrow",
-              "type": "text",
-              "instructions": "",
-              "required": 0
-            },
-            {
               "key": "field_lt_s_process_title",
               "label": "Titel",
               "name": "title",
@@ -458,14 +442,6 @@
           "display": "block",
           "sub_fields": [
             {
-              "key": "field_lt_s_projects_eyebrow",
-              "label": "Subtitel",
-              "name": "eyebrow",
-              "type": "text",
-              "instructions": "",
-              "required": 0
-            },
-            {
               "key": "field_lt_s_projects_title",
               "label": "Titel",
               "name": "title",
@@ -509,14 +485,6 @@
           "label": "Over ons",
           "display": "block",
           "sub_fields": [
-            {
-              "key": "field_lt_s_about_eyebrow",
-              "label": "Subtitel",
-              "name": "eyebrow",
-              "type": "text",
-              "instructions": "",
-              "required": 0
-            },
             {
               "key": "field_lt_s_about_title",
               "label": "Titel",
@@ -574,14 +542,6 @@
           "label": "FAQ",
           "display": "block",
           "sub_fields": [
-            {
-              "key": "field_lt_s_faq_eyebrow",
-              "label": "Subtitel",
-              "name": "eyebrow",
-              "type": "text",
-              "instructions": "",
-              "required": 0
-            },
             {
               "key": "field_lt_s_faq_title",
               "label": "Titel",
@@ -731,5 +691,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1796220355
+  "modified": 1796731200
 }

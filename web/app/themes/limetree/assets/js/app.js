@@ -372,18 +372,44 @@
       set(item, open);
     });
   });
+})();
 
-  // E-mailadres kopiëren
-  document.querySelectorAll('[data-copy]').forEach(function (copy) { copy.addEventListener('click', function () {
-    var txt = copy.getAttribute('data-copy');
-    var label = copy.querySelector('.lt-faq__copied');
-    function done() {
-      copy.classList.add('is-copied');
-      if (label) label.textContent = 'Copied';
-      setTimeout(function () { copy.classList.remove('is-copied'); if (label) label.textContent = ''; }, 1600);
+
+
+/* E-mailadres kopiëren (FAQ en footer). Zonder https is navigator.clipboard
+   er niet, dan kopiëren we via een tijdelijk tekstveld. */
+(function () {
+  function fallback(txt) {
+    var field = document.createElement('textarea');
+    field.value = txt;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(field);
+    field.select();
+    var ok = document.execCommand('copy');
+    field.remove();
+    return ok ? Promise.resolve() : Promise.reject();
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (copy) {
+    var label = copy.querySelector('[role="status"]') || copy.parentNode.querySelector('[role="status"]');
+    var timer;
+
+    function show(text) {
+      if (label) label.textContent = text;
+      clearTimeout(timer);
+      timer = setTimeout(function () { copy.classList.remove('is-copied'); if (label) label.textContent = ''; }, 2400);
     }
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, done); else done();
-  }); });
+
+    copy.addEventListener('click', function () {
+      var txt = copy.getAttribute('data-copy');
+      var write = navigator.clipboard ? navigator.clipboard.writeText(txt).catch(function () { return fallback(txt); }) : fallback(txt);
+      write.then(function () {
+        copy.classList.add('is-copied');
+        show(copy.getAttribute('data-copied-text') || 'Copied');
+      }, function () { show(txt); }); // kopiëren mislukt: toon het adres
+    });
+  });
 })();
 
 

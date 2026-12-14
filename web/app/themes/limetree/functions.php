@@ -4,7 +4,7 @@
  * Velden staan in acf-json/ (ACF Pro of Secure Custom Fields), de homepage is opgebouwd uit flexible content "sections".
  */
 
-define('LT_VERSION', '1.0.1');
+define('LT_VERSION', '1.0.3');
 
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');
@@ -19,11 +19,12 @@ add_action('after_setup_theme', function () {
 add_action('wp_enqueue_scripts', function () {
 	$uri = get_template_directory_uri() . '/assets';
 	wp_enqueue_style('lt-fonts', 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap', [], null);
-	wp_enqueue_style('lt-main', "$uri/css/main.css", [], LT_VERSION);
+	wp_enqueue_style('lt-main', "$uri/css/main.css", [], filemtime(get_template_directory() . '/assets/css/main.css'));
 	wp_enqueue_script('gsap', "$uri/js/gsap.min.js", [], '3.12.5', true);
 	wp_enqueue_script('gsap-scrolltrigger', "$uri/js/ScrollTrigger.min.js", ['gsap'], '3.12.5', true);
 	wp_enqueue_script('three', "$uri/js/three.min.js", [], 'r150', true);
-	wp_enqueue_script('lt-app', "$uri/js/app.js", ['gsap-scrolltrigger', 'three'], LT_VERSION, true);
+	wp_enqueue_script('lt-app', "$uri/js/app.js", ['gsap-scrolltrigger', 'three'], filemtime(get_template_directory() . '/assets/js/app.js'), true);
+	wp_enqueue_script('lt-pages', "$uri/js/pages.js", [], filemtime(get_template_directory() . '/assets/js/pages.js'), true);
 });
 
 add_filter('wp_resource_hints', function ($urls, $type) {
@@ -39,13 +40,45 @@ add_action('init', function () {
 	register_post_type('project', [
 		'label'        => 'Projecten',
 		'labels'       => ['singular_name' => 'Project', 'add_new_item' => 'Nieuw project'],
-		'public'       => true,
-		'has_archive'  => false,
+		'public'       => false, // geen eigen projectpagina, de homepage toont de kaarten
+		'show_ui'      => true,
 		'menu_icon'    => 'dashicons-portfolio',
-		'supports'     => ['title', 'editor', 'thumbnail'],
-		'show_in_rest' => true,
-		'rewrite'      => ['slug' => 'projects'],
+		'supports'     => ['title', 'thumbnail'], // geen teksteditor: de tekst staat in de velden
 	]);
+});
+
+/* Team: elke persoon is een eigen item met foto, functie en tekst; de volgorde stel je in met "Volgorde". */
+add_action('init', function () {
+	register_post_type('lt_team', [
+		'label'               => 'Team',
+		'labels'              => ['singular_name' => 'Persoon', 'add_new' => 'Persoon toevoegen', 'add_new_item' => 'Nieuwe persoon', 'edit_item' => 'Persoon bewerken', 'title_placeholder' => 'Naam'],
+		'public'              => false,
+		'show_ui'             => true,
+		'show_in_menu'        => true,
+		'show_in_rest'        => false,
+		'menu_icon'           => 'dashicons-groups',
+		'menu_position'       => 21,
+		'supports'            => ['title', 'page-attributes'],
+		'exclude_from_search' => true,
+	]);
+});
+add_filter('enter_title_here', fn($t, $post) => $post->post_type === 'lt_team' ? 'Naam' : $t, 10, 2);
+add_filter('manage_lt_team_posts_columns', function () {
+	return ['cb' => '<input type="checkbox">', 'lt_avatar' => '', 'title' => 'Naam', 'lt_role' => 'Functie', 'lt_group' => 'Hoort bij', 'lt_order' => 'Volgorde'];
+});
+add_action('manage_lt_team_posts_custom_column', function ($col, $id) {
+	if ($col === 'lt_avatar') echo wp_get_attachment_image((int) get_post_meta($id, 'avatar', true), [48, 48], false, ['style' => 'border-radius:50%;width:48px;height:48px;object-fit:cover']);
+	if ($col === 'lt_role') echo esc_html(get_post_meta($id, 'role', true));
+	if ($col === 'lt_group') echo get_post_meta($id, 'group', true) === 'advisory' ? 'Adviesraad (RMS)' : 'Limetree team';
+	if ($col === 'lt_order') echo (int) get_post_field('menu_order', $id);
+}, 10, 2);
+add_action('pre_get_posts', function ($q) {
+	if (is_admin() && $q->is_main_query() && $q->get('post_type') === 'lt_team' && !$q->get('orderby')) {
+		$q->set('orderby', 'menu_order title'); $q->set('order', 'ASC');
+	}
+});
+add_action('admin_head', function () {
+	if (get_current_screen()->post_type === 'lt_team') echo '<style>.column-lt_avatar{width:64px}.column-lt_order{width:90px}</style>';
 });
 
 /* Algemene instellingen: e-mail, header knop, klantlogo's, footer. */
@@ -59,6 +92,11 @@ add_action('acf/init', function () {
 		]);
 	}
 });
+
+/* Pagina's worden met velden gevuld, zoals Projecten: geen blokeditor en geen tekstvak,
+   de velden staan direct onder de titel over de volle breedte. */
+add_filter('use_block_editor_for_post_type', fn($use, $type) => $type === 'page' ? false : $use, 10, 2);
+add_action('init', function () { remove_post_type_support('page', 'editor'); }, 20);
 
 /* De homepage wordt met velden gevuld, de editor is daar overbodig. */
 add_action('admin_init', function () {
@@ -85,10 +123,34 @@ function lt_email() {
 	return lt_option('email') ?: get_option('admin_email');
 }
 
-/* Contactpersonen uit de site instellingen; zonder personen het algemene e-mailadres. */
+/* Mensen uit Team (menu links). $group: limetree of advisory; zonder groep iedereen. */
+function lt_team($group = null) {
+	$posts = get_posts(['post_type' => 'lt_team', 'numberposts' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC', 'post_status' => 'publish']);
+	$rows = [];
+	foreach ($posts as $p) {
+		$m = fn($k) => get_post_meta($p->ID, $k, true);
+		$rows[] = [
+			'name' => $p->post_title, 'group' => $m('group') ?: 'limetree', 'role' => $m('role'), 'email' => $m('email'),
+			'avatar' => (int) $m('avatar'), 'portrait' => (int) $m('portrait'), 'pills' => $m('pills'), 'bio' => $m('bio'),
+		];
+	}
+	if ($group) $rows = array_values(array_filter($rows, fn($r) => $r['group'] === $group));
+	return $rows;
+}
+
+function lt_first_name($name) {
+	return explode(' ', trim((string) $name))[0];
+}
+
+/* Contactpersonen: het Limetree team met een e-mailadres; zonder personen het algemene e-mailadres. */
 function lt_contacts() {
-	$people = array_filter(lt_option('contacts') ?: [], fn($p) => !empty($p['email']));
+	$people = array_filter(lt_team('limetree'), fn($p) => !empty($p['email']));
 	return $people ?: [['name' => '', 'email' => lt_email()]];
+}
+
+/* Pasfoto's van het Limetree team (FAQ). */
+function lt_team_avatars() {
+	return array_values(array_filter(array_map(fn($p) => $p['avatar'] ?? 0, lt_team('limetree'))));
 }
 
 /* Britse spelling: de taalcode van de site op en-GB, ook voor Yoast. */
@@ -111,8 +173,24 @@ function lt_list($text) {
 }
 
 /* Ankerlinks (#about) werken alleen op de homepage, elders verwijzen ze naar home. */
+/* Afsluiter: waarde van de sectie op de pagina, of de standaard uit Site instellingen als die leeg is. */
+function lt_cta($name) {
+	$v = get_sub_field($name);
+	return $v ?: lt_option('cta_' . $name);
+}
+
 function lt_url($url) {
-	return (str_starts_with((string) $url, '#') && !is_front_page()) ? home_url('/' . $url) : $url;
+	if (!str_starts_with((string) $url, '#') || is_front_page()) return $url;
+	// Op een pagina met secties blijft een anker op die pagina als het blok daar staat, anders gaat het naar de homepage.
+	static $ids = null;
+	if ($ids === null) {
+		$ids = [];
+		$map = ['cta' => 'contact', 'team_cards' => 'team', 'faq_page' => 'faq', 'proof' => 'proof', 'scope_tabs' => 'scope', 'rfq' => 'rfq'];
+		foreach ((function_exists('get_field') && is_page() ? get_field('page_sections') : null) ?: [] as $row) {
+			if (isset($map[$row['acf_fc_layout']])) $ids[] = $map[$row['acf_fc_layout']];
+		}
+	}
+	return in_array(ltrim($url, '#'), $ids, true) ? $url : home_url('/' . $url);
 }
 
 function lt_image($image, $size = 'large', $attr = []) {
@@ -152,4 +230,14 @@ function lt_menu_items($location) {
 	if (empty($locations[$location])) return [];
 	$items = wp_get_nav_menu_items($locations[$location]) ?: [];
 	return array_filter($items, fn($i) => !$i->menu_item_parent);
+}
+
+/* Achtergrondkleur per sectie voor pagina's: de hoek van de volgende sectie krijgt deze kleur. */
+function lt_section_bg($layout, $variant = '') {
+	if (in_array($layout, ['page_intro', 'og_hero'], true)) return 'var(--lt-sage-dark)';
+	if ($layout === 'proof') return 'var(--lt-mist)';
+	if ($layout === 'rfq') return 'var(--lt-sage)';
+	if (in_array($layout, ['figures', 'cta'], true) || ($layout === 'visit' && $variant === 'dark')) return 'var(--lt-forest)';
+	if (in_array($layout, ['team_cards', 'advisory', 'service_cards'], true)) return 'var(--lt-mist)';
+	return 'var(--lt-white)';
 }

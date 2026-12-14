@@ -34,7 +34,7 @@
 	}
 
 	function refresh() {
-		$('.acf-field-flexible-content[data-name="sections"]').each(function () { build($(this)); });
+		$('.acf-field-flexible-content[data-name="sections"], .acf-field-flexible-content[data-name="page_sections"]').each(function () { build($(this)); });
 	}
 
 	acf.addAction('ready', refresh);

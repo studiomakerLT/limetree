@@ -3,14 +3,6 @@
   "title": "Project",
   "fields": [
     {
-      "key": "field_lt_p_market",
-      "label": "Markt",
-      "name": "market",
-      "type": "text",
-      "instructions": "",
-      "required": 0
-    },
-    {
       "key": "field_lt_p_summary",
       "label": "Korte tekst",
       "name": "summary",
@@ -49,5 +41,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1796220355
+  "modified": 1796731200
 }

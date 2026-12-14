@@ -1,0 +1,125 @@
+{
+    "key": "group_lt_team",
+    "title": "Persoon",
+    "fields": [
+        {
+            "key": "field_lt_t_group",
+            "label": "Hoort bij",
+            "name": "group",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "choices": {
+                "limetree": "Limetree team",
+                "advisory": "Adviesraad (RMS)"
+            },
+            "default_value": "limetree",
+            "return_format": "value",
+            "allow_null": 0,
+            "multiple": 0,
+            "ui": 0
+        },
+        {
+            "key": "field_lt_t_role",
+            "label": "Functie",
+            "name": "role",
+            "type": "text",
+            "instructions": "",
+            "required": 0
+        },
+        {
+            "key": "field_lt_t_email",
+            "label": "E-mailadres",
+            "name": "email",
+            "type": "email",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_lt_t_group",
+                        "operator": "==",
+                        "value": "limetree"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_lt_t_avatar",
+            "label": "Pasfoto (rond)",
+            "name": "avatar",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "thumbnail"
+        },
+        {
+            "key": "field_lt_t_portrait",
+            "label": "Staand portret",
+            "name": "portrait",
+            "type": "image",
+            "instructions": "",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_lt_t_group",
+                        "operator": "==",
+                        "value": "limetree"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_lt_t_pills",
+            "label": "Twee korte feiten",
+            "name": "pills",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 2,
+            "new_lines": "",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_lt_t_group",
+                        "operator": "==",
+                        "value": "limetree"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_lt_t_bio",
+            "label": "Tekst / bio",
+            "name": "bio",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "rows": 5,
+            "new_lines": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "lt_team"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1797261000
+}
