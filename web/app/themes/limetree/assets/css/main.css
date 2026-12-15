@@ -2096,3 +2096,94 @@ h1, h2, h3, p { margin: 0; }
 /* Kaart "Your craft": tekst gedempt, knop onderin (Figma) */
 .lt-tcards__apply { justify-content: space-between; }
 .lt-tcards__apply p { opacity: .7; }
+
+/* FAQ: Mail us kaart zoals op Contact (avatar, naam, rol, mailadres, schuin hoekje) */
+.lt-faq__contact { padding: 0; background: none; clip-path: none; gap: 0; }
+.lt-faq__contact .lt-cdirect__people { gap: 24px; padding: 28px 28px 44px; }
+.lt-faq__contact .lt-cdirect__people > span { font: 600 18px/1.3 var(--lt-font); color: #596359; }
+.lt-faq__contact .lt-cdirect__person { flex-direction: row; align-items: center; gap: 12px; }
+.lt-faq__contact .lt-cdirect__person + .lt-cdirect__person { margin-top: 0; }
+.lt-faq__contact .lt-cdirect__who img { flex: none; width: 90px; height: 90px; }
+.lt-faq__contact .lt-cdirect__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lt-faq__contact .lt-cdirect__text > span { font: 400 16px/1.4 var(--lt-font); color: #6b756b; }
+.lt-faq__contact .lt-cdirect__text > a { font: 700 16px/1.4 var(--lt-font); color: var(--lt-forest); white-space: nowrap; }
+.lt-faq__contact .lt-cdirect__text > a.lt-cdirect__name { font: var(--lt-t-h3); letter-spacing: -.01em; text-decoration: none; white-space: normal; }
+
+/* Pakketscope volgens Figma 424:801: drie tekstkolommen, hoekje rechtsboven */
+.lt-oskid { position: relative; display: flex; flex-direction: column; gap: 128px; }
+.lt-oskid__corner { position: absolute; top: 0; right: 0; width: 168px; height: 131px; fill: var(--lt-sage); }
+.lt-oskid__head { gap: 96px; }
+.lt-oskid__head p { font: var(--lt-t-body); }
+.lt-oskid__principles { display: flex; gap: 64px; margin-top: 0; }
+.lt-oskid__principle { display: flex; flex: 1 1 0; min-width: 0; flex-direction: column; gap: 16px; padding: 0; margin: 0; border: 0; }
+.lt-oskid__principle h3 { display: block; font: var(--lt-t-h3); letter-spacing: -.01em; }
+.lt-oskid__principle p { font: var(--lt-t-body); }
+@media (max-width: 900px) {
+  .lt-oskid { gap: 56px; }
+  .lt-oskid__corner { width: 100px; height: 78px; }
+  .lt-oskid__principles { flex-direction: column; gap: 40px; }
+  .lt-oskid__principle h3 { font-size: 24px; }
+  .lt-oskid__principle p { font-size: 16px; }
+}
+
+/* Contact: Mike en Vince. Figma 424:431 */
+.lt-cmeet { display: flex; flex-direction: column; gap: 64px; padding: 128px var(--lt-pad) 32px; background: var(--lt-mist); color: var(--lt-forest); }
+.lt-cmeet__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 64px; }
+.lt-cmeet h2 { font: var(--lt-t-h1); letter-spacing: -.02em; }
+.lt-cmeet__head p { flex: none; width: 520px; max-width: 100%; padding-top: 64px; font: var(--lt-t-body-lg); color: #596359; }
+.lt-cmeet__row { display: flex; gap: 32px; align-items: stretch; }
+.lt-cmeet__address { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 128px 32px; border-radius: 4px; background: var(--lt-sage); color: var(--lt-white); }
+.lt-cmeet__address > span { font: 400 14px/1.55 var(--lt-font); }
+.lt-cmeet__addr { display: flex; align-items: center; gap: 16px; }
+.lt-cmeet__addr a { font: var(--lt-t-h3); letter-spacing: -.01em; text-decoration: none; }
+.lt-cmeet__addr a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lt-cmeet__card { position: relative; flex: 0 0 440px; max-width: 100%; height: 550px; overflow: hidden; border-radius: 4px 4px 40px 4px; background: #353f46; color: var(--lt-white); }
+.lt-cmeet__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 600ms var(--lt-ease-out); }
+.lt-cmeet__card:hover .lt-cmeet__img { transform: scale(1.03); }
+.lt-cmeet__shade { position: absolute; inset: auto 0 0 0; height: 240px; background: linear-gradient(180deg, rgba(34,40,25,0), rgba(34,40,25,.8) 50%, rgba(34,40,25,.96)); }
+.lt-cmeet__info { position: absolute; left: 32px; right: 88px; bottom: 32px; display: flex; flex-direction: column; gap: 4px; }
+.lt-cmeet__info h3 { font: var(--lt-t-h2); letter-spacing: -.015em; }
+.lt-cmeet__info p { font: var(--lt-t-body-lg); }
+.lt-cmeet__info ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 12px 0 0; list-style: none; }
+.lt-cmeet__info li { padding: 12px 16px; border-radius: 8px; background: rgba(255,255,255,.18); font: 400 14px/1.55 var(--lt-font); }
+.lt-cmeet__mail { position: absolute; right: 24px; bottom: 24px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--lt-white); transition: transform 300ms var(--lt-ease-out); }
+.lt-cmeet__mail:hover { transform: scale(1.08); }
+.lt-cmeet__mail svg { width: 24px; height: 24px; fill: none; stroke: var(--lt-forest); stroke-width: 1.5; stroke-linejoin: round; }
+@media (max-width: 1100px) { .lt-cmeet__row { flex-wrap: wrap; } .lt-cmeet__card, .lt-cmeet__address { flex: 1 1 340px; } .lt-cmeet__address { padding-block: 48px; } }
+@media (max-width: 900px) {
+  .lt-cmeet { padding-block: 88px 32px; gap: 40px; }
+  .lt-cmeet__head { flex-direction: column; gap: 24px; }
+  .lt-cmeet__head p { width: auto; padding-top: 0; }
+  .lt-cmeet__info h3 { font-size: 32px; }
+}
+.lt-cmeet__address { position: relative; }
+.lt-cmeet__addr .lt-faq__copy { position: absolute; top: 32px; right: 32px; }
+.lt-cmeet__info { right: 32px; }
+
+/* Projectslider: klantlogo boven de titel (donker getoond), klantnaam onder de titel. Figma 470:1388 */
+.lt-show__logo { display: flex; align-items: center; height: 36px; margin-bottom: 40px; }
+.lt-show__logo img { height: 36px; width: auto; max-width: 160px; object-fit: contain; filter: brightness(0); opacity: .9; }
+.lt-show__logo--card { height: 28px; margin-bottom: 16px; }
+.lt-show__logo--card img { height: 28px; }
+.lt-project .lt-project__client { font: 700 16px/1.4 var(--lt-font); color: var(--lt-sage-dark); }
+
+/* Projectslider: titel groter in een recht wit vak onder de foto */
+.lt-show__card { gap: 0; }
+.lt-show__cover { border-radius: 3px 3px 0 0; }
+.lt-show__cap { padding: 24px 28px; background: var(--lt-white); border-radius: 0 0 3px 3px; }
+.lt-show__cap strong { font: 600 24px/1.25 var(--lt-font); letter-spacing: -.01em; color: var(--lt-forest); }
+@media (max-width: 600px) { .lt-show__cap { padding: 18px 20px; } .lt-show__cap strong { font-size: 20px; } }
+.lt-show__cover .lt-show__corner { fill: var(--lt-white); }
+/* Projectslider: knop 'Read more' in het witte vak; de hele kaart is klikbaar en laat de knop meebewegen */
+.lt-show__cap .lt-btn { flex: none; }
+.lt-show__card:hover .lt-btn__leaf, .lt-show__card:focus-visible .lt-btn__leaf { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-37deg) scale(1); }
+.lt-show__card:hover .lt-btn__label > span, .lt-show__card:focus-visible .lt-btn__label > span { transform: translateY(-100%); }
+.lt-show__card:hover .lt-btn__icon, .lt-show__card:focus-visible .lt-btn__icon { background: var(--btn-icon-bg-hover); border-color: transparent; }
+.lt-show__card:hover .lt-btn__icon svg, .lt-show__card:focus-visible .lt-btn__icon svg { stroke: var(--lt-mist); transform: translateX(2px); }
+@media (max-width: 600px) { .lt-show__cap { flex-wrap: wrap; } }
+/* Projecten op de homepage blijft even staan voordat het volgende blok eroverheen schuift */
+.lt-stack:has(> #projects) { margin-bottom: 60vh; }
+
+/* Subpagina's: de secties schuiven over elkaar heen zoals op de homepage; korte secties houden hun eigen hoogte */
+.lt-secwrap.lt-stack { position: sticky; top: var(--stick, 0px); }
+.lt-secwrap.lt-stack > section { min-height: 0; }

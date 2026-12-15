@@ -128,9 +128,9 @@ lt_seed_page('contact', 'Contact', [
 		'address_label' => 'Address',
 		'address'       => "Leidse Schouw 2 (Unit B11)\n2408 AE Alphen aan den Rijn",
 		'maps_url'      => $maps,
-		'title'         => "You speak directly\nwith Mike or Vince.",
-		'lead'          => 'More questions?',
-		'sub'           => 'Mike and Vince answer them personally.',
+		'title'         => "You talk to the people\nwho run the work.",
+		'lead'          => '',
+		'sub'           => 'Mike and Vince know each other’s work and complement each other. Their experience runs from engineering and component selection to procurement, fabrication and handover.',
 	],
 	[
 		'acf_fc_layout' => 'visit',
@@ -249,6 +249,8 @@ lt_seed_page('oil-and-gas', 'Oil & gas', [
 			],
 			[
 				'title'   => 'FPSO experience that comes with us',
+				'client'  => 'Frames',
+				'logo'    => (int) get_option('options_client_logos_0_image'),
 				'tag'     => 'Previous work at Frames',
 				'text'    => 'At Frames, Mike and Vince were responsible for sales, project execution and delivery of chemical injection systems. Their experience covers more than 170 oil and gas projects.',
 				'bullets' => "170+ oil and gas projects in previous roles\n200,000 kg dry weight of packages worked on",

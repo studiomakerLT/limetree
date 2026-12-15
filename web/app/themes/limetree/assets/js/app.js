@@ -60,8 +60,8 @@
     // Tijdens de hero animatie blijft de header staan
     var inIntro = intro && y < intro.offsetHeight - window.innerHeight * 1.5;
     var down = y > lastY + 4, up = y < lastY - 4;
-    if (!inIntro && down && y > 200) header.classList.add('is-hidden');
-    if (up || inIntro) header.classList.remove('is-hidden');
+    // Menu en contactknop blijven altijd staan
+    header.classList.remove('is-hidden');
     if (down || up) lastY = y;
 
     // Welke sectie ligt onder het logo?

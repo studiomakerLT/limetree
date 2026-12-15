@@ -3,6 +3,25 @@
   "title": "Project",
   "fields": [
     {
+      "key": "field_lt_p_logo",
+      "label": "Klantlogo (wit of transparant, wordt donker getoond)",
+      "name": "client_logo",
+      "type": "image",
+      "instructions": "",
+      "required": 0,
+      "return_format": "id",
+      "preview_size": "medium",
+      "library": "all"
+    },
+    {
+      "key": "field_lt_p_client",
+      "label": "Klantnaam",
+      "name": "client",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
       "key": "field_lt_p_summary",
       "label": "Korte tekst",
       "name": "summary",
@@ -21,6 +40,37 @@
       "required": 0,
       "rows": 3,
       "new_lines": ""
+    },
+    {
+      "key": "field_lt_p_note",
+      "label": "Kleine tekst onder de bullets",
+      "name": "note",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "rows": 2,
+      "new_lines": ""
+    },
+    {
+      "key": "field_lt_p_button",
+      "label": "Knop",
+      "name": "button",
+      "type": "link",
+      "instructions": "",
+      "required": 0,
+      "return_format": "array"
+    },
+    {
+      "key": "field_lt_p_photos",
+      "label": "Foto's (de eerste is de omslag; leeg = uitgelichte afbeelding)",
+      "name": "photos",
+      "type": "gallery",
+      "instructions": "",
+      "required": 0,
+      "return_format": "id",
+      "preview_size": "medium",
+      "insert": "append",
+      "library": "all"
     }
   ],
   "location": [

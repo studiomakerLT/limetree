@@ -148,6 +148,18 @@ function lt_contacts() {
 	return $people ?: [['name' => '', 'email' => lt_email()]];
 }
 
+/* "Mail us"-kaart (FAQ): avatar, naam, rol en e-mailadres per persoon, zoals op Contact. */
+function lt_mail_card() {
+	echo '<div class="lt-cdirect__people lt-cut-card-static"><span>Mail us</span>';
+	foreach (lt_contacts() as $p) {
+		echo '<div class="lt-cdirect__person"><div class="lt-cdirect__who">' . (!empty($p['avatar']) ? lt_image($p['avatar'], 'medium', []) : '') . '</div><div class="lt-cdirect__text">';
+		if (!empty($p['name'])) echo '<a class="lt-cdirect__name" href="mailto:' . esc_attr($p['email']) . '">' . esc_html('Mail ' . lt_first_name($p['name'])) . '</a>';
+		if (!empty($p['role'])) echo '<span>' . esc_html($p['role']) . '</span>';
+		echo '<a href="mailto:' . esc_attr($p['email']) . '">' . esc_html($p['email']) . '</a></div></div>';
+	}
+	echo '</div>';
+}
+
 /* Pasfoto's van het Limetree team (FAQ). */
 function lt_team_avatars() {
 	return array_values(array_filter(array_map(fn($p) => $p['avatar'] ?? 0, lt_team('limetree'))));

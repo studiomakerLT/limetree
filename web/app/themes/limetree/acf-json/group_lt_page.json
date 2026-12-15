@@ -657,9 +657,27 @@
                             "required": 0,
                             "sub_fields": [
                                 {
+                                    "key": "field_lt_p_proof_cards_logo",
+                                    "label": "Klantlogo (wit of transparant, wordt donker getoond)",
+                                    "name": "logo",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "return_format": "id",
+                                    "preview_size": "medium"
+                                },
+                                {
                                     "key": "field_lt_p_proof_cards_title",
                                     "label": "Titel",
                                     "name": "title",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0
+                                },
+                                {
+                                    "key": "field_lt_p_proof_cards_client",
+                                    "label": "Klantnaam",
+                                    "name": "client",
                                     "type": "text",
                                     "instructions": "",
                                     "required": 0
