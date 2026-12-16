@@ -2190,6 +2190,80 @@ h1, h2, h3, p { margin: 0; }
 
 /* Het schuine hoekje is transparent: je ziet de vorige sectie eronder */
 .lt-secwrap, .lt-secwrap.lt-stack { background: transparent; }
-/* Kaart 3 (Van RFQ tot overdracht) schuift net als 1 en 2 helemaal omhoog voordat het blok verdergaat */
-.lt-rfq__step:last-child { margin-bottom: 24vh; }
-@media (max-width: 900px) { .lt-rfq__step:last-child { margin-bottom: 14vh; } }
+
+/* Van RFQ tot overdracht: titel en tekst blijven staan, de kaarten stapelen eronder */
+.lt-rfq__head { position: sticky; top: 112px; z-index: 2; padding-bottom: 24px; background: var(--lt-sage); }
+.lt-rfq__step { top: calc(112px + var(--rfq-head, 0px) + var(--i, 0) * 28px); }
+@media (max-width: 900px) {
+  .lt-rfq__head { top: 88px; }
+  .lt-rfq__step { top: calc(88px + var(--rfq-head, 0px) + var(--i, 0) * 20px); }
+}
+/* Compacter, zodat de gestapelde kaarten en de slotzin samen in beeld passen en het blok niet te ver doorscrolt */
+@media (min-width: 901px) {
+  .lt-rfq { padding-bottom: 56px; }
+  .lt-rfq__head { top: 96px; padding-bottom: 16px; }
+  .lt-rfq__step { top: calc(96px + var(--rfq-head, 0px) + var(--i, 0) * 20px); }
+  .lt-rfq__closing { margin-top: 32px; }
+}
+
+.lt-oskid__corner { display: none; }
+/* Kaart 1 blijft staan waar hij begint (onder de kop), 2 en 3 stapelen eronder. Kaart 3 krijgt ruimte om omhoog te komen voordat het volgende blok erover schuift. */
+.lt-rfq__step { top: calc(128px + var(--rfq-head, 0px) + 56px + var(--i, 0) * 28px); }
+/* Aan het eind van het blok staan de kaarten even ver uit elkaar: 28px tussen 1, 2 en 3 */
+@media (min-width: 901px) {
+  .lt-rfq { --rfq-m: max(24px, calc(100vh - 733px)); }
+  .lt-rfq__step--1 { margin-bottom: calc(var(--rfq-m) + 56px); }
+  .lt-rfq__step--2 { margin-bottom: calc(var(--rfq-m) + 28px); }
+  .lt-rfq__step--3, .lt-rfq__step:last-child { margin-bottom: var(--rfq-m); }
+}
+@media (max-width: 900px) {
+  .lt-rfq__step { top: calc(80px + var(--rfq-head, 0px) + 56px + var(--i, 0) * 20px); }
+  .lt-rfq__step--1 { margin-bottom: calc(12vh + 20px); }
+  .lt-rfq__step--2 { margin-bottom: 12vh; }
+  .lt-rfq__step--3, .lt-rfq__step:last-child { margin-bottom: calc(12vh - 20px); }
+}
+
+/* Package scope als kaartjes (Figma 424:801): drie lichte kaarten van 500px met schuin hoekje rechtsonder, titel bovenaan en tekst onderaan */
+.lt-oskid__head p { font: 500 16px/1.6 var(--lt-font); color: var(--lt-forest); }
+.lt-oskid__principles { gap: 32px; }
+.lt-oskid__principle {
+  flex: 1 1 0; height: 500px; justify-content: space-between; gap: 12px; padding: 64px 32px; overflow: hidden;
+  background: var(--lt-mist);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 60px), calc(100% - 80px) 100%, 0 100%);
+}
+.lt-oskid__principle h3 { margin: 0; font: 800 28px/1.22 var(--lt-font); letter-spacing: -.01em; color: var(--lt-sage-dark); }
+.lt-oskid__principle p { margin: 0; font: 500 16px/1.6 var(--lt-font); color: var(--lt-forest); }
+.lt-oskid__principle:last-child { padding: 64px 32px; }
+@media (max-width: 900px) {
+  .lt-oskid__principles { flex-direction: column; gap: 24px; }
+  .lt-oskid__principle, .lt-oskid__principle:last-child { height: auto; min-height: 320px; padding: 40px 24px; gap: 48px; }
+  .lt-oskid__principle h3 { font-size: 24px; }
+}
+
+/* Package scope: icoon (keurmerkstijl) boven de titel */
+.lt-oskid__top { display: flex; flex-direction: column; gap: 8px; }
+.lt-oskid__icon { display: block; width: 59px; height: 64px; }
+.lt-oskid__icon svg { display: block; width: 59px; height: 64px; }
+
+/* Geen stapelende secties meer: alles scrolt gewoon door in één keer */
+.lt-stack, .lt-secwrap.lt-stack { position: relative; top: auto; }
+.lt-stack:has(> .lt-projects), .lt-stack:has(> #projects) { margin-bottom: 0; }
+
+/* Sticky header na scroll: een volle witte balk met het logo (groen) links, menu en contactknop rechts */
+.lt-header { transition: transform 400ms var(--lt-ease-out), padding 400ms var(--lt-ease-out), background-color 300ms var(--lt-ease-out), box-shadow 300ms var(--lt-ease-out); }
+.lt-header.is-scrolled {
+  align-items: center;
+  padding: 10px var(--lt-gutter) 10px 32px;
+  background: var(--lt-white);
+  box-shadow: 0 6px 24px rgba(34, 40, 25, .08);
+}
+.lt-header.is-scrolled .lt-header__logo { color: var(--lt-forest); }
+
+@media (min-width: 861px) { .lt-header.is-scrolled .lt-nav, .lt-header.is-scrolled .lt-nav.is-open { background: transparent; box-shadow: none; padding-right: 0; } }
+@media (max-width: 860px) { .lt-header.is-scrolled .lt-nav:not(.is-open) { background: transparent; box-shadow: none; padding-right: 0; } }
+.lt-header.is-scrolled .lt-nav { height: 52px; }
+@media (max-width: 600px) { .lt-header.is-scrolled { padding: 8px 16px; } }
+/* Logo in de witte balk groter: alleen het woordmerk, bovenaan uitgelijnd en bijgesneden */
+.lt-header.is-scrolled .lt-header__logo { height: 52px; overflow: hidden; }
+.lt-header.is-scrolled .lt-logo { width: 200px; height: auto; }
+@media (max-width: 600px) { .lt-header.is-scrolled .lt-header__logo { height: 40px; } .lt-header.is-scrolled .lt-logo { width: 150px; } }

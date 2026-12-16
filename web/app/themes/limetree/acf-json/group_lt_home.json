@@ -56,7 +56,7 @@
             },
             {
               "key": "field_lt_s_hero_button_secondary",
-              "label": "Knop 2 (outline)",
+              "label": "Knop 2",
               "name": "button_secondary",
               "type": "link",
               "instructions": "",
@@ -65,7 +65,7 @@
             },
             {
               "key": "field_lt_s_hero_image",
-              "label": "Header foto",
+              "label": "Foto",
               "name": "image",
               "type": "image",
               "instructions": "",
@@ -75,7 +75,7 @@
             },
             {
               "key": "field_lt_s_hero_collage_photo",
-              "label": "Foto in het midden van de collage",
+              "label": "Collage: midden",
               "name": "collage_photo",
               "type": "image",
               "instructions": "",
@@ -85,7 +85,7 @@
             },
             {
               "key": "field_lt_s_hero_collage_team",
-              "label": "Collage: foto links boven",
+              "label": "Collage: links boven",
               "name": "collage_team",
               "type": "image",
               "instructions": "",
@@ -95,7 +95,7 @@
             },
             {
               "key": "field_lt_s_hero_collage_text",
-              "label": "Collage: tekst links",
+              "label": "Collage: tekst",
               "name": "collage_text",
               "type": "textarea",
               "instructions": "",
@@ -105,7 +105,7 @@
             },
             {
               "key": "field_lt_s_hero_collage_valve",
-              "label": "Collage: foto rechts",
+              "label": "Collage: rechts",
               "name": "collage_valve",
               "type": "image",
               "instructions": "",
@@ -115,7 +115,7 @@
             },
             {
               "key": "field_lt_s_hero_collage_line",
-              "label": "Collage: lijntekening rechts onder",
+              "label": "Collage: lijn",
               "name": "collage_line",
               "type": "image",
               "instructions": "",
@@ -125,7 +125,7 @@
             },
             {
               "key": "field_lt_s_hero_cards",
-              "label": "Kaarten rechts onder",
+              "label": "Kaarten",
               "name": "cards",
               "type": "repeater",
               "instructions": "",
@@ -151,7 +151,7 @@
                 },
                 {
                   "key": "field_lt_s_hero_cards_link",
-                  "label": "Link",
+                  "label": "Tekstlink",
                   "name": "link",
                   "type": "link",
                   "instructions": "",
@@ -225,7 +225,7 @@
         "layout_lt_expertise": {
           "key": "layout_lt_expertise",
           "name": "expertise",
-          "label": "Markten (sticky)",
+          "label": "Markten",
           "display": "block",
           "sub_fields": [
             {
@@ -313,7 +313,7 @@
             },
             {
               "key": "field_lt_s_expertise_more_text",
-              "label": "Tekst onder de blokken",
+              "label": "Tekst eronder",
               "name": "more_text",
               "type": "textarea",
               "instructions": "",
@@ -323,7 +323,7 @@
             },
             {
               "key": "field_lt_s_expertise_more_button",
-              "label": "Knop onder de blokken",
+              "label": "Knop eronder",
               "name": "more_button",
               "type": "link",
               "instructions": "",
@@ -335,7 +335,7 @@
         "layout_lt_process": {
           "key": "layout_lt_process",
           "name": "process",
-          "label": "Werkwijze (skid)",
+          "label": "Werkwijze",
           "display": "block",
           "sub_fields": [
             {
@@ -386,7 +386,7 @@
                 },
                 {
                   "key": "field_lt_s_process_steps_text_nt",
-                  "label": "Tekst New technologies (optioneel)",
+                  "label": "Tekst NT",
                   "name": "text_nt",
                   "type": "textarea",
                   "instructions": "",
@@ -396,7 +396,7 @@
                 },
                 {
                   "key": "field_lt_s_process_steps_bullets_nt",
-                  "label": "Bullets New technologies (optioneel)",
+                  "label": "Bullets NT",
                   "name": "bullets_nt",
                   "type": "textarea",
                   "instructions": "",
@@ -507,7 +507,7 @@
             },
             {
               "key": "field_lt_s_about_lead",
-              "label": "Intro (vet)",
+              "label": "Intro",
               "name": "lead",
               "type": "textarea",
               "instructions": "",
@@ -563,26 +563,6 @@
               "new_lines": ""
             },
             {
-              "key": "field_lt_s_faq_avatars",
-              "label": "Contactpersonen (foto's)",
-              "name": "avatars",
-              "type": "gallery",
-              "instructions": "",
-              "required": 0,
-              "return_format": "id",
-              "max": 3
-            },
-            {
-              "key": "field_lt_s_faq_contact_text",
-              "label": "Tekst bij contactpersonen",
-              "name": "contact_text",
-              "type": "textarea",
-              "instructions": "",
-              "required": 0,
-              "rows": 2,
-              "new_lines": ""
-            },
-            {
               "key": "field_lt_s_faq_items",
               "label": "Vragen",
               "name": "items",
@@ -617,7 +597,7 @@
         "layout_lt_cta": {
           "key": "layout_lt_cta",
           "name": "cta",
-          "label": "Call to action",
+          "label": "Footer CTA",
           "display": "block",
           "sub_fields": [
             {
@@ -651,7 +631,7 @@
             },
             {
               "key": "field_lt_s_cta_link",
-              "label": "Tekstlink naast de knop",
+              "label": "Tekstlink",
               "name": "link",
               "type": "link",
               "instructions": "",
@@ -660,7 +640,7 @@
             },
             {
               "key": "field_lt_s_cta_image",
-              "label": "Achtergrond foto",
+              "label": "Foto",
               "name": "image",
               "type": "image",
               "instructions": "",

@@ -86,3 +86,12 @@
     });
   });
 })();
+
+/* Hoogte van de vaste kop in Van RFQ tot overdracht, zodat de kaarten eronder blijven stapelen. */
+(function () {
+  var sec = document.querySelector('.lt-rfq'); if (!sec) return;
+  var head = sec.querySelector('.lt-rfq__head'); if (!head) return;
+  function set() { sec.style.setProperty('--rfq-head', head.offsetHeight + 'px'); }
+  set(); window.addEventListener('resize', set); window.addEventListener('load', set);
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(head);
+})();

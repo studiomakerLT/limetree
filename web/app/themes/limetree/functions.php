@@ -253,3 +253,6 @@ function lt_section_bg($layout, $variant = '') {
 	if (in_array($layout, ['team_cards', 'advisory', 'service_cards'], true)) return 'var(--lt-mist)';
 	return 'var(--lt-white)';
 }
+
+/* Geen WordPress-adminbalk op de site, ook niet als je ingelogd bent (de header staat anders deels eronder). */
+add_filter('show_admin_bar', '__return_false');

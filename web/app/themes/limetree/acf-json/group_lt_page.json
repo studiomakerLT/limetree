@@ -13,7 +13,7 @@
                 "layout_lt_p_page_intro": {
                     "key": "layout_lt_p_page_intro",
                     "name": "page_intro",
-                    "label": "Pagina intro (groen)",
+                    "label": "Intro",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -28,7 +28,7 @@
                         },
                         {
                             "key": "field_lt_p_page_intro_text",
-                            "label": "Tekst rechts",
+                            "label": "Tekst",
                             "name": "text",
                             "type": "textarea",
                             "instructions": "",
@@ -41,17 +41,9 @@
                 "layout_lt_p_contact_direct": {
                     "key": "layout_lt_p_contact_direct",
                     "name": "contact_direct",
-                    "label": "Contact: adres en Mike / Vince",
+                    "label": "Contact",
                     "display": "block",
                     "sub_fields": [
-                        {
-                            "key": "field_lt_p_contact_direct_heading",
-                            "label": "Kop links",
-                            "name": "heading",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0
-                        },
                         {
                             "key": "field_lt_p_contact_direct_address_label",
                             "label": "Label adres",
@@ -62,7 +54,7 @@
                         },
                         {
                             "key": "field_lt_p_contact_direct_address",
-                            "label": "Adres (elke regel op een nieuwe regel)",
+                            "label": "Adres",
                             "name": "address",
                             "type": "textarea",
                             "instructions": "",
@@ -72,7 +64,7 @@
                         },
                         {
                             "key": "field_lt_p_contact_direct_maps_url",
-                            "label": "Link naar Google Maps",
+                            "label": "Maps-link",
                             "name": "maps_url",
                             "type": "url",
                             "instructions": "",
@@ -80,21 +72,13 @@
                         },
                         {
                             "key": "field_lt_p_contact_direct_title",
-                            "label": "Kop rechts",
+                            "label": "Titel",
                             "name": "title",
                             "type": "textarea",
                             "instructions": "",
                             "required": 0,
                             "rows": 2,
                             "new_lines": ""
-                        },
-                        {
-                            "key": "field_lt_p_contact_direct_lead",
-                            "label": "Vette regel in kaart",
-                            "name": "lead",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0
                         },
                         {
                             "key": "field_lt_p_contact_direct_sub",
@@ -109,7 +93,7 @@
                 "layout_lt_p_visit": {
                     "key": "layout_lt_p_visit",
                     "name": "visit",
-                    "label": "Foto met kaart",
+                    "label": "Foto + tekst",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -141,7 +125,7 @@
                         },
                         {
                             "key": "field_lt_p_visit_flip",
-                            "label": "Foto spiegelen",
+                            "label": "Spiegelen",
                             "name": "flip",
                             "type": "true_false",
                             "instructions": "",
@@ -161,7 +145,7 @@
                         },
                         {
                             "key": "field_lt_p_visit_text",
-                            "label": "Tekst (lege regel = nieuwe alinea)",
+                            "label": "Tekst",
                             "name": "text",
                             "type": "textarea",
                             "instructions": "",
@@ -180,7 +164,7 @@
                         },
                         {
                             "key": "field_lt_p_visit_below_title",
-                            "label": "Onder de foto: kop (alleen donker)",
+                            "label": "Titel onder foto",
                             "name": "below_title",
                             "type": "text",
                             "instructions": "",
@@ -188,7 +172,7 @@
                         },
                         {
                             "key": "field_lt_p_visit_below_text",
-                            "label": "Onder de foto: tekst",
+                            "label": "Tekst onder foto",
                             "name": "below_text",
                             "type": "textarea",
                             "instructions": "",
@@ -198,7 +182,7 @@
                         },
                         {
                             "key": "field_lt_p_visit_below_button",
-                            "label": "Onder de foto: knop",
+                            "label": "Knop onder foto",
                             "name": "below_button",
                             "type": "link",
                             "instructions": "",
@@ -210,7 +194,7 @@
                 "layout_lt_p_team_photo": {
                     "key": "layout_lt_p_team_photo",
                     "name": "team_photo",
-                    "label": "Team met foto en twee kolommen",
+                    "label": "Foto + kolommen",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -225,7 +209,7 @@
                         },
                         {
                             "key": "field_lt_p_team_photo_text",
-                            "label": "Tekst rechts",
+                            "label": "Tekst",
                             "name": "text",
                             "type": "textarea",
                             "instructions": "",
@@ -278,7 +262,7 @@
                 "layout_lt_p_figures": {
                     "key": "layout_lt_p_figures",
                     "name": "figures",
-                    "label": "Cijfers (donker)",
+                    "label": "Cijfers",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -307,7 +291,7 @@
                                 },
                                 {
                                     "key": "field_lt_p_figures_items_text",
-                                    "label": "Toelichting",
+                                    "label": "Tekst",
                                     "name": "text",
                                     "type": "textarea",
                                     "instructions": "",
@@ -324,7 +308,7 @@
                 "layout_lt_p_team_cards": {
                     "key": "layout_lt_p_team_cards",
                     "name": "team_cards",
-                    "label": "Mike en Vince: kaarten",
+                    "label": "Team",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -339,7 +323,7 @@
                         },
                         {
                             "key": "field_lt_p_team_cards_text",
-                            "label": "Tekst rechts",
+                            "label": "Tekst",
                             "name": "text",
                             "type": "textarea",
                             "instructions": "",
@@ -349,7 +333,7 @@
                         },
                         {
                             "key": "field_lt_p_team_cards_apply_title",
-                            "label": "Donkere kaart: titel",
+                            "label": "Kaart: titel",
                             "name": "apply_title",
                             "type": "textarea",
                             "instructions": "",
@@ -359,7 +343,7 @@
                         },
                         {
                             "key": "field_lt_p_team_cards_apply_text",
-                            "label": "Donkere kaart: tekst",
+                            "label": "Kaart: tekst",
                             "name": "apply_text",
                             "type": "textarea",
                             "instructions": "",
@@ -369,7 +353,7 @@
                         },
                         {
                             "key": "field_lt_p_team_cards_apply_button",
-                            "label": "Donkere kaart: knop",
+                            "label": "Kaart: knop",
                             "name": "apply_button",
                             "type": "link",
                             "instructions": "",
@@ -381,7 +365,7 @@
                 "layout_lt_p_advisory": {
                     "key": "layout_lt_p_advisory",
                     "name": "advisory",
-                    "label": "Adviesraad (lijst)",
+                    "label": "Adviesraad",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -407,7 +391,7 @@
                 "layout_lt_p_cta": {
                     "key": "layout_lt_p_cta",
                     "name": "cta",
-                    "label": "Afsluiter met foto",
+                    "label": "Footer CTA",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -441,7 +425,7 @@
                         },
                         {
                             "key": "field_lt_p_cta_link",
-                            "label": "Tekstlink (optioneel)",
+                            "label": "Tekstlink",
                             "name": "link",
                             "type": "link",
                             "instructions": "",
@@ -463,12 +447,12 @@
                 "layout_lt_p_og_hero": {
                     "key": "layout_lt_p_og_hero",
                     "name": "og_hero",
-                    "label": "Oil & gas: hero (foto rechts)",
+                    "label": "Hero",
                     "display": "block",
                     "sub_fields": [
                         {
                             "key": "field_lt_p_og_hero_title",
-                            "label": "Titel regel 1 (wit)",
+                            "label": "Titel",
                             "name": "title",
                             "type": "textarea",
                             "instructions": "",
@@ -478,7 +462,7 @@
                         },
                         {
                             "key": "field_lt_p_og_hero_title_muted",
-                            "label": "Titel regel 2 (lichter)",
+                            "label": "Titel (lichter)",
                             "name": "title_muted",
                             "type": "text",
                             "instructions": "",
@@ -486,7 +470,7 @@
                         },
                         {
                             "key": "field_lt_p_og_hero_lead",
-                            "label": "Intro (groot)",
+                            "label": "Intro",
                             "name": "lead",
                             "type": "textarea",
                             "instructions": "",
@@ -496,7 +480,7 @@
                         },
                         {
                             "key": "field_lt_p_og_hero_text",
-                            "label": "Tekst eronder",
+                            "label": "Tekst",
                             "name": "text",
                             "type": "textarea",
                             "instructions": "",
@@ -506,7 +490,7 @@
                         },
                         {
                             "key": "field_lt_p_og_hero_button",
-                            "label": "Knop 1",
+                            "label": "Knop",
                             "name": "button",
                             "type": "link",
                             "instructions": "",
@@ -515,7 +499,7 @@
                         },
                         {
                             "key": "field_lt_p_og_hero_button2",
-                            "label": "Knop 2 (omlijnd)",
+                            "label": "Knop 2",
                             "name": "button2",
                             "type": "link",
                             "instructions": "",
@@ -537,7 +521,7 @@
                 "layout_lt_p_skid": {
                     "key": "layout_lt_p_skid",
                     "name": "skid",
-                    "label": "Opengewerkte skid met labels",
+                    "label": "Pakketscope",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -552,7 +536,7 @@
                         },
                         {
                             "key": "field_lt_p_skid_text",
-                            "label": "Tekst rechts",
+                            "label": "Tekst",
                             "name": "text",
                             "type": "textarea",
                             "instructions": "",
@@ -561,38 +545,8 @@
                             "new_lines": ""
                         },
                         {
-                            "key": "field_lt_p_skid_image",
-                            "label": "Skid-afbeelding (transparant)",
-                            "name": "image",
-                            "type": "image",
-                            "instructions": "",
-                            "required": 0,
-                            "return_format": "id",
-                            "preview_size": "medium"
-                        },
-                        {
-                            "key": "field_lt_p_skid_labels",
-                            "label": "Labels (volgorde vast: tanks, pumps, piping, instrumentation, cabling, junction boxes)",
-                            "name": "labels",
-                            "type": "repeater",
-                            "instructions": "",
-                            "required": 0,
-                            "sub_fields": [
-                                {
-                                    "key": "field_lt_p_skid_labels_label",
-                                    "label": "Label",
-                                    "name": "label",
-                                    "type": "text",
-                                    "instructions": "",
-                                    "required": 0
-                                }
-                            ],
-                            "layout": "block",
-                            "button_label": "Rij toevoegen"
-                        },
-                        {
                             "key": "field_lt_p_skid_principles",
-                            "label": "Drie principes",
+                            "label": "Kaarten",
                             "name": "principles",
                             "type": "repeater",
                             "instructions": "",
@@ -625,7 +579,7 @@
                 "layout_lt_p_proof": {
                     "key": "layout_lt_p_proof",
                     "name": "proof",
-                    "label": "Bewijs: projectslider (Osmo showcase)",
+                    "label": "Projecten",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -640,7 +594,7 @@
                         },
                         {
                             "key": "field_lt_p_proof_text",
-                            "label": "Tekst rechts",
+                            "label": "Tekst",
                             "name": "text",
                             "type": "textarea",
                             "instructions": "",
@@ -650,7 +604,7 @@
                         },
                         {
                             "key": "field_lt_p_proof_cards",
-                            "label": "Projecten",
+                            "label": "Kaarten",
                             "name": "cards",
                             "type": "repeater",
                             "instructions": "",
@@ -658,7 +612,7 @@
                             "sub_fields": [
                                 {
                                     "key": "field_lt_p_proof_cards_logo",
-                                    "label": "Klantlogo (wit of transparant, wordt donker getoond)",
+                                    "label": "Logo",
                                     "name": "logo",
                                     "type": "image",
                                     "instructions": "",
@@ -676,7 +630,7 @@
                                 },
                                 {
                                     "key": "field_lt_p_proof_cards_client",
-                                    "label": "Klantnaam",
+                                    "label": "Klant",
                                     "name": "client",
                                     "type": "text",
                                     "instructions": "",
@@ -684,7 +638,7 @@
                                 },
                                 {
                                     "key": "field_lt_p_proof_cards_tag",
-                                    "label": "Label (bijv. Own Limetree project)",
+                                    "label": "Label",
                                     "name": "tag",
                                     "type": "text",
                                     "instructions": "",
@@ -702,7 +656,7 @@
                                 },
                                 {
                                     "key": "field_lt_p_proof_cards_bullets",
-                                    "label": "Cijfers (elk op een regel)",
+                                    "label": "Cijfers",
                                     "name": "bullets",
                                     "type": "textarea",
                                     "instructions": "",
@@ -712,7 +666,7 @@
                                 },
                                 {
                                     "key": "field_lt_p_proof_cards_note",
-                                    "label": "Kleine tekst onder de cijfers",
+                                    "label": "Notitie",
                                     "name": "note",
                                     "type": "textarea",
                                     "instructions": "",
@@ -731,7 +685,7 @@
                                 },
                                 {
                                     "key": "field_lt_p_proof_cards_photos",
-                                    "label": "Foto's (de eerste is de omslag)",
+                                    "label": "Foto's",
                                     "name": "photos",
                                     "type": "gallery",
                                     "instructions": "",
@@ -752,7 +706,7 @@
                 "layout_lt_p_rfq": {
                     "key": "layout_lt_p_rfq",
                     "name": "rfq",
-                    "label": "Stappen (gestapelde kaarten)",
+                    "label": "Stappen",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -767,7 +721,7 @@
                         },
                         {
                             "key": "field_lt_p_rfq_text",
-                            "label": "Tekst rechts",
+                            "label": "Tekst",
                             "name": "text",
                             "type": "textarea",
                             "instructions": "",
@@ -818,7 +772,7 @@
                 "layout_lt_p_scope_tabs": {
                     "key": "layout_lt_p_scope_tabs",
                     "name": "scope_tabs",
-                    "label": "Scope: tabs (accordeon op mobiel)",
+                    "label": "Tabs",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -849,7 +803,7 @@
                                 },
                                 {
                                     "key": "field_lt_p_scope_tabs_tabs_items",
-                                    "label": "Punten (elk op een regel)",
+                                    "label": "Punten",
                                     "name": "items",
                                     "type": "textarea",
                                     "instructions": "",
@@ -859,7 +813,7 @@
                                 },
                                 {
                                     "key": "field_lt_p_scope_tabs_tabs_note",
-                                    "label": "Zin onderaan het paneel",
+                                    "label": "Zin onder",
                                     "name": "note",
                                     "type": "text",
                                     "instructions": "",
@@ -874,7 +828,7 @@
                 "layout_lt_p_faq_page": {
                     "key": "layout_lt_p_faq_page",
                     "name": "faq_page",
-                    "label": "Veelgestelde vragen met contactkaart",
+                    "label": "FAQ",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -896,28 +850,6 @@
                             "required": 0,
                             "rows": 3,
                             "new_lines": ""
-                        },
-                        {
-                            "key": "field_lt_p_faq_page_contact_text",
-                            "label": "Tekst in de kaart",
-                            "name": "contact_text",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0
-                        },
-                        {
-                            "key": "field_lt_p_faq_page_avatars",
-                            "label": "Foto's (Mike, Vince)",
-                            "name": "avatars",
-                            "type": "gallery",
-                            "instructions": "",
-                            "required": 0,
-                            "return_format": "id",
-                            "preview_size": "medium",
-                            "insert": "append",
-                            "library": "all",
-                            "min": 0,
-                            "max": 0
                         },
                         {
                             "key": "field_lt_p_faq_page_items",
@@ -954,7 +886,7 @@
                 "layout_lt_p_service_cards": {
                     "key": "layout_lt_p_service_cards",
                     "name": "service_cards",
-                    "label": "Diensten: kaarten naar subpagina's",
+                    "label": "Kaarten",
                     "display": "block",
                     "sub_fields": [
                         {
@@ -995,7 +927,7 @@
                                 },
                                 {
                                     "key": "field_lt_p_service_cards_cards_link",
-                                    "label": "Link naar de pagina",
+                                    "label": "Tekstlink",
                                     "name": "link",
                                     "type": "link",
                                     "instructions": "",

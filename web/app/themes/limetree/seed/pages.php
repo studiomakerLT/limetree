@@ -269,7 +269,7 @@ lt_seed_page('oil-and-gas', 'Oil & gas', [
 			['title' => 'Engineering and delivery', 'text' => 'After the order, your project manager and lead engineer direct the design. Limetree procures the components and organises fabrication and integration with the selected partners.'],
 			['title' => 'Testing and handover', 'text' => 'During the Factory Acceptance Test (FAT) we test the complete package for the agreed operation, quality and completeness. Then follows handover with the agreed documentation.'],
 		],
-		'closing' => 'After delivery too, Limetree remains your trusted point of contact for the package supplied.',
+		'closing' => '',
 	],
 	[
 		'acf_fc_layout' => 'scope_tabs',

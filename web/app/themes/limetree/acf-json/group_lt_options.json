@@ -88,7 +88,7 @@
         },
         {
             "key": "field_lt_o_tab_cta",
-            "label": "Afsluiter",
+            "label": "Footer CTA",
             "name": "",
             "type": "tab",
             "instructions": "",

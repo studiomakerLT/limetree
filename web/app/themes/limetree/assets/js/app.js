@@ -953,7 +953,8 @@
 
   mm.add('(min-width: 861px)', function () {
     function fit() {
-      var s = Math.min(window.innerWidth / 1512, window.innerHeight / 900);
+      // 100px ruimte voor de witte header: de tabs bovenin komen er niet meer onder te vallen
+      var s = Math.min(window.innerWidth / 1512, (window.innerHeight - 100) / 900);
       board.style.setProperty('--skid-scale', s.toFixed(4));
     }
     fit();

@@ -11,7 +11,7 @@ while (have_rows('page_sections')) {
 	the_row();
 	$layout = get_row_layout();
 	// De schuine hoek rechtsboven toont de kleur van de sectie erboven; elke sectie schuift (net als op de homepage) over de vorige heen. Het hoekje is transparent en toont dus de sectie eronder.
-	echo '<div class="lt-secwrap lt-stack" data-stack>';
+	echo '<div class="lt-secwrap">';
 	get_template_part('blocks/' . $layout);
 	echo '</div>';
 	$prev_bg = lt_section_bg($layout, get_sub_field('bg'));
