@@ -2416,3 +2416,31 @@ h1, h2, h3, p { margin: 0; }
 
 /* Mobiel: niets mag de pagina breder maken dan het scherm (de collage stak 200px uit) */
 main { overflow-x: clip; }
+
+/* RFQ als lijst op forest met groot blad (Figma 424:982), ronde 2026-12-16 */
+.lt-rfq--list { position: relative; display: flex; align-items: center; justify-content: center; gap: 64px; min-height: 900px; padding: 128px 64px; overflow: hidden; background: var(--lt-forest); }
+.lt-bigleaf { position: absolute; z-index: 0; top: -540px; right: -163px; width: 985px; height: 1786px; transform: rotate(123.71deg) scaleY(-1); pointer-events: none; }
+.lt-bigleaf svg { display: block; }
+.lt-rfq--list > :not(.lt-bigleaf) { position: relative; z-index: 1; }
+.lt-rfq__intro { display: flex; flex-direction: column; gap: 32px; width: 644px; max-width: 100%; }
+.lt-rfq__intro h2 { flex: none; max-width: none; margin: 0; font: var(--lt-t-h2); letter-spacing: -.015em; color: var(--lt-white); }
+.lt-rfq__intro p { margin: 0; max-width: 500px; font: 500 16px/1.6 var(--lt-font); color: var(--lt-white); }
+.lt-rfq__intro p + p { margin-top: -6px; }
+.lt-rfq__list { width: 480px; max-width: 100%; margin: 0; padding: 0; list-style: none; }
+.lt-rfq__list li { display: flex; align-items: baseline; gap: 14px; padding: 16px 24px; border-top: 1px solid rgba(255,255,255,.4); }
+.lt-rfq__list li:first-child { border-top: 0; }
+.lt-rfq__list li:last-child { border-bottom: 1px solid rgba(255,255,255,.4); }
+.lt-rfq__list small { flex: none; font: 800 13px/1.2 var(--lt-font); color: var(--lt-white); }
+.lt-rfq__list h3 { margin: 0; font: 700 20px/1.55 var(--lt-font); color: var(--lt-mist); }
+.lt-rfq__list p { margin: 4px 0 0; font: 500 15px/1.55 var(--lt-font); color: rgba(244,246,252,.75); }
+@media (max-width: 1100px) {
+  .lt-rfq--list { gap: 48px; padding: 112px 40px; }
+  .lt-bigleaf { right: -360px; }
+}
+@media (max-width: 900px) {
+  .lt-rfq--list { flex-direction: column; align-items: stretch; gap: 40px; min-height: 0; padding: 96px var(--lt-gutter) 72px; }
+  .lt-bigleaf { top: auto; bottom: -1100px; right: -620px; }
+  .lt-rfq__intro { gap: 24px; }
+  .lt-rfq__intro h2 { font-size: 32px; }
+  .lt-rfq__list li { padding: 16px 0; }
+}
