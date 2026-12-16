@@ -4,7 +4,7 @@
  * Velden staan in acf-json/ (ACF Pro of Secure Custom Fields), de homepage is opgebouwd uit flexible content "sections".
  */
 
-define('LT_VERSION', '1.0.3');
+define('LT_VERSION', '1.0.4');
 
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');
@@ -249,7 +249,8 @@ function lt_section_bg($layout, $variant = '') {
 	if (in_array($layout, ['page_intro', 'og_hero'], true)) return 'var(--lt-sage-dark)';
 	if ($layout === 'proof') return 'var(--lt-mist)';
 	if ($layout === 'rfq') return 'var(--lt-sage)';
-	if (in_array($layout, ['figures', 'cta'], true) || ($layout === 'visit' && $variant === 'dark')) return 'var(--lt-forest)';
+	if ($layout === 'figures') return 'var(--lt-sage-dark)';
+	if ($layout === 'cta' || ($layout === 'visit' && $variant === 'dark')) return 'var(--lt-forest)';
 	if (in_array($layout, ['team_cards', 'advisory', 'service_cards'], true)) return 'var(--lt-mist)';
 	return 'var(--lt-white)';
 }

@@ -2267,3 +2267,84 @@ h1, h2, h3, p { margin: 0; }
 .lt-header.is-scrolled .lt-header__logo { height: 52px; overflow: hidden; }
 .lt-header.is-scrolled .lt-logo { width: 200px; height: auto; }
 @media (max-width: 600px) { .lt-header.is-scrolled .lt-header__logo { height: 40px; } .lt-header.is-scrolled .lt-logo { width: 150px; } }
+
+/* Contact: plattegrond onder het adres (Figma 534:2232). Vlakke kaart, schuin gekanteld met perspectief,
+   loopt naar boven en de randen weg in de sage van de kaart. Pin pulseert rustig. */
+.lt-cmeet__address { overflow: hidden; isolation: isolate; }
+.lt-cmeet__address > span { font: 700 20px/1.4 var(--lt-font); color: var(--lt-forest); }
+.lt-cmeet__addr a { font-weight: 400; font-size: 28px; line-height: 1.35; }
+.lt-cmeet__unit { font-size: 22px; color: var(--lt-forest); }
+.lt-map {
+  position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 56%;
+  perspective: 650px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 42%), radial-gradient(closest-side, #000 60%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(180deg, transparent 0, #000 42%), radial-gradient(closest-side, #000 60%, transparent);
+}
+.lt-map__plane {
+  position: absolute; left: 50%; top: 50%;
+  width: 760px; height: 640px; margin: -310px 0 0 -380px;
+  transform: rotateX(55deg) rotateZ(-20deg);
+  transition: transform 1.2s var(--lt-ease-out);
+}
+.lt-map__plane svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lt-cmeet__address:hover .lt-map__plane { transform: rotateX(52deg) rotateZ(-17deg); }
+.lt-map__pulse { transform-box: fill-box; transform-origin: center; animation: lt-map-pulse 2.8s var(--lt-ease-out) infinite; }
+@keyframes lt-map-pulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+@media (max-width: 1100px) { .lt-cmeet__address { min-height: 480px; padding-block: 48px; } }
+@media (prefers-reduced-motion: reduce) { .lt-map__pulse { animation: none; } .lt-map__plane { transition: none; } }
+
+/* About us, ronde 2026-12-16 (Figma 425:851) ------------------------------------------- */
+/* Team in place: witte kaart over de foto, kolommen rechts uitgelijnd met H3 in sage-dark */
+.lt-tphoto { gap: 128px; padding: 128px var(--lt-pad) 128px; }
+.lt-tphoto__img { aspect-ratio: auto; height: 760px; border-radius: 8px; }
+.lt-tphoto__img::after { content: none; }
+.lt-tphoto__img > img { position: absolute; inset: 0; }
+.lt-tphoto__card {
+  position: absolute; top: 28px; bottom: 28px; left: 28px; width: 620px; max-width: calc(100% - 56px);
+  display: flex; flex-direction: column; gap: 24px; padding: 128px 56px;
+  border-radius: 4px; background: var(--lt-white); color: var(--lt-forest);
+}
+.lt-tphoto__card h2 { font: var(--lt-t-h2); letter-spacing: -.015em; }
+.lt-tphoto__card p { font: var(--lt-t-body-lg); color: #596359; }
+.lt-tphoto__cols { align-self: flex-end; width: 1042px; max-width: 100%; gap: 64px; }
+.lt-tphoto__cols > div { gap: 16px; padding-top: 0; border-top: 0; }
+.lt-tphoto__cols h3 { font: 800 28px/1.22 var(--lt-font); letter-spacing: -.01em; color: var(--lt-sage-dark); }
+.lt-tphoto__cols p { font: var(--lt-t-body); color: var(--lt-forest); }
+
+/* Ready from day one: sage-dark vlak in plaats van forest */
+.lt-figures { background: var(--lt-sage-dark); }
+
+/* Advisory board: kop links (358px), rijen met rond portret rechts */
+.lt-advisory { grid-template-columns: 358px minmax(0, 1fr); column-gap: 64px; align-items: start; padding-block: 32px 128px; }
+.lt-advisory__head { grid-column: 1; grid-row: 1; }
+.lt-advisory__head h2 { font: var(--lt-t-h2); letter-spacing: -.015em; }
+.lt-advisory__head p { width: auto; }
+.lt-advisory__list { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 8px; border-top: 0; }
+.lt-advisory__item { border-bottom: 1px solid #c8d0c9; }
+.lt-advisory__item.is-active { border-top: 1px solid #c8d0c9; }
+.lt-advisory__row { grid-template-columns: 90px minmax(0, 1fr) auto; column-gap: 32px; padding: 8px 24px; }
+.lt-advisory__avatar { display: grid; place-items: center; width: 90px; height: 90px; overflow: hidden; border-radius: 50%; background: var(--lt-sage); color: var(--lt-white); font: var(--lt-t-h4); }
+.lt-advisory__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lt-advisory__who { display: flex; flex-direction: column; }
+.lt-advisory__name { font: var(--lt-t-h4); letter-spacing: -.005em; }
+.lt-advisory__role { font: var(--lt-t-body); color: #596359; transition: color 300ms var(--lt-ease-out); }
+.lt-advisory__item.is-active .lt-advisory__role { color: var(--lt-mist); }
+.lt-advisory__bio p { padding-left: 146px; }
+@media (max-width: 1100px) {
+  .lt-tphoto__img { height: auto; display: flex; flex-direction: column; }
+  .lt-tphoto__img > img { position: relative; height: 420px; }
+  .lt-tphoto__card { position: relative; inset: auto; width: auto; max-width: none; padding: 40px 28px; border-radius: 0; }
+  .lt-tphoto__cols { width: auto; align-self: stretch; }
+}
+@media (max-width: 900px) {
+  .lt-advisory { grid-template-columns: 1fr; row-gap: 40px; padding-block: 32px 88px; }
+  .lt-advisory__head, .lt-advisory__list { grid-column: 1; grid-row: auto; }
+  .lt-advisory__row { grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: 16px; padding: 8px 16px; }
+  .lt-advisory__avatar { width: 64px; height: 64px; }
+  .lt-advisory__role { grid-column: auto; grid-row: auto; }
+  .lt-advisory__toggle { grid-column: auto; grid-row: auto; }
+  .lt-advisory__bio p { padding-left: 16px; }
+  .lt-tphoto { gap: 64px; padding-block: 88px; }
+}

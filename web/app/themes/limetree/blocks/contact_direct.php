@@ -6,9 +6,10 @@
 	</div>
 	<div class="lt-cmeet__row">
 		<div class="lt-cmeet__address" data-reveal>
+			<div class="lt-map" aria-hidden="true"><div class="lt-map__plane"><?php echo lt_svg('map-alphen'); ?></div></div>
 			<span><?php echo esc_html(get_sub_field('address_label')); ?></span>
 			<div class="lt-cmeet__addr">
-				<a href="<?php echo esc_url(get_sub_field('maps_url')); ?>" target="_blank" rel="noopener"><?php echo lt_lines(get_sub_field('address')); ?></a>
+				<a href="<?php echo esc_url(get_sub_field('maps_url')); ?>" target="_blank" rel="noopener"><?php echo preg_replace('/\(([^)]*)\)/', '<span class="lt-cmeet__unit">($1)</span>', lt_lines(get_sub_field('address'))); ?></a>
 				<button class="lt-faq__copy" type="button" data-copy="<?php echo esc_attr(str_replace("\n", ', ', trim(str_replace("\r", '', (string) get_sub_field('address'))))); ?>" data-copied-text="Address copied" aria-label="Copy address">
 					<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg>
 					<span class="lt-faq__copied" role="status"></span>
