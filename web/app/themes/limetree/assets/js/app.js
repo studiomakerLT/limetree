@@ -25,6 +25,33 @@
 
 
 
+/* Schuine hoekjes zijn transparant: het hoekje toont de kleur van de sectie erboven.
+   Elke sectie (kind van main) krijgt de achtergrondkleur van de sectie ervoor als wrapper-kleur. */
+(function () {
+  var main = document.getElementById('top');
+  if (!main) return;
+  function solid(el) {
+    var c = getComputedStyle(el).backgroundColor;
+    return c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent' ? c : '';
+  }
+  function bottomColor(block) {
+    var secs = block.querySelectorAll('section, .lt-ready__bg');
+    for (var i = secs.length - 1; i >= 0; i--) { var c = solid(secs[i]); if (c) return c; }
+    return solid(block);
+  }
+  function apply() {
+    var kids = Array.prototype.slice.call(main.children);
+    kids.forEach(function (block, i) {
+      if (i === 0 || block.style.background || block.hasAttribute('data-corner-set')) return;
+      if (!block.querySelector('.lt-cut-section')) return;
+      var c = bottomColor(kids[i - 1]);
+      if (c) { block.style.backgroundColor = c; block.setAttribute('data-corner-set', ''); }
+    });
+  }
+  apply();
+  window.addEventListener('load', apply);
+})();
+
 /* Laadanimatie van de hero + algemene reveal bij in beeld komen. */
 (function () {
   var html = document.documentElement;

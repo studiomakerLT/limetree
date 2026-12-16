@@ -2509,3 +2509,47 @@ main { overflow-x: clip; }
   .lt-bigleaf { width: max(985px, 109.44vh); height: max(1786px, 198.44vh); top: min(-540px, -60vh); left: calc(50% - max(66px, 7.333vh)); }
   .lt-bigleaf svg { width: 100%; height: 100%; }
 }
+
+/* Pagina-intro zonder titel en tekst (Contact): alleen de groene balk met logo en menu, zoals Figma 424:431 */
+.lt-pintro--empty { min-height: 180px; padding: 0; }
+@media (max-width: 900px) { .lt-pintro--empty { min-height: 120px; } }
+
+/* Projecten op de homepage even breed als op Oil & gas: inhoud op maximaal 1384px, gecentreerd */
+.lt-stack:has(> #projects) { --lt-pad: max(var(--lt-gutter), calc((100% - 1384px) / 2)); }
+
+/* Markten op de homepage: foto en titel zijn klikbaar, zelfde bestemming als de knop */
+.lt-feat__imglink { display: block; cursor: pointer; }
+.lt-feat__body h3 a { color: inherit; text-decoration: none; }
+
+/* Echt transparante hoek onder de Oil & gas hero: de volgende sectie schuift 116px onder de foto, zodat het hoekje de foto toont */
+.lt-secwrap:has(> .lt-oghero) + .lt-secwrap:has(> .lt-cut-section) { margin-top: -116px; z-index: 1; background: transparent !important; }
+.lt-secwrap:has(> .lt-oghero):has(+ .lt-secwrap > .lt-cut-section) .lt-oghero__text { padding-bottom: calc(96px + 116px); }
+@media (max-width: 900px) {
+  .lt-secwrap:has(> .lt-oghero):has(+ .lt-secwrap > .lt-cut-section) .lt-oghero__text { padding-bottom: 56px; }
+}
+@media (max-width: 767px) {
+  .lt-secwrap:has(> .lt-oghero) + .lt-secwrap:has(> .lt-cut-section) { margin-top: 0; background: var(--lt-sage-dark) !important; }
+}
+
+/* Scope-panelen: optionele knop onder de lijst */
+.lt-scope__btn { margin-top: -32px; }
+
+/* Contact: kop, adres en kaarten passen samen in één scherm (desktop), de gegevens zijn dus direct in beeld */
+@media (min-width: 1101px) {
+  .lt-pintro--empty { min-height: 150px; }
+  .lt-secwrap:has(.lt-cmeet) .lt-cmeet { padding-top: 56px; padding-bottom: 32px; gap: 32px; }
+  .lt-cmeet__head p { padding-top: 24px; }
+  .lt-cmeet__card { height: clamp(380px, calc(100svh - 430px), 550px); }
+}
+
+/* About us: blueprint-grid achter de kolommen onder de foto (Figma 554:3951), vervaagt van boven naar beneden */
+.lt-tphoto { position: relative; isolation: isolate; }
+.lt-tphoto::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 640px; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(34,40,25,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,40,25,.08) 1px, transparent 1px);
+  background-size: 122px 122px; background-position: 19px -1px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
+}

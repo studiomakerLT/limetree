@@ -11,12 +11,14 @@ $blocks = get_sub_field('blocks') ?: [];
 				<p><?php echo esc_html(get_sub_field('text')); ?></p>
 			</div>
 			<div class="lt-feat__cards">
-				<?php foreach ($blocks as $i => $block) : ?>
+				<?php foreach ($blocks as $i => $block) : $href = !empty($block['button']['url']) ? lt_url($block['button']['url']) : ''; ?>
 					<article class="lt-feat__card" data-reveal style="--d:<?php echo $i * 100; ?>ms">
+						<?php if ($href) : ?><a class="lt-feat__imglink" href="<?php echo esc_url($href); ?>" tabindex="-1" aria-hidden="true"><?php endif; ?>
 						<div class="lt-feat__img<?php echo $i === 0 ? ' is-cut' : ''; ?>"><?php echo lt_image($block['image'], 'large', []); ?></div>
+						<?php if ($href) : ?></a><?php endif; ?>
 						<div class="lt-feat__body">
 							<div>
-								<h3><?php echo esc_html($block['title']); ?></h3>
+								<h3><?php if ($href) : ?><a href="<?php echo esc_url($href); ?>"><?php endif; echo esc_html($block['title']); if ($href) : ?></a><?php endif; ?></h3>
 								<p><?php echo esc_html($block['text']); ?></p>
 							</div>
 							<?php lt_button($block['button'], 'secondary'); ?>

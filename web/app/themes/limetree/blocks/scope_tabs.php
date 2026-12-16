@@ -12,6 +12,7 @@ $hook = '<span class="lt-hook" aria-hidden="true"><svg viewBox="0 0 16 16"><path
 				<ul>
 					<?php foreach (lt_list(get_sub_field('items')) as $item) : ?><li><?php echo $hook . '<span>' . esc_html($item) . '</span>'; ?></li><?php endforeach; ?>
 				</ul>
+				<?php if ($btn = get_sub_field('button')) : ?><div class="lt-scope__btn"><?php lt_button($btn, $n === 1 ? 'white' : 'secondary'); ?></div><?php endif; ?>
 				<?php if ($note = get_sub_field('note')) : ?><p><?php echo esc_html($note); ?></p><?php endif; ?>
 			</div>
 		<?php endwhile; ?>

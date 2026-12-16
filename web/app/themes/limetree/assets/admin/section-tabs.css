@@ -1,4 +1,5 @@
-/* Tabs boven de secties van de homepage */
+/* Tabs boven de secties van de homepage; de tabs zijn te verslepen */
+.lt-section-tabs .nav-tab[data-i] { cursor: grab; }
 .lt-section-tabs { margin: 0 0 16px; padding-top: 0; }
 .lt-section-tabs .nav-tab { margin-bottom: -1px; cursor: pointer; }
 .lt-section-tabs__all { float: right; font-weight: 400; }

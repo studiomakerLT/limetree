@@ -16,15 +16,33 @@
 
 		$rows.each(function (i) {
 			var label = $(this).find('.acf-fc-layout-title').first().text().trim();
-			$('<a href="#" class="nav-tab"></a>').text(label || 'Sectie ' + (i + 1))
+			$('<a href="#" class="nav-tab"></a>').text(label || 'Sectie ' + (i + 1)).attr('data-i', i)
 				.toggleClass('nav-tab-active', i === current)
-				.on('click', function (e) { e.preventDefault(); current = i; build($field); })
+				.on('click', function (e) { e.preventDefault(); if ($bar.data('lt-dragged')) return; current = i; build($field); })
 				.appendTo($bar);
 		});
 		$('<a href="#" class="nav-tab lt-section-tabs__all">Alle secties</a>')
 			.toggleClass('nav-tab-active', current === -1)
 			.on('click', function (e) { e.preventDefault(); current = -1; build($field); })
 			.appendTo($bar);
+
+		// Tabs verslepen = secties van volgorde wisselen
+		if ($.fn.sortable) {
+			if ($bar.data('ui-sortable')) $bar.sortable('destroy');
+			$bar.sortable({
+				items: '> .nav-tab:not(.lt-section-tabs__all)', axis: 'x', distance: 6, tolerance: 'pointer',
+				stop: function () {
+					var order = $bar.children('.nav-tab[data-i]').map(function () { return +$(this).attr('data-i'); }).get();
+					var active = current === -1 ? -1 : order.indexOf(current);
+					var rows = $rows.toArray();
+					order.forEach(function (idx) { $values.append(rows[idx]); });
+					current = active;
+					$bar.data('lt-dragged', true); setTimeout(function () { $bar.removeData('lt-dragged'); }, 50);
+					build($field);
+					acf.doAction('sortstop', $values.children('.layout').first());
+				}
+			});
+		}
 
 		$field.toggleClass('lt-show-all', current === -1);
 		$rows.each(function (i) {
