@@ -2348,3 +2348,71 @@ h1, h2, h3, p { margin: 0; }
   .lt-advisory__bio p { padding-left: 16px; }
   .lt-tphoto { gap: 64px; padding-block: 88px; }
 }
+
+/* Homepage + Oil & gas, ronde 2026-12-16 ----------------------------------------------- */
+/* Markten als twee kaarten (Figma 554:4064) */
+.lt-feat { padding: 128px 32px 64px; }
+.lt-feat__inner { display: flex; flex-direction: column; gap: 40px; width: 100%; max-width: 1280px; margin: 0 auto; }
+.lt-feat__head { display: flex; flex-direction: column; align-items: flex-end; }
+.lt-feat__head h2 { align-self: stretch; font: var(--lt-t-h2); letter-spacing: -.015em; color: var(--lt-white); }
+.lt-feat__head p { width: 500px; max-width: 100%; font: var(--lt-t-body-lg); color: var(--lt-white); opacity: .7; }
+.lt-feat__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lt-feat__card { display: flex; flex-direction: column; gap: 32px; padding: 16px 16px 32px; border-radius: 4px; background: var(--lt-white); color: var(--lt-forest); }
+.lt-feat__img { height: 400px; overflow: hidden; border-radius: 4px; }
+.lt-feat__img.is-cut { clip-path: polygon(0 0, calc(100% - 104px) 0, 100% 78px, 100% 100%, 0 100%); }
+.lt-feat__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--lt-ease-out); }
+.lt-feat__card:hover .lt-feat__img img { transform: scale(1.04); }
+.lt-feat__body { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; padding: 8px 16px 0; }
+.lt-feat__body > div { display: flex; flex-direction: column; gap: 12px; }
+.lt-feat__body h3 { font: 600 40px/1.32 var(--lt-font); letter-spacing: -.015em; }
+.lt-feat__body p { font: var(--lt-t-body); }
+.lt-feat__bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 32px; border-radius: 4px; background: rgba(99,123,111,.6); color: var(--lt-white); }
+.lt-feat__bar p { max-width: 675px; font: 400 20px/1.55 var(--lt-font); }
+.lt-feat__bar strong { font-weight: 700; }
+@media (max-width: 900px) {
+  .lt-feat { padding: 96px var(--lt-gutter) 48px; }
+  .lt-feat__head { align-items: flex-start; gap: 16px; }
+  .lt-feat__cards { grid-template-columns: 1fr; }
+  .lt-feat__img { height: 260px; }
+  .lt-feat__body h3 { font-size: 32px; }
+  .lt-feat__bar { flex-direction: column; align-items: flex-start; }
+  .lt-feat__bar p { font-size: 17px; }
+}
+
+/* Over Limetree: tekst links (600), foto rechts 720 x 480 */
+.lt-about { padding: 120px var(--lt-gutter); }
+.lt-about__row { display: flex; align-items: center; justify-content: space-between; gap: 64px; max-width: 1384px; margin: 0 auto; grid-template-columns: none; }
+.lt-about__story { flex: 0 1 600px; gap: 64px; }
+.lt-about__text { display: flex; flex-direction: column; gap: 32px; }
+.lt-about__text h2 { color: var(--lt-mist); font: var(--lt-t-h2); letter-spacing: -.015em; }
+.lt-about__story p { max-width: 382px; color: rgba(244,246,252,.8); }
+.lt-about__story .lt-about__lead { color: var(--lt-mist); }
+.lt-about__img { flex: 0 1 720px; aspect-ratio: 720 / 480; clip-path: polygon(0 0, calc(100% - 108px) 0, 100% 84px, 100% 100%, 0 100%); }
+@media (max-width: 900px) {
+  .lt-about__row { flex-direction: column; align-items: stretch; gap: 40px; }
+  .lt-about__story { flex: none; gap: 32px; }
+  .lt-about__img { flex: none; }
+}
+
+/* Scope als twee panelen (Figma 504:1587) */
+.lt-scope--panels { padding: 128px max(var(--lt-gutter), calc((100% - 1024px) / 2)); background: var(--lt-mist); }
+.lt-scope--panels h2 { font: var(--lt-t-h2); letter-spacing: -.015em; color: var(--lt-sage-dark); }
+.lt-scope__frame { display: grid; grid-template-columns: 486px minmax(0, 1fr); gap: 16px; margin-top: 64px; padding: 16px; background: var(--lt-sage-dark); }
+.lt-scope__pane { display: flex; flex-direction: column; justify-content: space-between; gap: 64px; min-height: 656px; padding: 64px 48px 32px; border-radius: 4px; background: var(--lt-white); color: var(--lt-sage-dark); }
+.lt-scope__pane.is-dark { padding: 64px 16px 32px 32px; background: var(--lt-sage-dark); color: var(--lt-white); }
+.lt-scope__pane h3 { margin: 0; font: 800 28px/1.22 var(--lt-font); letter-spacing: -.01em; }
+.lt-scope__pane ul { margin: 0; padding: 0; list-style: none; }
+.lt-scope__pane li { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(64,89,76,.1); font: 400 20px/1.55 var(--lt-font); }
+.lt-scope__pane.is-dark li { border-color: rgba(255,255,255,.4); font-weight: 700; }
+.lt-scope__pane p { margin: 0; font: 400 13px/1.2 var(--lt-font); }
+.lt-hook { display: grid; place-items: center; flex: none; width: 31px; height: 31px; border-radius: 2px; background: var(--lt-forest); }
+.lt-hook svg { width: 16px; height: 16px; fill: none; stroke: var(--lt-white); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 900px) {
+  .lt-scope--panels { padding: 80px var(--lt-gutter); }
+  .lt-scope__frame { grid-template-columns: 1fr; margin-top: 40px; padding: 8px; gap: 8px; }
+  .lt-scope__pane, .lt-scope__pane.is-dark { min-height: 0; gap: 32px; padding: 32px 20px 24px; }
+  .lt-scope__pane li { font-size: 17px; }
+}
+
+/* Mobiel: niets mag de pagina breder maken dan het scherm (de collage stak 200px uit) */
+main { overflow-x: clip; }

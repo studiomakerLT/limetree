@@ -1,41 +1,35 @@
 <?php
-/* Markten: kop en foto blijven sticky, de tekstblokken rechts scrollen en wisselen de foto. */
+/* Markten (Figma 554:4064 "sticky-features"): kop met intro rechts, twee witte kaarten naast elkaar
+   (foto, titel, tekst, knop) en daaronder een balk met de extra tekst en knop. */
 $blocks = get_sub_field('blocks') ?: [];
 ?>
 <div class="lt-stack" data-stack>
-	<section class="lt-expertise lt-cut-section" id="expertise" data-header="dark" data-lt-expertise>
-		<div class="lt-exp">
-			<div class="lt-exp__stage-wrap">
-				<div class="lt-expertise__head" data-reveal>
-					<h2><?php echo lt_lines(get_sub_field('title')); ?></h2>
-					<p><?php echo esc_html(get_sub_field('text')); ?></p>
-				</div>
-				<div class="lt-card lt-exp__card is-static">
-					<div class="lt-exp__stage lt-cut-card">
-						<?php foreach ($blocks as $i => $block) : ?>
-							<?php echo lt_image($block['image'], 'large', ['data-exp-img' => "b$i"]); ?>
-						<?php endforeach; ?>
-					</div>
-				</div>
+	<section class="lt-expertise lt-feat lt-cut-section" id="expertise" data-header="dark">
+		<div class="lt-feat__inner">
+			<div class="lt-feat__head" data-reveal>
+				<h2><?php echo lt_lines(get_sub_field('title')); ?></h2>
+				<p><?php echo esc_html(get_sub_field('text')); ?></p>
 			</div>
-
-			<div class="lt-exp__text">
+			<div class="lt-feat__cards">
 				<?php foreach ($blocks as $i => $block) : ?>
-					<article class="lt-exp__block" data-exp="b<?php echo $i; ?>">
-						<div>
-							<h3><?php echo esc_html($block['title']); ?></h3>
-							<p><?php echo esc_html($block['text']); ?></p>
+					<article class="lt-feat__card" data-reveal style="--d:<?php echo $i * 100; ?>ms">
+						<div class="lt-feat__img<?php echo $i === 0 ? ' is-cut' : ''; ?>"><?php echo lt_image($block['image'], 'large', []); ?></div>
+						<div class="lt-feat__body">
+							<div>
+								<h3><?php echo esc_html($block['title']); ?></h3>
+								<p><?php echo esc_html($block['text']); ?></p>
+							</div>
+							<?php lt_button($block['button'], 'secondary'); ?>
 						</div>
-						<?php lt_button($block['button'], $block['button_style'] ?: 'white'); ?>
 					</article>
 				<?php endforeach; ?>
 			</div>
+			<?php if ($more = get_sub_field('more_text')) : ?>
+				<div class="lt-feat__bar" data-reveal>
+					<p><?php echo wp_kses($more, ['strong' => [], 'em' => [], 'br' => [], 'a' => ['href' => []]]); ?></p>
+					<?php lt_button(get_sub_field('more_button'), 'secondary'); ?>
+				</div>
+			<?php endif; ?>
 		</div>
-		<?php if ($more = get_sub_field('more_text')) : ?>
-			<div class="lt-expertise__more" data-reveal>
-				<p><?php echo wp_kses($more, ['strong' => [], 'em' => [], 'br' => [], 'a' => ['href' => []]]); ?></p>
-				<?php lt_button(get_sub_field('more_button'), 'outline-white', false); ?>
-			</div>
-		<?php endif; ?>
 	</section>
 </div>
