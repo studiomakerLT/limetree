@@ -2184,6 +2184,12 @@ h1, h2, h3, p { margin: 0; }
 /* Projecten op de homepage blijft even staan voordat het volgende blok eroverheen schuift */
 .lt-stack:has(> #projects) { margin-bottom: 60vh; }
 
-/* Subpagina's: de secties schuiven over elkaar heen zoals op de homepage; korte secties houden hun eigen hoogte */
+/* Subpagina's: de secties schuiven over elkaar heen zoals op de homepage; elke sectie is minstens een scherm hoog, zodat je hem kunt lezen voordat de volgende erover schuift */
 .lt-secwrap.lt-stack { position: sticky; top: var(--stick, 0px); }
-.lt-secwrap.lt-stack > section { min-height: 0; }
+.lt-secwrap.lt-stack > section { min-height: 100vh; min-height: 100svh; }
+
+/* Het schuine hoekje is transparent: je ziet de vorige sectie eronder */
+.lt-secwrap, .lt-secwrap.lt-stack { background: transparent; }
+/* Kaart 3 (Van RFQ tot overdracht) schuift net als 1 en 2 helemaal omhoog voordat het blok verdergaat */
+.lt-rfq__step:last-child { margin-bottom: 24vh; }
+@media (max-width: 900px) { .lt-rfq__step:last-child { margin-bottom: 14vh; } }
