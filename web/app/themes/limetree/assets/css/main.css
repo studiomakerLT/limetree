@@ -2444,3 +2444,58 @@ main { overflow-x: clip; }
   .lt-rfq__intro h2 { font-size: 32px; }
   .lt-rfq__list li { padding: 16px 0; }
 }
+
+/* Pakketscope: iconen uit Figma (84 x 64, op een lichtgroen blad) */
+.lt-oskid__icon, .lt-oskid__icon svg { width: 84px; height: 64px; }
+.lt-oskid__iso { position: relative; display: block; width: 84px; height: 64px; overflow: hidden; }
+.lt-oskid__isoleaf { position: absolute; left: -12.67px; top: -12.14px; width: 92.02px; height: 81.98px; display: grid; place-items: center; }
+.lt-oskid__isoleaf svg { width: 44.6px; height: 80.87px; transform: rotate(56.29deg); }
+.lt-oskid__iso b { position: absolute; left: 17px; top: 18px; font: 700 16px/1.6 var(--lt-font); color: var(--lt-forest); white-space: nowrap; }
+
+/* RFQ accordeon: op desktop sticky, scroll opent de stappen een voor een */
+.lt-rfq__list li.lt-rfq__item { display: block; padding: 0; }
+.lt-rfq__item { position: relative; }
+.lt-rfq__item::before { content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--lt-mist); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--lt-ease-out); }
+.lt-rfq__item.is-active::before { transform: none; }
+.lt-rfq__item:first-child::before { display: none; }
+.lt-rfq__btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 24px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.lt-rfq__btn small { flex: none; font: 800 13px/1.2 var(--lt-font); color: var(--lt-white); }
+.lt-rfq__btn span { flex: 1; font: 700 20px/1.55 var(--lt-font); color: rgba(244,246,252,.7); transition: color 300ms; }
+.lt-rfq__btn:hover span, .lt-rfq__item.is-active .lt-rfq__btn span { color: var(--lt-mist); }
+.lt-rfq__btn:focus-visible { outline: 2px solid var(--lt-mist); outline-offset: -2px; }
+.lt-rfq__icon { position: relative; width: 14px; height: 14px; flex: none; color: var(--lt-mist); opacity: .7; }
+.lt-rfq__icon::before, .lt-rfq__icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px; background: currentColor; transition: transform 300ms var(--lt-ease-out); }
+.lt-rfq__icon::after { transform: rotate(90deg); }
+.lt-rfq__item.is-active .lt-rfq__icon::after { transform: rotate(0); }
+.lt-rfq__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms var(--lt-ease-out); }
+.lt-rfq__more > div { overflow: hidden; }
+.lt-rfq__item.is-active .lt-rfq__more { grid-template-rows: 1fr; }
+.lt-rfq__list .lt-rfq__more p { margin: 0; padding: 0 24px 20px 51px; opacity: 0; transform: translateY(8px); transition: opacity 300ms var(--lt-ease-out), transform 500ms var(--lt-ease-out); }
+.lt-rfq__item.is-active .lt-rfq__more p { opacity: 1; transform: none; transition-delay: 120ms; }
+@media (min-width: 901px) {
+  .lt-rfq-track { position: relative; height: calc(100vh + (var(--rfq-n) - 1) * 70vh); }
+  .lt-rfq-track > .lt-rfq--list { position: sticky; top: 0; height: 100vh; min-height: 0; }
+  .lt-rfq__list { min-height: 330px; }
+}
+@media (max-width: 900px) {
+  .lt-rfq__btn { padding: 16px 0; }
+  .lt-rfq__list .lt-rfq__more p { padding: 0 0 20px 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lt-rfq__more, .lt-rfq__more p, .lt-rfq__item::before { transition: none; }
+}
+
+/* Ready for (Figma 261:32): woorden sage-dark, kolommen 1042px rechts uitgelijnd, optionele knop */
+.lt-ready__list { color: var(--lt-sage-dark); }
+.lt-ready__cols { display: flex; gap: 64px; width: 1042px; max-width: 100%; margin-left: auto; padding-left: 0; }
+.lt-ready__cols > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.lt-ready__cols h3 { margin: 0; font: 800 28px/1.22 var(--lt-font); letter-spacing: -.01em; color: var(--lt-sage-dark); }
+.lt-ready__cols p { margin: 0; text-align: left; }
+.lt-ready__cols .lt-btn { margin-top: 16px; }
+@media (max-width: 900px) {
+  .lt-ready__cols { flex-direction: column; gap: 32px; width: auto; margin-left: 0; }
+  .lt-ready__cols h3 { font-size: 24px; }
+}
+@media (max-width: 900px) {
+  .lt-oskid__principle, .lt-oskid__principle:last-child { flex: none; padding-bottom: 72px; }
+}

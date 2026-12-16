@@ -4,7 +4,7 @@
  * Velden staan in acf-json/ (ACF Pro of Secure Custom Fields), de homepage is opgebouwd uit flexible content "sections".
  */
 
-define('LT_VERSION', '1.0.6');
+define('LT_VERSION', '1.0.7');
 
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');

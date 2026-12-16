@@ -95,3 +95,50 @@
   set(); window.addEventListener('resize', set); window.addEventListener('load', set);
   if ('ResizeObserver' in window) new ResizeObserver(set).observe(head);
 })();
+
+
+/* RFQ accordeon: op desktop opent scrollen de stappen een voor een (de sectie staat sticky in de track),
+   klikken scrolt naar die stap. Op mobiel klap je ze open en dicht. */
+(function () {
+  var track = document.querySelector('[data-rfq]'); if (!track) return;
+  var items = [].slice.call(track.querySelectorAll('[data-rfq-item]')); if (!items.length) return;
+  var mq = window.matchMedia('(min-width: 901px)');
+  var active = 0;
+
+  function set(i) {
+    active = i;
+    items.forEach(function (it, n) {
+      var on = n === i;
+      it.classList.toggle('is-active', on);
+      it.querySelector('button').setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+  }
+  function range() { return Math.max(1, track.offsetHeight - window.innerHeight); }
+  function top() { return track.getBoundingClientRect().top + window.scrollY; }
+
+  var ticking = false;
+  function onScroll() {
+    if (!mq.matches || ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var p = Math.min(1, Math.max(0, (window.scrollY - top()) / range()));
+      var i = Math.min(items.length - 1, Math.floor(p * items.length));
+      if (i !== active) set(i);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  items.forEach(function (it, i) {
+    it.querySelector('button').addEventListener('click', function () {
+      if (mq.matches) {
+        set(i);
+        window.scrollTo({ top: top() + range() * (i + .5) / items.length, behavior: 'smooth' });
+      } else {
+        set(i === active && it.classList.contains('is-active') ? -1 : i);
+      }
+    });
+  });
+  onScroll();
+})();

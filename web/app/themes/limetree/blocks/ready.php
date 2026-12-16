@@ -20,6 +20,7 @@ $words = lt_list(get_sub_field('words'));
 					<div>
 						<h3><?php echo esc_html(get_sub_field('title')); ?></h3>
 						<p><?php echo esc_html(get_sub_field('text')); ?></p>
+						<?php lt_button(get_sub_field('button'), 'secondary'); ?>
 					</div>
 				<?php endwhile; ?>
 			</div>

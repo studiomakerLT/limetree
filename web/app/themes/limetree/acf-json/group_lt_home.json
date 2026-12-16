@@ -214,6 +214,15 @@
                   "required": 0,
                   "rows": 4,
                   "new_lines": ""
+                },
+                {
+                  "key": "field_lt_s_ready_columns_button",
+                  "label": "Knop (optioneel)",
+                  "name": "button",
+                  "type": "link",
+                  "instructions": "Laat leeg voor geen knop.",
+                  "required": 0,
+                  "return_format": "array"
                 }
               ],
               "layout": "block",
@@ -671,5 +680,5 @@
   "active": true,
   "description": "",
   "show_in_rest": 0,
-  "modified": 1796731200
+  "modified": 1797436206
 }
