@@ -16,7 +16,7 @@
 
 		$rows.each(function (i) {
 			var label = $(this).find('.acf-fc-layout-title').first().text().trim();
-			$('<a href="#" class="nav-tab"></a>').text(label || 'Sectie ' + (i + 1)).attr('data-i', i)
+			$('<a href="#" class="nav-tab"></a>').text(label || 'Sectie ' + (i + 1)).attr({ 'data-i': i, draggable: 'false' })
 				.toggleClass('nav-tab-active', i === current)
 				.on('click', function (e) { e.preventDefault(); if ($bar.data('lt-dragged')) return; current = i; build($field); })
 				.appendTo($bar);
@@ -26,11 +26,25 @@
 			.on('click', function (e) { e.preventDefault(); current = -1; build($field); })
 			.appendTo($bar);
 
+		// Pijltjes: actieve sectie één plek naar links/rechts
+		if (current !== -1 && $rows.length > 1) {
+			var move = function (dir) {
+				var to = current + dir; if (to < 0 || to >= $rows.length) return;
+				var rows = $rows.toArray(), item = rows.splice(current, 1)[0]; rows.splice(to, 0, item);
+				rows.forEach(function (r) { $values.append(r); });
+				current = to; build($field); acf.doAction('sortstop', $values.children('.layout').first());
+			};
+			$('<span class="lt-section-tabs__move"></span>')
+				.append($('<button type="button" class="button" title="Sectie naar voren">\u2190 Eerder</button>').prop('disabled', current === 0).on('click', function () { move(-1); }))
+				.append($('<button type="button" class="button" title="Sectie naar achteren">Later \u2192</button>').prop('disabled', current === $rows.length - 1).on('click', function () { move(1); }))
+				.appendTo($bar);
+		}
+
 		// Tabs verslepen = secties van volgorde wisselen
 		if ($.fn.sortable) {
 			if ($bar.data('ui-sortable')) $bar.sortable('destroy');
 			$bar.sortable({
-				items: '> .nav-tab:not(.lt-section-tabs__all)', axis: 'x', distance: 6, tolerance: 'pointer',
+				items: '> .nav-tab[data-i]', axis: 'x', distance: 6, tolerance: 'pointer',
 				stop: function () {
 					var order = $bar.children('.nav-tab[data-i]').map(function () { return +$(this).attr('data-i'); }).get();
 					var active = current === -1 ? -1 : order.indexOf(current);
