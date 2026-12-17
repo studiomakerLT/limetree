@@ -2553,3 +2553,43 @@ main { overflow-x: clip; }
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
           mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
 }
+
+/* --------------------------------------------------------------------------
+   Mobiel menu: de witte balk met logo blijft staan, het paneel komt eronder vandaan
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  :root { --lt-hdr: 72px; }
+  .lt-nav.is-open, .lt-header.is-scrolled .lt-nav.is-open {
+    position: static; top: auto; left: auto; right: auto; width: auto;
+    height: 52px; padding: 8px 0 8px 12px; background: transparent; box-shadow: none;
+    flex-direction: row; align-items: center; animation: none;
+  }
+  .lt-nav.is-open .lt-nav__swap { position: static; width: auto !important; height: 40px; overflow: visible; display: block; }
+  .lt-nav.is-open .lt-nav__menu { position: static; align-self: auto; height: 40px; }
+  /* Paneel: vast onder de balk, over de hele breedte */
+  .lt-nav.is-open::before {
+    content: ""; position: fixed; left: 0; right: 0; top: var(--lt-hdr); bottom: 0; z-index: -1;
+    background: var(--lt-white); animation: lt-panel-in 420ms var(--lt-ease-out) both;
+  }
+  .lt-nav.is-open .lt-nav__links {
+    position: fixed; left: 0; right: 0; top: var(--lt-hdr); bottom: auto; height: auto;
+    padding: 8px var(--lt-gutter) 0 32px; background: transparent; overflow: auto;
+    animation: lt-links-in 420ms var(--lt-ease-out) both;
+  }
+  .lt-nav.is-open .lt-nav__cta {
+    position: fixed; left: 32px; right: var(--lt-gutter); bottom: 24px; margin: 0;
+    animation: lt-links-in 420ms var(--lt-ease-out) 60ms both;
+  }
+}
+@media (max-width: 600px) {
+  :root { --lt-hdr: 68px; }
+  .lt-nav.is-open .lt-nav__links { padding-left: 16px; padding-right: 16px; }
+  .lt-nav.is-open .lt-nav__cta { left: 16px; right: 16px; }
+}
+@keyframes lt-panel-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes lt-links-in { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lt-nav.is-open::before, .lt-nav.is-open .lt-nav__links, .lt-nav.is-open .lt-nav__cta { animation: none !important; } }
+html.lt-menu-open { overflow: hidden; }
+
+/* Pakketscope: eigen icoon uit de backend (zelfde vak als de ingebouwde iconen) */
+.lt-oskid__icon--img img { display: block; width: 84px; height: 64px; object-fit: contain; object-position: left center; }

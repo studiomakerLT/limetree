@@ -553,6 +553,18 @@
                             "required": 0,
                             "sub_fields": [
                                 {
+                                    "key": "field_lt_p_skid_principles_icon",
+                                    "label": "Icoon",
+                                    "name": "icon",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "return_format": "id",
+                                    "preview_size": "thumbnail",
+                                    "library": "all",
+                                    "mime_types": "png, webp, jpg, svg"
+                                },
+                                {
                                     "key": "field_lt_p_skid_principles_title",
                                     "label": "Titel",
                                     "name": "title",
@@ -603,103 +615,20 @@
                             "new_lines": ""
                         },
                         {
-                            "key": "field_lt_p_proof_cards",
-                            "label": "Kaarten",
-                            "name": "cards",
-                            "type": "repeater",
+                            "key": "field_lt_p_proof_projects",
+                            "label": "Projecten",
+                            "name": "projects",
+                            "type": "relationship",
                             "instructions": "",
                             "required": 0,
-                            "sub_fields": [
-                                {
-                                    "key": "field_lt_p_proof_cards_logo",
-                                    "label": "Logo",
-                                    "name": "logo",
-                                    "type": "image",
-                                    "instructions": "",
-                                    "required": 0,
-                                    "return_format": "id",
-                                    "preview_size": "medium"
-                                },
-                                {
-                                    "key": "field_lt_p_proof_cards_title",
-                                    "label": "Titel",
-                                    "name": "title",
-                                    "type": "text",
-                                    "instructions": "",
-                                    "required": 0
-                                },
-                                {
-                                    "key": "field_lt_p_proof_cards_client",
-                                    "label": "Klant",
-                                    "name": "client",
-                                    "type": "text",
-                                    "instructions": "",
-                                    "required": 0
-                                },
-                                {
-                                    "key": "field_lt_p_proof_cards_tag",
-                                    "label": "Label",
-                                    "name": "tag",
-                                    "type": "text",
-                                    "instructions": "",
-                                    "required": 0
-                                },
-                                {
-                                    "key": "field_lt_p_proof_cards_text",
-                                    "label": "Tekst",
-                                    "name": "text",
-                                    "type": "textarea",
-                                    "instructions": "",
-                                    "required": 0,
-                                    "rows": 3,
-                                    "new_lines": ""
-                                },
-                                {
-                                    "key": "field_lt_p_proof_cards_bullets",
-                                    "label": "Cijfers",
-                                    "name": "bullets",
-                                    "type": "textarea",
-                                    "instructions": "",
-                                    "required": 0,
-                                    "rows": 3,
-                                    "new_lines": ""
-                                },
-                                {
-                                    "key": "field_lt_p_proof_cards_note",
-                                    "label": "Notitie",
-                                    "name": "note",
-                                    "type": "textarea",
-                                    "instructions": "",
-                                    "required": 0,
-                                    "rows": 3,
-                                    "new_lines": ""
-                                },
-                                {
-                                    "key": "field_lt_p_proof_cards_button",
-                                    "label": "Knop",
-                                    "name": "button",
-                                    "type": "link",
-                                    "instructions": "",
-                                    "required": 0,
-                                    "return_format": "array"
-                                },
-                                {
-                                    "key": "field_lt_p_proof_cards_photos",
-                                    "label": "Foto's",
-                                    "name": "photos",
-                                    "type": "gallery",
-                                    "instructions": "",
-                                    "required": 0,
-                                    "return_format": "id",
-                                    "preview_size": "medium",
-                                    "insert": "append",
-                                    "library": "all",
-                                    "min": 0,
-                                    "max": 0
-                                }
+                            "post_type": [
+                                "project"
                             ],
-                            "layout": "block",
-                            "button_label": "Rij toevoegen"
+                            "filters": [
+                                "search"
+                            ],
+                            "return_format": "object",
+                            "max": 4
                         }
                     ]
                 },

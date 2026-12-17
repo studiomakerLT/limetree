@@ -82,7 +82,7 @@
 
   function update() {
     var y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 80);
+    header.classList.toggle('is-scrolled', y > 80 || header.classList.contains('is-menu'));
 
     // Tijdens de hero animatie blijft de header staan
     var inIntro = intro && y < intro.offsetHeight - window.innerHeight * 1.5;
@@ -272,6 +272,13 @@
   }
   function open(state, focus) {
     nav.classList.toggle('is-open', state);
+    // Mobiel: de witte balk blijft staan en het menu komt eronder vandaan
+    var hdr = nav.closest('[data-lt-header]');
+    if (hdr) {
+      hdr.classList.toggle('is-menu', state && !wide.matches);
+      if (!wide.matches) { hdr.classList.toggle('is-scrolled', state || window.scrollY > 80); }
+    }
+    document.documentElement.classList.toggle('lt-menu-open', state && !wide.matches);
     toggle.setAttribute('aria-expanded', state ? 'true' : 'false');
     setWidth();
     if (state && focus) {

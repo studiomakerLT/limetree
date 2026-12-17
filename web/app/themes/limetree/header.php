@@ -24,7 +24,6 @@
 				<?php endforeach; ?>
 			</ul>
 		</div>
-		<div class="lt-nav__mail"><span>Email</span><a href="mailto:<?php echo esc_attr(lt_email()); ?>"><?php echo esc_html(lt_email()); ?></a></div>
 		<?php if ($cta = lt_option('header_button')) : ?>
 			<a class="lt-btn lt-btn--no-icon lt-nav__cta" href="<?php echo esc_url(lt_url($cta['url'])); ?>" style="--btn-bg: var(--lt-sage); --btn-leaf: var(--lt-forest);">
 				<span class="lt-btn__leaf" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M2 50C20 8 80 8 98 50 80 92 20 92 2 50Z"/></svg></span>

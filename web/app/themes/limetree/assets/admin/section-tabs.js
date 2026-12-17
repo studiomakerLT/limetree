@@ -60,8 +60,9 @@
 
 		$field.toggleClass('lt-show-all', current === -1);
 		$rows.each(function (i) {
+			// In een tab wil je de velden meteen zien; bij "Alle secties" klappen ze dicht, zodat je de secties makkelijk kunt slepen
 			$(this).toggleClass('lt-tab-hidden', current !== -1 && i !== current)
-				.removeClass('-collapsed'); // in een tab wil je de velden meteen zien
+				.toggleClass('-collapsed', current === -1);
 		});
 	}
 

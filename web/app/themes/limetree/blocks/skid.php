@@ -16,7 +16,8 @@ $icons = [
 		<?php $i = 0; foreach (get_sub_field('principles') ?: [] as $row) : $i++; ?>
 			<div class="lt-oskid__principle" data-reveal style="--d:<?php echo ($i - 1) * 100; ?>ms">
 				<div class="lt-oskid__top">
-					<?php if (isset($icons[$i - 1])) : ?><span class="lt-oskid__icon"><?php echo $icons[$i - 1]; ?></span><?php endif; ?>
+					<?php if (!empty($row['icon'])) : ?><span class="lt-oskid__icon lt-oskid__icon--img"><?php echo wp_get_attachment_image((int) $row['icon'], 'medium', false, ['alt' => '', 'loading' => 'lazy']); ?></span>
+					<?php elseif (isset($icons[$i - 1])) : ?><span class="lt-oskid__icon"><?php echo $icons[$i - 1]; ?></span><?php endif; ?>
 					<h3><?php echo esc_html($row['title']); ?></h3>
 				</div>
 				<p><?php echo esc_html($row['text']); ?></p>

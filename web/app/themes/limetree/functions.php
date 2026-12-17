@@ -4,7 +4,7 @@
  * Velden staan in acf-json/ (ACF Pro of Secure Custom Fields), de homepage is opgebouwd uit flexible content "sections".
  */
 
-define('LT_VERSION', '1.0.10');
+define('LT_VERSION', '1.0.15');
 
 add_action('after_setup_theme', function () {
 	add_theme_support('title-tag');
@@ -114,6 +114,28 @@ add_action('acf/input/admin_enqueue_scripts', function () {
 });
 
 /* ---------- Helpers voor de templates ---------- */
+
+/* Kaarten voor de projectslider uit project-posts (CPT Projecten). */
+function lt_project_cards($projects) {
+	$cards = [];
+	foreach ((array) $projects as $project) {
+		$photos = get_field('photos', $project) ?: [];
+		if (!$photos && ($thumb = get_post_thumbnail_id($project))) $photos = [$thumb];
+		$cards[] = [
+			'title'   => get_the_title($project),
+			'client'  => get_field('client', $project),
+			'logo'    => get_field('client_logo', $project),
+			'tag'     => '',
+			'text'    => get_field('summary', $project),
+			'bullets' => get_field('bullets', $project),
+			'note'    => get_field('note', $project),
+			'button'  => get_field('button', $project),
+			'photos'  => $photos,
+		];
+	}
+	return $cards;
+}
+
 
 function lt_option($name) {
 	return function_exists('get_field') ? get_field($name, 'option') : null;
@@ -257,3 +279,26 @@ function lt_section_bg($layout, $variant = '') {
 
 /* Geen WordPress-adminbalk op de site, ook niet als je ingelogd bent (de header staat anders deels eronder). */
 add_filter('show_admin_bar', '__return_false');
+
+/* SVG-uploads in de mediabibliotheek, alleen voor beheerders. Scripts en event-handlers worden bij het uploaden uit het bestand gehaald. */
+add_filter('upload_mimes', function ($mimes) {
+	if (current_user_can('manage_options')) $mimes['svg'] = 'image/svg+xml';
+	return $mimes;
+});
+add_filter('wp_check_filetype_and_ext', function ($data, $file, $filename, $mimes) {
+	if (substr($filename, -4) === '.svg' && current_user_can('manage_options')) {
+		$data['ext'] = 'svg'; $data['type'] = 'image/svg+xml'; $data['proper_filename'] = $filename;
+	}
+	return $data;
+}, 10, 4);
+add_filter('wp_handle_upload_prefilter', function ($file) {
+	if (substr($file['name'], -4) !== '.svg') return $file;
+	$svg = file_get_contents($file['tmp_name']);
+	if ($svg === false || stripos($svg, '<svg') === false) { $file['error'] = 'Dit bestand is geen geldige SVG.'; return $file; }
+	$svg = preg_replace('#<script\b.*?</script>#is', '', $svg);
+	$svg = preg_replace('#<foreignObject\b.*?</foreignObject>#is', '', $svg);
+	$svg = preg_replace('#\son[a-z]+\s*=\s*("[^"]*"|\'[^\']*\')#i', '', $svg);
+	$svg = preg_replace('#(href|xlink:href)\s*=\s*("|\')\s*javascript:[^"\']*\2#i', '', $svg);
+	file_put_contents($file['tmp_name'], $svg);
+	return $file;
+});
